@@ -2,7 +2,7 @@
 
 - Intended destination: public GitHub repository `kumarmanish562/manorax`, branch `dev`.
 - Branch roles: `dev` integration; `main` stable; `prod` reserved until an approved production release.
-- Manifest status: prepared for review; commit and publication results are recorded only after they occur.
+- Manifest status: committed locally at `136a0586a557ac7ef5a49a4337020db5357ef450`; remote publication is pending verification.
 - Candidate paths: 264.
 - Owner direction: exclude unapproved visual assets. Entire local `assets/brand/` directory (17 files at inspection) is excluded. No brand concept, preview, banner, token or asset register is included.
 - Existing `LICENSE` is unchanged and inherited from the already-public initial commit. Its owner approval remains `OWNER_APPROVAL_REQUIRED`; this manifest does not select or approve a license.

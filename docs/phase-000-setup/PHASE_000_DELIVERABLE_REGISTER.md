@@ -18,6 +18,6 @@ Paths below are actual files present at assessment. “Available” means the ar
 | D-012 / SET-012 | Competition docs and `evidence/000-setup/SET-012/` | Public candidate sources plus owner baseline | EVD-000-012 | Rulebook/edition/compliance unverified |
 | D-013 / SET-013 | `assets/brand/`; brand docs; `evidence/000-setup/SET-013/` | Generated provisional concepts and previews | EVD-000-013 | Not owner-approved; no final production assets |
 | D-014 / SET-014 | Audit reports, finding/correction registers and `evidence/000-setup/SET-014/` | Local review/corrections | EVD-000-014 | Five local fixes verified, no task commit |
-| D-015 / SET-015 | `docs/phase-000-setup/PHASE_000_*`; `HANDOVER_TO_PHASE_001.md`; `evidence/000-setup/SET-015/`; phase summaries | Current actual assessment | EVD-000-015 | NOT_COMMITTED; references are not baseline certification |
+| D-015 / SET-015 | `docs/phase-000-setup/PHASE_000_*`; `HANDOVER_TO_PHASE_001.md`; `evidence/000-setup/SET-015/`; phase summaries | Current actual assessment | EVD-000-015 | `136a0586a557ac7ef5a49a4337020db5357ef450` on local `dev`; assessment commit is not phase baseline certification |
 
 Planned but not delivered: original Handbook V3.0, complete original MNR backlog, verified ChatGPT configuration, authenticated GitHub Project export, applicable contest rulebook, approved logo and production icon set, approved license decision, Phase 000 baseline commit, Phase 001 findings. These are not registered as completed artifacts.

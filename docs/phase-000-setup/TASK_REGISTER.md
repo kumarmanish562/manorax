@@ -20,4 +20,4 @@ Statuses below are evidence-based summaries. SET-001–SET-014 are assessed in t
 | SET-014 | Audit repository | PARTIALLY_VERIFIED | Authenticated settings, runtime gates and approved publication; EVD-000-014 |
 | SET-015 | Assess completion and handover | VERIFIED (assessment scope) | Assessment records created; phase itself remains blocked; EVD-000-015 |
 
-**Actual repository state at assessment:** `main`, HEAD `42d8b99cedf8cb79c40be1048024749c39593634`; existing unstaged README change and untracked setup files; no staged paths. This is not a Phase 000 baseline commit.
+**Actual repository state at assessment:** `main`, HEAD `42d8b99cedf8cb79c40be1048024749c39593634`; existing unstaged README change and untracked setup files; no staged paths. This is not a Phase 000 baseline commit. After assessment, the setup package was committed on `dev` as `136a0586a557ac7ef5a49a4337020db5357ef450`; remote publication remains pending.

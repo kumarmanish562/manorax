@@ -1,19 +1,12 @@
-# SET-015 Baseline Commit Record
+# SET-015 Git Commit Record
 
-- SET-015 changes: **NOT_COMMITTED at time of this pre-commit record**.
-- Staged paths at initial inspection: none.
-- Branch at inspection: `main`; owner selected `dev` as integration target, retaining `main` as stable and reserving `prod` until release.
-- Existing HEAD: `42d8b99cedf8cb79c40be1048024749c39593634` (`Initial commit`).
-- This existing commit predates setup documentation and is not a Phase 000 baseline.
-- Proposed message if owner later approves a reviewed commit: `docs(setup): record Phase 000 assessment and outstanding blockers`.
-- At initial inspection no staging, commit, tag, push, or milestone closure had occurred. The owner subsequently authorized a commit/push and selected the branch layout and asset exclusion recorded in the [publication manifest](PUBLICATION_MANIFEST.md).
-- Existing user modifications and untracked files remain in the working tree.
-
-The approved candidate allowlist is in [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md). MIT license approval remains pending; this record does not infer it. No production release or `prod` branch is authorized.
-
-## Candidate commit
-
-- Proposed message: `chore(setup): establish Phase 000 project foundation on dev`.
-- Candidate scope: exact paths in `PUBLICATION_MANIFEST.md`.
-- Validation and final commit SHA: record after actual completion.
-- Remote publication result: record only after verified push/readback.
+- Local branch: `dev`, created from existing `main` without rewriting history.
+- Commit: `136a0586a557ac7ef5a49a4337020db5357ef450`.
+- Message: `chore(setup): establish Phase 000 project foundation on dev`.
+- Scope: 264 exact paths listed in [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md).
+- Owner direction followed: all 17 `assets/brand/` files excluded because concepts/previews are unapproved.
+- Existing `LICENSE` blob is inherited unchanged from the already-public initial commit. Its owner approval remains `OWNER_APPROVAL_REQUIRED`; no license selection is inferred.
+- This local setup package commit is **not** a Phase 000 completion baseline. Phase 000 remains BLOCKED.
+- `main` remains at `42d8b99cedf8cb79c40be1048024749c39593634` (`Initial commit`). No `prod` branch is created; it is reserved for an approved release.
+- Commit validation: exact manifest path match, staged link/security scan, and `git diff --cached --check` passed before commit. Commit output recorded 264 files changed, 13,525 insertions and 2 deletions.
+- Remote push/readback: pending. No force push, tag, merge, milestone closure, or deployment performed.

@@ -18,6 +18,6 @@ Assessment is against available owner-supplied task objectives and recorded evid
 | SET-012 | Applicable official competition rules and compliance | Official candidate program research and matrix; EVD-000-012 | None | PARTIALLY_VERIFIED; exact edition, eligibility, dates, rubric and rules pending |
 | SET-013 | Brand assets validated and owner-approved | SVG/PNG proofs, tokens, validations; EVD-000-013 | None | OWNER_APPROVAL_REQUIRED; logo selection and production exports pending; 7 contrast pairs below target |
 | SET-014 | Repository audit, security and corrections revalidated | Audit findings, five local corrections; EVD-000-014 | Initial commit only | PARTIALLY_VERIFIED; authenticated settings/runtime/remote update gates remain |
-| SET-015 | Actual consolidated assessment and handover | This report and linked EVD-000-015; actual session record | NOT_COMMITTED | VERIFIED for assessment scope; no acceptance of Phase 000 completion implied |
+| SET-015 | Actual consolidated assessment and handover | This report and linked EVD-000-015; actual session record | `136a0586a557ac7ef5a49a4337020db5357ef450` on local `dev` | VERIFIED for assessment scope; no acceptance of Phase 000 completion implied |
 
 For original acceptance definitions and review criteria see each task's supplied brief if retained and its EVD record. No SET-001–014 task is accepted beyond the scope stated above. Owner approval is required for the applicable decisions; the owner has not approved a SET-015 commit or publication.

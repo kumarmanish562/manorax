@@ -8,7 +8,7 @@ MANORAX (display name Manorax), *Manorax — Intelligent Self-Healing Automation
 
 ## Phase 000 state and repository
 
-Phase 000: **BLOCKED**. Assessment: [SET-015 verified for assessment scope](SET015_STATUS.md). Repository: `https://github.com/kumarmanish562/manorax` is a URL recorded in prior task evidence; branch `main`; current local HEAD `42d8b99cedf8cb79c40be1048024749c39593634` (“Initial commit”, 2026-12-03 13:01:44 +05:30). This is an initial repository commit, not a setup baseline. Fresh `ls-remote` failed under network restrictions. No SET-015 commit, remote synchronization, owner acceptance, or publication is verified.
+Phase 000: **BLOCKED**. Assessment: [SET-015 verified for assessment scope](SET015_STATUS.md). The repository URL is recorded in prior task evidence. Local branch `dev` is at `136a0586a557ac7ef5a49a4337020db5357ef450` (`chore(setup): establish Phase 000 project foundation on dev`). Stable `main` remains at initial commit `42d8b99cedf8cb79c40be1048024749c39593634` (2026-12-03 13:01:44 +05:30). The dev commit is not a formal Phase 000 baseline. A fresh remote read failed under network restrictions; push is not yet verified. Owner phase acceptance is absent.
 
 ## Sources and actual readiness
 
