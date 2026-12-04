@@ -1,0 +1,42 @@
+name: "Evidence gap"
+description: "Report a missing, incomplete or unverified evidence item."
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use approved references and redact credentials, personal information and private logs."
+  - type: input
+    id: task-id
+    attributes:
+      label: "Task ID and phase"
+      description: "Use an approved task ID if assigned and include the phase. Untriaged reports can say Pending."
+    validations:
+      required: false
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Objective and scope"
+      description: "Describe the missing evidence, current provenance and relevant task."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies and references"
+      description: "List sources, required inputs, related issues and approvals."
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance and validation"
+      description: "Define the artifact and the checks needed to accept it."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence and limitations"
+      description: "Include a safe evidence reference, actual results if available and remaining risks."
+    validations:
+      required: false

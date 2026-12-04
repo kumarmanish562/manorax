@@ -1,0 +1,8 @@
+# SET-014 Security Verification
+
+- Initial scoped pattern screen: 224 worktree text files, 4 excluded binary payloads, two reachable history blobs and no ignored names. Zero credential-token, key, credential URL, local-profile path, live assignment, browser-state and email-like findings in the checked content. No sensitive path names were reported. The four binary previews were classified by filename, format and known local brand hashes.
+- `.env.example` came back with zero assignments and zero secret fields. Git had no staged paths. History scans checked file blobs, with commit author comparison performed without disclosing values.
+- Synthetic pre-correction filename misses: `credentials.json`, `cookies.json`, `browser-state.json`, `playwright-report/index.html`, `test-results/trace.zip`. Initial non-verbose `check-ignore` exit 1 for each. All corresponding post-correction checks exit 0. Also added `credentials.local.json`, verified exit 0 after correction.
+- `git check-ignore --no-index -q` returned 0 for 14 intended private/generated cases and 1 for the 4 desired trackable cases (`.env.example`, evidence index, Python source and concept SVG). Verbose negated pattern display can return a match for `.env.example`; the quiet decision correctly left it trackable.
+- GitHub branch summary returned `protected=false`. Detailed protection endpoint HTTP 401. No authenticated private settings review occurred. Scope excludes forensic binary analysis, unreachable objects and external secret scanners.
+- Final rescan: 249 text files, 4 registered binary previews and 2 history blobs. Zero targeted pattern or sensitive filename findings. Python exit 0.

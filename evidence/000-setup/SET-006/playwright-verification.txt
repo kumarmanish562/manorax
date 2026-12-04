@@ -1,0 +1,5 @@
+ENV-T06 Playwright Chromium install and launch: BLOCKED / NOT_RUN.
+Reason: Playwright is not installed and browser binaries are not verified. No package or browser download was initiated.
+
+ENV-T07 Local HTML DOM interaction and outcome assertions: BLOCKED / NOT_RUN.
+Reason: Requires Playwright and a browser installation; prerequisites unavailable.

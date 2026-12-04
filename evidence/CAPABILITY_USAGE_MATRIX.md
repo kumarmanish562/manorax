@@ -1,0 +1,20 @@
+# Capability Usage Matrix
+
+This matrix distinguishes documented activity from independently captured Codex capability use. A task prompt mentioning a capability is not evidence it was exercised.
+
+| Phase/task | Capability | Reason | Execution evidence | Output / validation | Classification / limitation |
+| --- | --- | --- | --- | --- | --- |
+| 000 / SET-001–005 | Repository documentation/research activity | Existing task outputs imply work, but contemporaneous session metadata is not available | Corresponding EVD-000-001–005 files | Identity/brand/project/handbook documents | OWNER_REPORTED or repository record; precise tool attribution NOT_VERIFIED |
+| 000 / SET-006 | Repository inspection, terminal execution, smoke-test recording | Verify Windows development prerequisites | `evidence/000-setup/SET-006/` logs | Node, Python, SQLite, Docker/Playwright statuses recorded | CAPTURED records; actual model/effort NOT_EXPOSED |
+| 000 / SET-007 | Git operations and terminal execution | Verify local workflow safely | `git-test-results.txt` | Isolated smoke test passed; remote check output recorded separately | CAPTURED record; temporary commit is not production history |
+| 000 / SET-008 | Repository inspection, read-only GitHub query, documentation/security review | Reuse existing repository and document limits | SET-008 verification/session records | Existing ref verified; settings/auth remain open | CAPTURED record; no metadata change/publication |
+| 000 / SET-009 | Documentation analysis/editing, terminal validation, Git inspection | Build documentation foundation | SET-009 session/verification records | Local link and text scans recorded | CAPTURED record; external targets not fetched |
+| 000 / SET-010 | Repository/evidence inspection, documentation analysis/editing, PowerShell/Git operations, validation/security review | Establish evidence infrastructure and verify it | `evidence/000-setup/SET-010/` and this register | Exact outputs/exit codes in verification and integrity report | CURRENT SESSION; model/effort NOT_EXPOSED |
+| 000 / SET-011 | Git, REST, documentation review, local YAML and Markdown edits, validation | Inspect GitHub state and prepare local project artifacts | [EVD-000-011](000-setup/SET-011/EVIDENCE_REGISTER.md) | Public inventory and form syntax checked | CAPTURED; authenticated browser inspection BLOCKED |
+| 000 / SET-012 | Public-source research, Git inspection, document editing and validation | Verify public program information and map contest requirements and gaps | [EVD-000-012](000-setup/SET-012/EVIDENCE_REGISTER.md) | Organizer candidate verified, detailed rules inaccessible in inspected sources | CAPTURED; no contest account access or submission |
+| 000 / SET-013 | Vector design, token authoring, local rendering, raster inspection and contrast/security validation | Prepare and review provisional brand assets | [EVD-000-013](000-setup/SET-013/EVIDENCE_REGISTER.md) | SVG/PNG, CSSOM, alpha and links checked locally | CAPTURED, owner selection pending |
+| 000 / SET-014 | Git and public REST reads, audit, static validation, bounded Node/SQLite smoke checks, corrections | Review setup and prepare handover | [EVD-000-014](000-setup/SET-014/EVIDENCE_REGISTER.md) | Inventory, security patterns, Git ref, integrity and regressions checked | CAPTURED, Projects auth unavailable |
+| 000 / SET-015 | Workspace/evidence inspection, Git integrity/status, local runtime/version checks, documentation analysis and evidence consolidation | Assess Phase 000 and prepare conditional handover | [EVD-000-015](000-setup/SET-015/EVIDENCE_REGISTER.md) | Assessment files, `git fsck`, Node/npm/Python/Git versions, SQLite query; remote read failed | CAPTURED current session, no external mutations, no application code |
+| 001–009 | Planning, implementation, tests, review, deployment, automation | Future lifecycle phases | None found for these phase directories | No future-phase work claimed | PLANNED; NOT_RUN |
+
+No code generation, application debugging, production refactoring, deployment, or automation capability is claimed in SET-010.

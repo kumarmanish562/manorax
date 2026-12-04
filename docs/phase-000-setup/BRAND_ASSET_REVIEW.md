@@ -1,0 +1,5 @@
+# SET-014 Brand Asset Review
+
+Recomputed 14 registered SHA-256 digests. Independently parsed 6 SVGs for expected viewBox and unsafe elements/references and verified 4 PNG files using Pillow. Logo concepts each have a 96 × 96 viewport. README and social images are 1280 × 400 and 1280 × 640. Concept boards are 1440 × 635 and 1440 × 1040. The 13 JSON colors match their CSS values. Inter and JetBrains Mono references are present, and no bundled fonts were found in the initial file inventory.
+
+Reviewed SET-013 evidence for actual renders, 26 contrast ratios, three alpha checks and the owner approval record. Prior optical/contrast limitations remain recorded. No new visual rendering was run in SET-014. Production icon sizes, final marks and favicon verification are pending approval. See [SET-013 proof](../../evidence/000-setup/SET-013/ASSET_VALIDATION_REPORT.md), [SET-014 static validation](../../evidence/000-setup/SET-014/BRAND_ASSET_VALIDATION.md) and [license register](BRAND_LICENSE_REGISTER.md).

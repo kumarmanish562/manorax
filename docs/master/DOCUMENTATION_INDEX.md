@@ -1,0 +1,75 @@
+# Documentation Index
+
+Status: Index of the current repository documentation foundation. Planned or blocked documents are explicitly labeled in their own records.
+
+## Project authority and decisions
+
+- [Master Project Instructions](MASTER_PROJECT_INSTRUCTIONS.md) — owner-supplied project instructions, repository copy.
+- [Master Source Register](MASTER_SOURCE_REGISTER.md) — source provenance, status, proposed hierarchy, and gaps.
+- [Project Overview](PROJECT_OVERVIEW.md) — objective, problem framing, identity and limitations.
+- [Project Status Register](PROJECT_STATUS.md) — current Phase 000 task status summary.
+- [ADR index and template](../decisions/README.md) — decision-record structure.
+- [ADR-0001](../decisions/ADR-0001-PROVISIONAL-NAME.md) — accepted provisional project name decision.
+- [License Decision](../decisions/LICENSE_DECISION.md) — MIT approval remains pending.
+
+## Requirements, plan, and engineering
+
+- [Interim Requirements Baseline](REQUIREMENTS_BASELINE.md) — owner-instruction-derived interim requirements.
+- [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — handbook traceability blocked.
+- [MNR Backlog Register](MNR_BACKLOG_REGISTER.md) — original backlog unknown beyond referenced MNR-001.
+- [Development Roadmap](DEVELOPMENT_ROADMAP.md) — owner-supplied ten-phase sequence; detailed plans pending.
+- [Competition Compliance Matrix](COMPETITION_COMPLIANCE_MATRIX.md) — owner baseline, candidate program findings and official requirements pending.
+- [GitHub Issue Register](GITHUB_ISSUE_REGISTER.md) — public issue inventory and unpublished setup drafts.
+- [Technology Stack](TECHNOLOGY_STACK.md) — proposed stack and observed-status distinction.
+- [Engineering Standards](ENGINEERING_STANDARDS.md) — repository-level working guidance.
+- [Documentation Standards](DOCUMENTATION_STANDARDS.md) — writing, provenance, link, and evidence rules.
+- [Risk Register](RISK_REGISTER.md) — open Phase 000 and future design risks.
+- [Phase Handover Protocol](PHASE_HANDOVER_PROTOCOL.md) — entry/exit and handover criteria.
+
+## Codex and collaboration
+
+- [Codex Evidence Policy](CODEX_EVIDENCE_POLICY.md) — actual usage record schema.
+- [Model Selection Policy](MODEL_SELECTION_POLICY.md) — least-sufficient model/effort guidance.
+- [Chat Registry](CHAT_REGISTRY.md) — intended conversation registry; owner verification required.
+
+## Phase 000 records
+
+- [Phase 000 Project Status](../phase-000-setup/PROJECT_STATUS.md)
+- [Phase 000 completion assessment](../phase-000-setup/PHASE_000_COMPLETION_REPORT.md) — BLOCKED formal exit; assessment scope only.
+- [Task acceptance register](../phase-000-setup/PHASE_000_ACCEPTANCE_REGISTER.md), [deliverables](../phase-000-setup/PHASE_000_DELIVERABLE_REGISTER.md), [blockers](../phase-000-setup/PHASE_000_BLOCKER_REGISTER.md), and [readiness](../phase-000-setup/PHASE_000_READINESS_ASSESSMENT.md).
+- [Conditional Phase 001 handover](../phase-000-setup/HANDOVER_TO_PHASE_001.md) — preparation only; no phase start authorization.
+- [SET-015 evidence](../../evidence/000-setup/SET-015/EVIDENCE_REGISTER.md) and [Phase Evidence Index](../../evidence/000-setup/PHASE_EVIDENCE_INDEX.md).
+- [Documentation Audit](../phase-000-setup/DOCUMENTATION_AUDIT.md)
+- [Documentation Standards](../phase-000-setup/DOCUMENTATION_STANDARDS.md)
+- [SET-009 Status](../phase-000-setup/SET009_STATUS.md)
+- [SET-001–008 supporting records](../phase-000-setup/)
+- [Evidence Index](../../evidence/EVIDENCE_INDEX.md)
+- [SET-009 evidence](../../evidence/000-setup/SET-009/)
+- [Evidence infrastructure overview](../phase-000-setup/EVIDENCE_INFRASTRUCTURE.md)
+- [Evidence collection guide](../phase-000-setup/EVIDENCE_COLLECTION_GUIDE.md)
+- [Evidence privacy policy](../phase-000-setup/EVIDENCE_SECURITY_POLICY.md)
+- [SET-010 evidence](../../evidence/000-setup/SET-010/)
+- [SET-011 status](../phase-000-setup/SET011_STATUS.md)
+- [SET-011 evidence](../../evidence/000-setup/SET-011/)
+- [SET-012 status](../phase-000-setup/SET012_STATUS.md)
+- [SET-012 source and evidence register](../../evidence/000-setup/SET-012/EVIDENCE_REGISTER.md)
+- [Brand guidelines](../phase-000-setup/BRAND_GUIDELINES.md) and [SET-013 status](../phase-000-setup/SET013_STATUS.md)
+- Brand assets and review files (local-only asset `../../assets/brand/README.md`; excluded from this publication pending owner approval)
+- [SET-013 evidence](../../evidence/000-setup/SET-013/EVIDENCE_REGISTER.md)
+- [SET-014 status](../phase-000-setup/SET014_STATUS.md), [findings](../phase-000-setup/REVIEW_FINDINGS_REGISTER.md) and [pre-handover report](../phase-000-setup/PRE_HANDOVER_READINESS_REPORT.md)
+- [SET-014 evidence](../../evidence/000-setup/SET-014/EVIDENCE_REGISTER.md)
+
+## Root policies
+
+- [README](../../README.md)
+- [Codex repository instructions](../../AGENTS.md) — file exists; runtime instruction loading not independently observable.
+- [Security policy](../../SECURITY.md)
+- [Contribution guide](../../CONTRIBUTING.md)
+- [Changelog](../../CHANGELOG.md)
+- [License decision status](../decisions/LICENSE_DECISION.md); the existing LICENSE text remains owner-approval-required.
+
+## External and unavailable sources
+
+- Original Manorax Complete Development Handbook V3.0: unavailable; SET-005 BLOCKED.
+- Official competition rules: detailed edition-specific packet pending under SET-012.
+- Actual ChatGPT Project settings and conversation evidence: owner verification required.

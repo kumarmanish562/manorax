@@ -1,0 +1,15 @@
+# Competition Evidence Matrix
+
+Judging categories and weights remain the owner-supplied baseline. SET-012 verified public facts about the strongest organizer candidate. The official rubric for the applicable edition is still open. See the [compliance matrix](../docs/master/COMPETITION_COMPLIANCE_MATRIX.md).
+
+| Category | Owner-supplied weight | Available evidence | Gaps | Status / risk |
+| --- | ---: | --- | --- | --- |
+| Lifecycle Coverage and Depth | 30 marks | Phase 000 task evidence EVD-000-001–014 and lifecycle matrix | Phases 001–009 have no execution evidence; Phase 000 exit not complete | PARTIAL; handbook and task gaps |
+| Codex Capability Use and Fit | 25 marks | Session/task records and capability matrix | SET-001–005 tool provenance incomplete; model metadata unavailable | PARTIAL; no inflated attribution |
+| Model and Reasoning-Effort Discipline | 20 marks | Actual model exposed in SET-011–014, model policy and decision log | Reasoning effort and earlier model gaps remain; no resource metrics | INCOMPLETE; accepted evidence format pending |
+| Working Result and Engineering Craft | 15 marks | Documentation, environment smoke-check records, local Git smoke test | No production application implementation or runnable release | NOT_VERIFIED; working-result requirement unmet at current stage |
+| Problem Worth Solving and Originality | 10 marks | Owner-supplied objective in project docs | User discovery/validation not performed; official rules unverified | PLANNED; no market or originality claim beyond owner objective |
+
+The owner baseline lists a public GitHub repository with authentic history and AGENTS.md, a Codex Evidence Pack, and a live URL or runnable release. See the [deliverable register](../docs/phase-000-setup/DELIVERABLE_REGISTER.md) for current evidence and remaining approvals.
+
+SET-015 consolidated available lifecycle evidence but does not change competition readiness. The applicable official edition, rulebook, eligibility, schedule, and submission criteria remain unverified. See [SET-012](000-setup/SET-012/EVIDENCE_REGISTER.md) and [phase gaps](000-setup/PHASE_EVIDENCE_GAPS.md).
