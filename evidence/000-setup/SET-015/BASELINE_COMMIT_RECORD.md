@@ -10,3 +10,10 @@
 - `main` remains at `42d8b99cedf8cb79c40be1048024749c39593634` (`Initial commit`). No `prod` branch is created; it is reserved for an approved release.
 - Commit validation: exact manifest path match, staged link/security scan, and `git diff --cached --check` passed before commit. Commit output recorded 264 files changed, 13,525 insertions and 2 deletions.
 - Remote push/readback: pending. No force push, tag, merge, milestone closure, or deployment performed.
+
+## Push attempt
+
+- Command: `git push --set-upstream origin dev`.
+- Result: FAILED before authentication. Git reported it could not read the GitHub HTTPS username because terminal prompts were disabled.
+- No remote reference update was confirmed. Neither commit is recorded as published.
+- Required continuation: authenticate with GitHub using the configured credential manager or approved SSH setup, then retry the same non-force push and verify `origin/dev`. Do not paste credentials into chat or evidence.

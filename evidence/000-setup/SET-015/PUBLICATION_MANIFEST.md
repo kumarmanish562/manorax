@@ -275,3 +275,7 @@
 - `evidence/templates/VALIDATION_TEMPLATE.md`
 - `scripts/smoke_playwright.py`
 - `scripts/verify-environment.ps1`
+
+## Push attempt
+
+The authorized push was attempted with `git push --set-upstream origin dev` and failed because no HTTPS username was available to the noninteractive command. No remote update is confirmed. Authenticate through an approved Git credential flow and retry; never put a token in this manifest.
