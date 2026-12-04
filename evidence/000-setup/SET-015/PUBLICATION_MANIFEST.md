@@ -296,3 +296,11 @@ The authorized push was attempted with `git push --set-upstream origin dev` and 
 - `assets/brand/tokens/brand-tokens.css`
 - `assets/brand/tokens/colors.json`
 - `assets/brand/tokens/typography.json`
+
+
+## Follow-up asset commit and retry
+
+- Local follow-up commit: `aab80982d614ccf8690a2066a77824eb648aa806` on `dev`, adding the 17 listed provisional assets and related documentation updates.
+- HTTPS retry (`git push --set-upstream origin dev`): failed because Git could not read a GitHub username; no credential helper was configured in this environment.
+- SSH retry to the same repository: failed host key verification. No remote update is confirmed.
+- Current state: push remains pending; use a functioning approved credential manager or verified SSH host setup, then retry without force and verify the remote `dev` SHA.

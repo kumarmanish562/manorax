@@ -17,3 +17,11 @@
 - Result: FAILED before authentication. Git reported it could not read the GitHub HTTPS username because terminal prompts were disabled.
 - No remote reference update was confirmed. Neither commit is recorded as published.
 - Required continuation: authenticate with GitHub using the configured credential manager or approved SSH setup, then retry the same non-force push and verify `origin/dev`. Do not paste credentials into chat or evidence.
+
+
+## Authorized follow-up publication commit
+
+- Commit: `aab80982d614ccf8690a2066a77824eb648aa806` (`chore(brand): publish provisional review assets`) on local `dev`.
+- Scope: the 17 owner-authorized provisional brand files and 14 related documentation/evidence updates; the manifest records the intended 281-path branch package.
+- Validation: staged diff check passed; 516 relative Markdown links checked, 0 broken; asset hash and static checks are recorded in the SET-013 and session evidence.
+- Push attempts after the owner reported authentication ready: HTTPS still failed because Git could not read an HTTPS username and no credential helper was configured; SSH failed host key verification. No remote ref update was confirmed. Commit remains local-only pending usable GitHub credential/host verification.

@@ -26,3 +26,8 @@ The owner authorized the branch layout and publication scope. A local `dev` bran
 ## Owner scope update and asset check
 
 The owner changed the earlier exclusion and explicitly authorized publication of all 17 provisional brand files to `dev`, without selecting a logo or approving production use. Recomputed the 14 registered SHA-256 digests: all matched. Static checks parsed SVG XML and JSON, checked PNG signatures, and found no active SVG/HTML elements or remote asset references. This is a bounded file-integrity/static screen, not a full forensic security review.
+
+
+## Authorized asset publication and push retry
+
+On 2026-12-04, committed owner-authorized provisional review assets on local `dev` as `aab80982d614ccf8690a2066a77824eb648aa806` (`chore(brand): publish provisional review assets`). Scope was 17 brand files plus 14 documentation/evidence updates. `git diff --cached --check` passed; 516 Markdown relative links were checked with 0 broken. The prior recorded asset hash/static checks passed. Push was retried over HTTPS and failed because no GitHub username/credential helper was available to Git; an SSH retry failed host key verification. No remote update was verified. No credential values were read or exposed.
