@@ -1,0 +1,36 @@
+{
+  "family": {
+    "primary": [
+      "Inter",
+      "Segoe UI",
+      "system-ui",
+      "sans-serif"
+    ],
+    "mono": [
+      "JetBrains Mono",
+      "Consolas",
+      "Cascadia Mono",
+      "monospace"
+    ]
+  },
+  "weight": {
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700
+  },
+  "lineHeight": {
+    "body": 1.5,
+    "heading": 1.14
+  },
+  "heading": {
+    "h1": "2.25rem",
+    "h2": "1.75rem",
+    "h3": "1.25rem"
+  },
+  "usage": {
+    "primary": "Prose, interface labels and headings. Use installed family or local fallback.",
+    "mono": "Code, IDs and technical values. CDN loading and font bundling are outside this preview."
+  },
+  "status": "Working family selection; hierarchy proposed"
+}

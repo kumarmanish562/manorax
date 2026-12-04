@@ -1,0 +1,19 @@
+Isolated local smoke test only; not production repository history.
+Scratch directory: unique `.set007-smoke-*` under workspace; removed after test.
+Temporary identity: `MANORAX SET-007 Smoke Test` / synthetic `.invalid` address (repository-local only; not a personal email).
+
+git init --initial-branch=main: exit 0
+git status --short (before staging): showed `?? smoke.txt`; exit 0
+git add smoke.txt: exit 0
+git diff --cached --check: exit 0
+git diff --cached --stat: `smoke.txt | 1 +`; exit 0
+git commit -m "test(set-007): verify isolated git workflow": exit 0
+Temporary commit: b49b2a4a7a1599d802f6d3d4426e189fd0d1f6ad
+git log -1: `b49b2a4 test(set-007): verify isolated git workflow`; exit 0
+git switch -c docs/set007-smoke: exit 0
+git switch main: exit 0
+git status --short --branch: `## main`; exit 0
+Cleanup: removed only verified unique scratch directory; no production repo files were in it.
+
+Initial sandboxed remote check (separate from scratch test): `git ls-remote --heads origin` failed to connect to github.com:443; exit 1.
+After approval for the read-only network operation: `git ls-remote --heads origin` exit 0; returned `42d8b99cedf8cb79c40be1048024749c39593634 refs/heads/main`, matching local HEAD. The command exposed no account identity; no push or authentication flow occurred.

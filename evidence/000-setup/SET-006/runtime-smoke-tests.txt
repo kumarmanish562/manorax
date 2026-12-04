@@ -1,0 +1,42 @@
+ENV-T01 Node runtime
+Command: node --version
+Observed: v24.21.0
+Command: node -e "console.log('node-smoke', 2+2)"
+Observed stdout: node-smoke 4
+Result: PASS
+
+ENV-T02 Python virtual environment creation
+Attempted in isolated temp location. Tool returned only the initial test heading without completion output or exit code; no temp directory remained on follow-up inspection.
+Command: python -m venv <unique temp path>
+Observed: venv_create_exit=0; venv interpreter reported Python 3.14.7; venv_python_exit=0; temp directory removed.
+Result: PASS for Python 3.14.7; requested 3.13 runtime remains absent.
+
+ENV-T03 SQLite in-memory query
+Command: python -c "import sqlite3; c=sqlite3.connect(':memory:'); print('sqlite',sqlite3.sqlite_version,'query',c.execute('select 6*7').fetchone()[0])"
+Observed: sqlite 3.50.4 query 42
+Result: PASS
+
+ENV-T04 dependency imports
+Observed find_spec: fastapi=False, sqlalchemy=False, pydantic=False, pytest=False, playwright=False
+Result: FAIL (dependencies absent; no installation attempted)
+
+ENV-T05 Python dependency consistency
+Command: create temporary venv, then venv python -m pip check
+Observed: No broken requirements found; pip_check_exit=0; temp directory removed.
+Result: PASS for an empty isolated venv only; application dependencies were not installed.
+ENV-T09 Codex CLI version resolved; configuration inspection partial; see CODEX_SESSION_RECORD.md
+
+Verification script
+Command: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-environment.ps1
+Observed: tabular tool report; Python 3.14 marked INSTALLED_VERSION_REVIEW_REQUIRED; Docker Engine CONFIGURATION_REQUIRED; optional WinGet, PowerShell 7, and GitHub CLI not found.
+Exit code: 0 (script fails only for missing mandatory commands; version-review and engine states are reported but do not fail the process).
+
+Updated verifier execution
+Same command, after mandatory failures were expanded to include mandatory version/configuration states.
+Observed mandatory failures: Windows release VERSION_REVIEW; PowerShell 7 MISSING; WinGet MISSING; Python VERSION_REVIEW; Docker Engine CONFIGURATION_REQUIRED.
+Observed final process exit: 1.
+
+Playwright smoke script
+File: scripts/smoke_playwright.py
+Syntax validation: Python AST parse passed (no package import or browser launch performed).
+Functional result: NOT_RUN; dependencies and Chromium absent.

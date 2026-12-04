@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title description">
+  <title id="title">Concept C — Switch X</title>
+  <desc id="description">One diagonal carries through the crossing. The other breaks at the junction and resumes on the far side.</desc>
+  <path d="M25 24l46 48M70 25L57 39M39 57L25 71" fill="none" stroke="#8B5CF6" stroke-width="10" stroke-linecap="round"/>
+  <rect x="15" y="14" width="19" height="19" rx="3" fill="#8B5CF6"/>
+  <rect x="62" y="63" width="19" height="19" rx="3" fill="#8B5CF6"/>
+</svg>

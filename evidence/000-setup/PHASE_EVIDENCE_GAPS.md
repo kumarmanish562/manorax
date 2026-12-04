@@ -1,0 +1,15 @@
+# Phase 000 Evidence Gaps
+
+| Gap | Tasks | Remaining evidence |
+|---|---|---|
+| Original source | SET-005, SET-009, all acceptance | Authentic complete Handbook V3.0 and original MNR backlog |
+| Actual interfaces | SET-003/004/007/008/011 | Owner-provided sanitized ChatGPT/GitHub settings and Projects proof |
+| Environment | SET-006 | Dependency compatibility, Docker Engine, WSL/access, Playwright browser and Antigravity integration tests |
+| Brand | SET-001/002/013 | Search completion, owner selection, production assets, contrast resolutions and applicable license |
+| Competition | SET-012 | Exact edition, official packet, eligibility, dates, rubric and submission format |
+| Approvals | SET-008/011/013/015 | License, external project changes, brand selection and phase/baseline acceptance |
+| Historical provenance | SET-001–009 | Missing contemporaneous prompts/session exports/model/effort details; never reconstruct |
+| Git baseline/publication | SET-007/008/014/015 | Reviewed approved file allowlist, authorized commit, publication and remote readback |
+| Security scope | SET-014/015 | Existing review is pattern/scope-limited, not forensic or external certification |
+
+See central [evidence gap register](../EVIDENCE_GAP_REGISTER.md) and the [blocker register](../../docs/phase-000-setup/PHASE_000_BLOCKER_REGISTER.md). These are evidence limitations, not assertions that the underlying services/documents do not exist.

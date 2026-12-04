@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title description">
+  <title id="title">Concept B — Return loop</title>
+  <desc id="description">Two paths turn around a shared core. Their arrowheads trace a controlled return through the same workflow.</desc>
+  <path d="M20 46V39c0-11 9-20 20-20h18c10 0 18 8 18 18v1M65 32l11 10 9-12M76 50v7c0 11-9 20-20 20H38c-10 0-18-8-18-18v-1M31 64L20 54 11 66" fill="none" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 39l9 9-9 9-9-9z" fill="#8B5CF6"/>
+</svg>

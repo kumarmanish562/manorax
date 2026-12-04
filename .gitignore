@@ -1,0 +1,57 @@
+# Environment configuration and secrets
+.env
+.env.*
+!.env.example
+*.env.local
+*.secret
+secrets/
+credentials/
+credentials.json
+credentials.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Local browser profiles, authentication state, and runtime data
+browser-profiles/
+browser-profile/
+user-data/
+playwright/.auth/
+storage_state*.json
+auth-state*.json
+browser-state.json
+cookies.json
+playwright-report/
+test-results/
+*.sqlite
+*.sqlite3
+*.db
+logs/
+*.log
+*.tmp
+*.temp
+
+# Common local IDE and operating-system files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
