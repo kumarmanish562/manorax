@@ -13,4 +13,4 @@
 | [PROMPT_001.md](PROMPT_001.md) | Actual supplied brief |
 | [EVIDENCE_REGISTER.md](EVIDENCE_REGISTER.md) | Bundle index |
 
-See [SET013_STATUS.md](../../../docs/phase-000-setup/SET013_STATUS.md) and the asset index (local-only asset `../../../assets/brand/ASSET_REGISTER.md`; excluded from this publication pending owner approval).
+See [SET013_STATUS.md](../../../docs/phase-000-setup/SET013_STATUS.md), and the [asset index](../../../assets/brand/ASSET_REGISTER.md).

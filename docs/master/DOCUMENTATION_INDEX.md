@@ -53,8 +53,8 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [SET-011 evidence](../../evidence/000-setup/SET-011/)
 - [SET-012 status](../phase-000-setup/SET012_STATUS.md)
 - [SET-012 source and evidence register](../../evidence/000-setup/SET-012/EVIDENCE_REGISTER.md)
-- [Brand guidelines](../phase-000-setup/BRAND_GUIDELINES.md) and [SET-013 status](../phase-000-setup/SET013_STATUS.md)
-- Brand assets and review files (local-only asset `../../assets/brand/README.md`; excluded from this publication pending owner approval)
+- [Brand guidelines](../phase-000-setup/BRAND_GUIDELINES.md) and [SET-013 status](../phase-000-setup/SET013_STATUS.md)[
+- [Brand assets and review files](../../assets/brand/README.md)
 - [SET-013 evidence](../../evidence/000-setup/SET-013/EVIDENCE_REGISTER.md)
 - [SET-014 status](../phase-000-setup/SET014_STATUS.md), [findings](../phase-000-setup/REVIEW_FINDINGS_REGISTER.md) and [pre-handover report](../phase-000-setup/PRE_HANDOVER_READINESS_REPORT.md)
 - [SET-014 evidence](../../evidence/000-setup/SET-014/EVIDENCE_REGISTER.md)

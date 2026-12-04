@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">MANORAX social preview</title>
+  <desc id="description">Provisional wordmark and an abstract workflow diagram with three routes meeting at a verified endpoint.</desc>
+  <rect width="1280" height="640" fill="#0B0F19"/>
+  <rect x="0" y="0" width="8" height="640" fill="#8B5CF6"/>
+  <path d="M64 597H1216" stroke="#2A324A" stroke-width="1"/>
+  <g transform="translate(876 229)" fill="none">
+    <rect width="340" height="182" rx="18" fill="#151B2B" stroke="#303851"/>
+    <path d="M34 41h75l59 50h104M34 91h238M34 141h75l59-50" stroke="#4E5674" stroke-width="2"/>
+    <path d="M34 41h75l59 50h104" stroke="#A78BFA" stroke-width="2.5"/>
+    <rect x="28" y="35" width="12" height="12" rx="2" fill="#A78BFA"/>
+    <rect x="28" y="85" width="12" height="12" rx="2" fill="#151B2B" stroke="#64748B"/>
+    <rect x="28" y="135" width="12" height="12" rx="2" fill="#151B2B" stroke="#64748B"/>
+    <path d="M168 80l11 11-11 11-11-11z" fill="#8B5CF6"/>
+    <circle cx="280" cy="91" r="22" fill="#151B2B" stroke="#A78BFA" stroke-width="2.5"/>
+    <path d="M271 91l6 6 12-13" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="64" y="211" fill="#A78BFA" font-family="Consolas, monospace" font-size="15" letter-spacing="2.4">PROVISIONAL WORDMARK</text>
+  <text x="61" y="287" fill="#F8FAFC" font-family="Inter, 'Segoe UI', sans-serif" font-size="96" font-weight="700" letter-spacing="-2.5">MANORAX</text>
+  <text x="65" y="326" fill="#F8FAFC" font-family="Inter, 'Segoe UI', sans-serif" font-size="32" font-weight="600">Intelligent Self-Healing Automation Platform</text>
+  <text x="65" y="361" fill="#A78BFA" font-family="Inter, 'Segoe UI', sans-serif" font-size="26">Automate once. Evolve forever.</text>
+</svg>

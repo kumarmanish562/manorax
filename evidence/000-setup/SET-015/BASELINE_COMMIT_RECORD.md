@@ -4,7 +4,7 @@
 - Commit: `136a0586a557ac7ef5a49a4337020db5357ef450`.
 - Message: `chore(setup): establish Phase 000 project foundation on dev`.
 - Scope: 264 exact paths listed in [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md).
-- Owner direction followed: all 17 `assets/brand/` files excluded because concepts/previews are unapproved.
+- The initial package commit excluded brand assets. On 2026-12-04 the owner authorized their separate provisional publication; this does not approve a logo selection, production use, or asset license.
 - Existing `LICENSE` blob is inherited unchanged from the already-public initial commit. Its owner approval remains `OWNER_APPROVAL_REQUIRED`; no license selection is inferred.
 - This local setup package commit is **not** a Phase 000 completion baseline. Phase 000 remains BLOCKED.
 - `main` remains at `42d8b99cedf8cb79c40be1048024749c39593634` (`Initial commit`). No `prod` branch is created; it is reserved for an approved release.

@@ -2,11 +2,11 @@
 
 - Intended destination: public GitHub repository `kumarmanish562/manorax`, branch `dev`.
 - Branch roles: `dev` integration; `main` stable; `prod` reserved until an approved production release.
-- Manifest status: committed locally at `136a0586a557ac7ef5a49a4337020db5357ef450`; remote publication is pending verification.
-- Candidate paths: 264.
-- Owner direction: exclude unapproved visual assets. Entire local `assets/brand/` directory (17 files at inspection) is excluded. No brand concept, preview, banner, token or asset register is included.
+- Manifest status: initial 264-path foundation is committed on `dev`; owner subsequently authorized the 17 provisional brand files. A follow-up asset commit and push are pending.
+- Full intended `dev` branch setup package: 281 paths (the initial 264-path foundation plus the 17-file brand set).
+- Owner direction updated 2026-12-04: include all 17 provisional brand files in the `dev` push. This authorizes publication only; logo selection and production approval remain pending.
 - Existing `LICENSE` is unchanged and inherited from the already-public initial commit. Its owner approval remains `OWNER_APPROVAL_REQUIRED`; this manifest does not select or approve a license.
-- The candidate includes all other non-ignored untracked project foundation files plus the current modified `README.md`. Secrets, ignored files, and unapproved brand assets are excluded.
+- The initial commit includes the non-ignored setup files and modified `README.md`; the follow-up commit adds the 17 brand files. Ignored files and secrets are excluded.
 - No remote settings, branch protection, deployment, or `prod` branch are configured by this manifest.
 
 ## Exact candidate path allowlist
@@ -279,3 +279,20 @@
 ## Push attempt
 
 The authorized push was attempted with `git push --set-upstream origin dev` and failed because no HTTPS username was available to the noninteractive command. No remote update is confirmed. Authenticate through an approved Git credential flow and retry; never put a token in this manifest.
+- `assets/brand/ASSET_REGISTER.md`
+- `assets/brand/LICENSES.md`
+- `assets/brand/README.md`
+- `assets/brand/banners/documentation-banner.svg`
+- `assets/brand/banners/github-readme-banner.png`
+- `assets/brand/banners/github-readme-banner.svg`
+- `assets/brand/banners/github-social-preview.png`
+- `assets/brand/banners/github-social-preview.svg`
+- `assets/brand/concepts/concept-a.svg`
+- `assets/brand/concepts/concept-b.svg`
+- `assets/brand/concepts/concept-c.svg`
+- `assets/brand/previews/brand-preview.html`
+- `assets/brand/previews/icon-preview.png`
+- `assets/brand/previews/logo-preview.png`
+- `assets/brand/tokens/brand-tokens.css`
+- `assets/brand/tokens/colors.json`
+- `assets/brand/tokens/typography.json`

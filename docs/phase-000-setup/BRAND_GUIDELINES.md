@@ -23,7 +23,7 @@
 | Initial version | `0.1.0-dev` |
 | Target competition release | `1.0.0` |
 
-MANORAX is retained as a provisional development name under [ADR-0001](../decisions/ADR-0001-PROVISIONAL-NAME.md). The decision permits continued development under the working name; it does not establish trademark ownership, legal clearance, or unrestricted commercial-use rights.
+MANORAX is retained as a provisional development name under [ADR-0001](../decisions/ADR-0001-PROVISIONAL-NAME.md)[. The decision permits continued development under the working name; it does not establish trademark ownership, legal clearance, or unrestricted commercial-use rights.
 
 ## Brand meaning
 
@@ -55,8 +55,8 @@ These are the supplied working specifications. They do not imply final logo appr
 
 The local brand system favors clear geometry, a restrained violet palette and legibility across dark and light surfaces. Electric Violet is represented by the `manorax-violet` token with the same `#8B5CF6` value. Supporting and semantic colors stay proposed.
 
-- Three concept masters and the asset register (local-only asset `../../assets/brand/ASSET_REGISTER.md`; excluded from this publication pending owner approval) are ready for owner selection. The proposed primary direction is A, the Elbow M. The [asset specification](BRAND_ASSET_SPECIFICATION.md) records provisional clear space, minimum sizes, correct usage, variants and icon exports.
-- Brand review page (local-only asset `../../assets/brand/previews/brand-preview.html`; excluded from this publication pending owner approval) shows the logo proofs, theme samples, semantic colors, typography and conceptual workflow states. Pair state glyphs with explicit labels. See the [contrast report](BRAND_ACCESSIBILITY_REPORT.md) for supported foreground/background combinations.
+- [Three concept masters and the asset register](../../assets/brand/ASSET_REGISTER.md) are ready for owner selection. The proposed primary direction is A, the Elbow M. The [asset specification](BRAND_ASSET_SPECIFICATION.md) records provisional clear space, minimum sizes, correct usage, variants and icon exports.
+- [Brand review page](../../assets/brand/previews/brand-preview.html) shows the logo proofs, theme samples, semantic colors, typography and conceptual workflow states. Pair state glyphs with explicit labels. See the [contrast report](BRAND_ACCESSIBILITY_REPORT.md) for supported foreground/background combinations.
 - The provisional README and GitHub social artwork and documentation banner use the wordmark, title and tagline. Use the documentation artwork as a visual reference for engineering and competition materials. Final publication and use of an approved logo remain owner decisions.
 - [Brand licensing](BRAND_LICENSE_REGISTER.md) distinguishes original draft assets, font terms and unresolved owner permissions.
 

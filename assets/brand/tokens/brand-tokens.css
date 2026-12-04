@@ -1,0 +1,50 @@
+/* SET-013 working references. Load only in the brand preview until design integration is approved. */
+:root {
+  --brand-color-manorax-violet: #8B5CF6;
+  --brand-color-midnight: #0B0F19;
+  --brand-color-graphite: #151B2B;
+  --brand-color-soft-violet: #A78BFA;
+  --brand-color-cloud-white: #F8FAFC;
+  --brand-color-slate: #64748B;
+  --brand-color-success: #22C55E;
+  --brand-color-warning: #F59E0B;
+  --brand-color-error: #EF4444;
+  --brand-color-information: #3B82F6;
+  --brand-color-repair: #A78BFA;
+  --brand-color-neutral: #94A3B8;
+  --brand-color-violet-ink: #6D28D9;
+  --brand-font-primary: Inter, "Segoe UI", system-ui, sans-serif;
+  --brand-font-mono: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+  --brand-weight-regular: 400;
+  --brand-weight-medium: 500;
+  --brand-weight-semibold: 600;
+  --brand-weight-bold: 700;
+  --brand-size-h1: 2.25rem;
+  --brand-size-h2: 1.75rem;
+  --brand-size-h3: 1.25rem;
+  --brand-line-body: 1.5;
+  --brand-line-heading: 1.14;
+  --brand-space-1: 0.25rem;
+  --brand-space-2: 0.5rem;
+  --brand-space-3: 0.75rem;
+  --brand-space-4: 1rem;
+  --brand-space-6: 1.5rem;
+  --brand-space-8: 2rem;
+  --brand-radius-sm: 0.375rem;
+  --brand-radius-md: 0.75rem;
+  --brand-radius-lg: 1.125rem;
+}
+[data-brand-theme="dark"] {
+  --brand-theme-surface: var(--brand-color-midnight);
+  --brand-theme-panel: var(--brand-color-graphite);
+  --brand-theme-text: var(--brand-color-cloud-white);
+  --brand-theme-muted: var(--brand-color-neutral);
+  --brand-theme-accent: var(--brand-color-soft-violet);
+}
+[data-brand-theme="light"] {
+  --brand-theme-surface: var(--brand-color-cloud-white);
+  --brand-theme-panel: var(--brand-color-cloud-white);
+  --brand-theme-text: var(--brand-color-midnight);
+  --brand-theme-muted: var(--brand-color-slate);
+  --brand-theme-accent: var(--brand-color-violet-ink);
+}

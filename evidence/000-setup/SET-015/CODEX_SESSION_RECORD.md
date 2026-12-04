@@ -22,3 +22,7 @@ The owner authorized the branch layout and publication scope. A local `dev` bran
 ## Push attempt
 
 `git push --set-upstream origin dev` failed before authentication because the noninteractive command could not read a GitHub HTTPS username. No remote ref update was confirmed. No credential was read or exposed.
+
+## Owner scope update and asset check
+
+The owner changed the earlier exclusion and explicitly authorized publication of all 17 provisional brand files to `dev`, without selecting a logo or approving production use. Recomputed the 14 registered SHA-256 digests: all matched. Static checks parsed SVG XML and JSON, checked PNG signatures, and found no active SVG/HTML elements or remote asset references. This is a bounded file-integrity/static screen, not a full forensic security review.

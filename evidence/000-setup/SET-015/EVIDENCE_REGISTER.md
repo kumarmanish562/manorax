@@ -23,4 +23,4 @@ Source: actual SET-015 task brief supplied by the owner and local workspace/repo
 
 Supporting evidence EVD-000-001 through EVD-000-014 remains in its original task directories. Historical session and prompt gaps are retained in the phase gap register.
 
-- [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md) ? exact branch and candidate file scope; excludes unapproved artwork.
+- [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md) ? exact branch and publication scope; provisional artwork publication is owner-authorized while selection and production approval remain pending.

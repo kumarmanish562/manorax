@@ -1,0 +1,102 @@
+{
+  "status": "Working colors and proposed supporting roles",
+  "colors": {
+    "manorax-violet": {
+      "hex": "#8B5CF6",
+      "usage": "Primary accent and concept fill",
+      "role": "accent / graphic",
+      "approval": "working"
+    },
+    "midnight": {
+      "hex": "#0B0F19",
+      "usage": "Dark canvas and light theme ink",
+      "role": "background / foreground",
+      "approval": "working"
+    },
+    "graphite": {
+      "hex": "#151B2B",
+      "usage": "Raised dark surface and dark ink on light",
+      "role": "background / foreground",
+      "approval": "working"
+    },
+    "soft-violet": {
+      "hex": "#A78BFA",
+      "usage": "Supporting tint for dark surfaces",
+      "role": "accent / foreground",
+      "approval": "proposed"
+    },
+    "cloud-white": {
+      "hex": "#F8FAFC",
+      "usage": "Light canvas and text on dark surfaces",
+      "role": "background / foreground",
+      "approval": "proposed"
+    },
+    "slate": {
+      "hex": "#64748B",
+      "usage": "Secondary text on light backgrounds",
+      "role": "foreground",
+      "approval": "proposed"
+    },
+    "success": {
+      "hex": "#22C55E",
+      "usage": "Verified success indicator on dark backgrounds",
+      "role": "status marker",
+      "approval": "proposed"
+    },
+    "warning": {
+      "hex": "#F59E0B",
+      "usage": "Caution and approval indicator on dark backgrounds",
+      "role": "status marker",
+      "approval": "proposed"
+    },
+    "error": {
+      "hex": "#EF4444",
+      "usage": "Failure indicator on dark backgrounds",
+      "role": "status marker",
+      "approval": "proposed"
+    },
+    "information": {
+      "hex": "#3B82F6",
+      "usage": "Active and informational indicator on dark backgrounds",
+      "role": "status marker",
+      "approval": "proposed"
+    },
+    "repair": {
+      "hex": "#A78BFA",
+      "usage": "Repair proposal and validation indicator on dark backgrounds",
+      "role": "status marker",
+      "approval": "proposed"
+    },
+    "neutral": {
+      "hex": "#94A3B8",
+      "usage": "Inactive indicator and supporting text on dark backgrounds",
+      "role": "status marker / foreground",
+      "approval": "proposed"
+    },
+    "violet-ink": {
+      "hex": "#6D28D9",
+      "usage": "High contrast violet for text and symbols on light",
+      "role": "foreground / graphic",
+      "approval": "proposed"
+    }
+  },
+  "themes": {
+    "dark": {
+      "surface": "midnight",
+      "panel": "graphite",
+      "text": "cloud-white",
+      "muted": "neutral",
+      "accent": "soft-violet",
+      "statusMarker": "status color"
+    },
+    "light": {
+      "surface": "cloud-white",
+      "panel": "cloud-white",
+      "text": "midnight",
+      "muted": "slate",
+      "accent": "violet-ink",
+      "statusMarker": "midnight with labeled status"
+    }
+  },
+  "accessibility": "See BRAND_ACCESSIBILITY_REPORT.md. Use dark ink and an explicit label with light-theme status colors."
+}

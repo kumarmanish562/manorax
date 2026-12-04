@@ -16,7 +16,7 @@ Paths below are actual files present at assessment. “Available” means the ar
 | D-010 / SET-010 | `evidence/` indexes, registers, templates and `evidence/000-setup/SET-010/` | Evidence governance | EVD-000-010 | Not committed; historical gaps remain |
 | D-011 / SET-011 | `docs/phase-000-setup/GITHUB_PROJECT_SETUP.md`; issue drafts/registers; `.github/ISSUE_TEMPLATE/`; `evidence/000-setup/SET-011/` | Local proposals/templates | EVD-000-011 | No live Project or external writes verified |
 | D-012 / SET-012 | Competition docs and `evidence/000-setup/SET-012/` | Public candidate sources plus owner baseline | EVD-000-012 | Rulebook/edition/compliance unverified |
-| D-013 / SET-013 | `assets/brand/`; brand docs; `evidence/000-setup/SET-013/` | Generated provisional concepts and previews | EVD-000-013 | Not owner-approved; no final production assets |
+| D-013 / SET-013 | `assets/brand/`; brand docs; `evidence/000-setup/SET-013/` | Generated provisional concepts and previews | EVD-000-013 | Provisional publication to dev separately authorized; logo selection and production approval remain pending |
 | D-014 / SET-014 | Audit reports, finding/correction registers and `evidence/000-setup/SET-014/` | Local review/corrections | EVD-000-014 | Five local fixes verified, no task commit |
 | D-015 / SET-015 | `docs/phase-000-setup/PHASE_000_*`; `HANDOVER_TO_PHASE_001.md`; `evidence/000-setup/SET-015/`; phase summaries | Current actual assessment | EVD-000-015 | `136a0586a557ac7ef5a49a4337020db5357ef450` on local `dev`; assessment commit is not phase baseline certification |
 

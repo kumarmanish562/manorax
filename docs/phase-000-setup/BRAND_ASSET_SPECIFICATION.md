@@ -1,4 +1,4 @@
-# MANORAX Brand Asset Specification
+[# MANORAX Brand Asset Specification
 
 ## Concepts available for selection
 
@@ -8,7 +8,7 @@
 | B — Return loop | Continuous automation | Two paths turn around a shared core. Their arrowheads trace a controlled return through the same workflow. | Expresses repeat use and repair most clearly. At small sizes the arrows may read as squared tips. |
 | C — Switch X | Workflow transformation | One diagonal carries through the crossing. The other breaks at the junction and resumes on the far side. | Shows a change of route with simple geometry. The X has a weaker connection to the name than Concept A. |
 
-Recommend **A — Elbow M**. It gives the clearest initial and the simplest silhouette at 16 px. At this size the terminal on A and the corner accents on C lose detail, while B's arrowheads become hard to distinguish. At 24–32 px the three concepts differentiate more clearly. Actual previews: full concepts (local-only asset `../../assets/brand/previews/logo-preview.png`; excluded from this publication pending owner approval), size and mono proofs (local-only asset `../../assets/brand/previews/icon-preview.png`; excluded from this publication pending owner approval), editable local review (local-only asset `../../assets/brand/previews/brand-preview.html`; excluded from this publication pending owner approval).
+Recommend **A — Elbow M**. It gives the clearest initial and the simplest silhouette at 16 px. At this size the terminal on A and the corner accents on C lose detail, while B's arrowheads become hard to distinguish. At 24–32 px the three concepts differentiate more clearly. Actual previews: [full concepts](../../assets/brand/previews/logo-preview.png), [size and mono proofs](../../assets/brand/previews/icon-preview.png), [editable local review](../../assets/brand/previews/brand-preview.html).
 
 ## Provisional scale and variant rules
 
