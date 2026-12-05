@@ -46,3 +46,36 @@
 - `git log -1 --oneline --decorate`: `42d8b99 (HEAD -> main, origin/main, origin/HEAD) Initial commit`; exit 0; no SET-009 commit created.
 
 These checks do not verify external sources, ChatGPT/GitHub settings, Codex runtime instruction loading, license approval, or Handbook V3.0 content.
+
+
+## Current DOC-T01?T20 matrix (2026-12-04)
+
+Status: PARTIALLY_VERIFIED overall. PASS refers to local document coverage/existence in the stated scope, not source approval, product implementation or external configuration. Final measured validation is captured in documentation-refresh-2026-12-04.json and LINK_VALIDATION_REPORT.md.
+
+| Check | Result | Actual evidence / remaining limits |
+| --- | --- | --- |
+| DOC-T01 README | PASS | Identity, objective, planned MVP/stack, conceptual overview, ten phases, environment limits, security/testing/Codex, owner competition baseline, license and navigation reviewed; stale branch statement corrected |
+| DOC-T02 AGENTS | PASS | Original contract preserved; identity, objective, phases and canonical policy references added; automatic runtime loading and ChatGPT configuration NOT_VERIFIED |
+| DOC-T03 identity | PASS | Core supplied values checked across README, brand guidelines, overview and master instructions; ADR remains provisional |
+| DOC-T04 requirements | PASS for interim preservation | Fifteen BASE rows reviewed against available master instructions sections; no new product requirement; handbook extraction BLOCKED |
+| DOC-T05 engineering | PASS | Existing ENGINEERING_STANDARDS.md covers scope, deterministic engineering, source/quality/security controls |
+| DOC-T06 security documentation | PASS for policy coverage | Existing SECURITY.md reviewed against requested topics; private reporting mechanism and runtime controls still unavailable |
+| DOC-T07 Git conventions | PASS | Contribution guide and workflow consistently retain owner-approved main+dev, prod reserved and Conventional Commits |
+| DOC-T08 stack status | PASS for documentation | All proposed technologies retained, optional OpenAI API identified; observed versions separated and historical snapshot labeled |
+| DOC-T09 phases | PASS for planned structure | Ten phase READMEs exist; future artifacts clearly planned; detailed phase work remains INCOMPLETE |
+| DOC-T10 source traceability | INCOMPLETE | Interim exact source sections present; source hierarchy approval and original Handbook/MNR references unavailable |
+| DOC-T11 links | PASS for local targets | Recursive measured target-existence scan; external URLs and anchor destinations NOT_RUN |
+| DOC-T12 duplicate/conflict review | INCOMPLETE | Core policy overlaps and stale records reviewed, scoped corrections made; no byte-identical Markdown found in baseline; repeated historical evidence retained; handbook comparison BLOCKED |
+| DOC-T13 license | OWNER_APPROVAL_REQUIRED | Existing MIT text and license decision preserved; no owner approval supplied |
+| DOC-T14 sensitive information | PASS within bounded scan | Root ignore/env policies and token/key/credential-URL patterns checked; no forensic/full-history certification |
+| DOC-T15 Handbook blocker | PASS | SET-005 remains BLOCKED; no content or MNR tasks invented |
+| DOC-T16 previous tasks | PASS for preservation | SET-001?004 partial, SET-005 blocked, SET-006 in progress, SET-007/008 partial; later historical task statuses not upgraded |
+| DOC-T17 Codex policy | PASS | Existing model/evidence policies reviewed; unavailable effort stays NOT_EXPOSED |
+| DOC-T18 navigation | PASS | Required indexes and real relative targets checked, current inventory linked |
+| DOC-T19 risks | PASS for documentation | Existing risks cover source, brand, configuration, environment, identity, license, competition, session safety, repair and outcomes; stale branch risk corrected; no mitigation falsely closed |
+| DOC-T20 handover | PASS for preparation | SET-010 inputs, validation boundaries, known metadata gaps and no-execution boundary recorded in current audit; SET-010 not executed |
+
+Files modified in current task: AGENTS.md; CONTRIBUTING.md; CHANGELOG.md; README.md; docs/phase-000-setup/BRAND_ASSET_SPECIFICATION.md; docs/master/MASTER_SOURCE_REGISTER.md; REQUIREMENTS_BASELINE.md; REQUIREMENTS_TRACEABILITY_MATRIX.md; RISK_REGISTER.md; TECHNOLOGY_STACK.md; PROJECT_STATUS.md; DOCUMENTATION_INDEX.md; docs/phase-000-setup/PROJECT_STATUS.md; DOCUMENTATION_AUDIT.md; SET009_STATUS.md; the six existing SET-009 evidence Markdown records; evidence/EVIDENCE_INDEX.md. Created documentation-refresh-2026-12-04.json. Existing SECURITY.md, root config, phase standards, original instructions, ADRs and phase placeholders were reviewed without unnecessary replacement. No new architecture/accepted decision or production commit.
+
+
+Final local validation (2026-12-04): 28 required root/master/decision files present; ten phase READMEs present; 253 Markdown files read; 535 relative link targets checked with 0 missing; 44 external URLs skipped; 0 documentation heading findings; 0 byte-identical Markdown groups; 0 targeted token/key/credential-URL findings and 0 local personal-path flags in the scanned Markdown. Core identity checks passed in four documents; all 18 technology terms and all 15 BASE identifiers retained. git diff --check exit 0; staged-file query exit 0 with no paths. HEAD remains 33e29ba66b0fc56dde368189e8e18b895d4faf76 on dev; not a commit created by this task. Counts and snapshot UTC timestamp are in documentation-refresh-2026-12-04.json. Anchors, external URLs, runtime behavior, full Git history and external settings were not verified. Inventory snapshot hashes precede these final count notes.

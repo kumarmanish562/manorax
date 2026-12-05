@@ -37,3 +37,8 @@
 ## Handover to SET-011
 
 Use the evidence index, SET-010 inventory, gap register, and repository status to prepare GitHub Project management only after SET-008 ownership/access and publication dependencies are resolved. Verify actual account/permissions and project state before changes; do not create duplicates. Keep SET-002 through SET-009 gaps and SET-005 BLOCKED. No GitHub Project was created or changed by SET-010.
+
+
+## Current review (2026-12-04)
+
+VERIFIED for local evidence infrastructure only. Current EVD-T01?T20 results, inventory and known limits are in [verification](../../evidence/000-setup/SET-010/EVIDENCE_VERIFICATION.md) and [dated capture](../../evidence/000-setup/SET-010/evidence-refresh-2026-12-04.json). Actual model gpt-6.1-sol; effort NOT_EXPOSED. This session retained original evidence, added PROMPT_002 and current capture, refreshed dated central summaries and classified Git references. Historical attribution/model/effort authenticity remains NOT_VERIFIED when source support is unavailable. No preceding task/phase completion or publication inferred. Required infrastructure checklist satisfied within recorded local scope; historical source, UI/authentication, license, Handbook and competition gaps remain open. SET-011 handover prepared; SET-011 not executed.

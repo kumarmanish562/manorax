@@ -5,7 +5,7 @@ Notable changes will be recorded here. No release is claimed; GitHub release sta
 ## [Unreleased]
 
 ### Added
-- Phase 000 documentation foundation, governance policies, source/status records, and SET-009 evidence artifacts (prepared in the working tree; not committed or published).
+- Phase 000 documentation foundation, governance policies, source/status records, and SET-009 evidence artifacts. An earlier setup snapshot exists on `dev`; current documentation revisions remain uncommitted.
 - Safe `.env.example` placeholder and project `.gitignore` rules.
 
 ### Changed
@@ -18,7 +18,7 @@ Notable changes will be recorded here. No release is claimed; GitHub release sta
 - None recorded.
 
 ### Fixed
-- None recorded.
+- Corrected a malformed documentation heading, a source-register table row, and stale repository-status summaries during the current SET-009 review.
 
 ### Security
 - Added a security policy and documented that private vulnerability reporting and runtime controls are not yet configured or verified.

@@ -1,0 +1,35 @@
+﻿{
+    "task":  "SET-015",
+    "evidence_id":  "EVD-000-015",
+    "captured_at":  "2026-12-05",
+    "phase_status":  "BLOCKED",
+    "assessment_status":  "VERIFIED (assessment scope)",
+    "phase001_readiness":  "CONDITIONAL_PREPARATION_ONLY",
+    "model":  "gpt-6.1-sol",
+    "reasoning_effort":  "NOT_EXPOSED",
+    "branch":  "dev",
+    "head":  "33e29ba66b0fc56dde368189e8e18b895d4faf76",
+    "cached_origin_dev":  "33e29ba66b0fc56dde368189e8e18b895d4faf76",
+    "cached_origin_main":  "42d8b99cedf8cb79c40be1048024749c39593634",
+    "local_main":  "42d8b99cedf8cb79c40be1048024749c39593634",
+    "tags":  [
+
+             ],
+    "working_tree_short_status_count":  186,
+    "prompt_002_sha256":  "B9C65FAABBE9B6505ACFDC544FE1059E9DFCBDCBE4F3D389E75929B0595AB9D1",
+    "prompt_002_sha256_verified_against_attachment":  true,
+    "prior_public_readback_date":  "2026-12-04",
+    "prior_public_dev":  "33e29ba66b0fc56dde368189e8e18b895d4faf76",
+    "prior_public_main":  "b054028...",
+    "live_remote_read":  "UNAVAILABLE",
+    "phase_baseline":  "NOT_ESTABLISHED",
+    "commit_push_tag_or_external_write":  "NOT_PERFORMED",
+    "handbook":  "MISSING",
+    "owner_phase_acceptance":  "NOT_RECORDED",
+    "validation":  {
+                       "json_parse":  "PASS: ConvertFrom-Json parsed current capture",
+                       "markdown_relative_links":  "PASS: 272 Markdown files scanned; 0 broken relative targets (PowerShell regex checker, 2026-12-05)",
+                       "git_diff_check":  "PASS: exit 0; final invocation reported no whitespace errors",
+                       "git_diff_cached_check":  "PASS: exit 0; 0 staged paths"
+                   }
+}

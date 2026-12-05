@@ -16,7 +16,7 @@
 - Initial development version: `0.1.0-dev` (project target, not a released version).
 - Target competition release: `1.0.0` (target, not published).
 
-The supplied brand meaning is MAN (Manish), ORA (Aura, individuality and vision), A (Automation and adaptability), and X (Execution and transformation). Working visual guidance is Electric Violet `#8B5CF6`, Midnight `#0B0F19`, Graphite `#151B2B`, Inter, and JetBrains Mono. SET-013 prepared local concepts and tokens. The final logo and production icons await owner selection.
+The supplied brand meaning is MAN (Manish), ORA (Aura, individuality and vision), A (Automation and adaptability), and X (Execution and transformation). Working visual guidance is Electric Violet `#8B5CF6`, Midnight `#0B0F19`, Graphite `#151B2B`, Inter, and JetBrains Mono. The owner selected Concept A - Elbow M on 2026-12-05 and authorized local logo/icon preparation; the resulting review assets are documented under `assets/brand/`. Original artwork rights/distribution remain unresolved, and application integration/public release has not been authorized. Trademark verification remains pending under SET-002.
 
 MANORAX remains a provisional development name. Preliminary research and outstanding checks are recorded in the [brand clearance report](docs/phase-000-setup/BRAND_CLEARANCE_REPORT.md). No legal or trademark clearance is claimed.
 
@@ -53,9 +53,9 @@ The owner-specified lifecycle has ten phases: 000 Setup & Initialization; 001 Un
 
 ## Current status and blockers
 
-- The documentation and setup baseline is being prepared in the local workspace.
+- An earlier documentation/setup snapshot exists on public `dev`; current documentation revisions are uncommitted. Phase 000 formal completion remains blocked.
 - The original Manorax Complete Development Handbook V3.0 is unavailable; SET-005 is blocked. Handbook architecture, full original MNR backlog, and source-traceable acceptance criteria are not available.
-- SET-014 verified that GitHub `main` is public and matches local `HEAD`. The public tree contains the initial README and LICENSE. Authenticated ownership, private settings and publication approval remain open.
+- SET-008 public API review on 2026-12-04 confirmed the public repository defaults to `main`. Remote `dev` matches local committed HEAD `33e29ba`; remote `main` is `b054028`. Current uncommitted documentation changes remain local. Authenticated ownership and restricted security settings remain unverified.
 - The repository contains MIT license text, but owner approval has not been located. See [license decision](docs/decisions/LICENSE_DECISION.md); do not assume it was approved.
 - SET-002 brand checks, SET-003 ChatGPT Project verification, SET-004 interface settings, SET-006 environment readiness, and SET-007 GitHub identity/editor checks remain open as recorded in the [project status register](docs/master/PROJECT_STATUS.md).
 
@@ -93,7 +93,7 @@ manorax/
 └── scripts/                        # Setup/environment verification scripts only
 ```
 
-The paths above reflect observed documentation areas; future phase folders do not yet contain complete task plans, implementations, or handovers.
+The tree above summarizes the documentation areas. Additional existing paths include `assets/brand/` (provisional review materials) and `.github/ISSUE_TEMPLATE/`. No `.github/workflows/` directory is present. Future phase folders do not yet contain complete task plans, implementations, or handovers.
 
 ## Development environment and usage
 

@@ -44,7 +44,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [SET-009 Status](../phase-000-setup/SET009_STATUS.md)
 - [SET-001–008 supporting records](../phase-000-setup/)
 - [Evidence Index](../../evidence/EVIDENCE_INDEX.md)
-- [SET-009 evidence](../../evidence/000-setup/SET-009/)
+- [SET-009 verification](../../evidence/000-setup/SET-009/DOCUMENTATION_VERIFICATION.md) and [current inventory snapshot](../../evidence/000-setup/SET-009/documentation-refresh-2026-12-04.json)
 - [Evidence infrastructure overview](../phase-000-setup/EVIDENCE_INFRASTRUCTURE.md)
 - [Evidence collection guide](../phase-000-setup/EVIDENCE_COLLECTION_GUIDE.md)
 - [Evidence privacy policy](../phase-000-setup/EVIDENCE_SECURITY_POLICY.md)
@@ -53,10 +53,14 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [SET-011 evidence](../../evidence/000-setup/SET-011/)
 - [SET-012 status](../phase-000-setup/SET012_STATUS.md)
 - [SET-012 source and evidence register](../../evidence/000-setup/SET-012/EVIDENCE_REGISTER.md)
-- [Brand guidelines](../phase-000-setup/BRAND_GUIDELINES.md) and [SET-013 status](../phase-000-setup/SET013_STATUS.md)[
+- [Brand guidelines](../phase-000-setup/BRAND_GUIDELINES.md) and [SET-013 status](../phase-000-setup/SET013_STATUS.md)
+- [Brand availability report](../phase-000-setup/BRAND_CLEARANCE_REPORT.md) — preliminary findings only; EVD-000-002 and all official checks remain open.
+- [ChatGPT Project setup guide](../phase-000-setup/CHATGPT_PROJECT_SETUP.md) — intended configuration only; actual project settings and membership require owner verification under EVD-000-003.
+- [SET-002 evidence](../../evidence/000-setup/SET-002/README.md) and [SET-003 evidence](../../evidence/000-setup/SET-003/README.md).
 - [Brand assets and review files](../../assets/brand/README.md)
 - [SET-013 evidence](../../evidence/000-setup/SET-013/EVIDENCE_REGISTER.md)
 - [SET-014 status](../phase-000-setup/SET014_STATUS.md), [findings](../phase-000-setup/REVIEW_FINDINGS_REGISTER.md) and [pre-handover report](../phase-000-setup/PRE_HANDOVER_READINESS_REPORT.md)
+- [SET-014 current dated refresh](../phase-000-setup/CURRENT_REVIEW_REFRESH_2026-12-05.md)
 - [SET-014 evidence](../../evidence/000-setup/SET-014/EVIDENCE_REGISTER.md)
 
 ## Root policies
@@ -73,3 +77,8 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - Original Manorax Complete Development Handbook V3.0: unavailable; SET-005 BLOCKED.
 - Official competition rules: detailed edition-specific packet pending under SET-012.
 - Actual ChatGPT Project settings and conversation evidence: owner verification required.
+
+
+## Current competition navigation
+
+- [SET-012 requirements and gap framework](../phase-000-setup/COMPETITION_REQUIREMENTS.md) and [current verification](../../evidence/000-setup/SET-012/COMPETITION_VERIFICATION.md). Official rulebook, exact edition and full compliance remain unverified.

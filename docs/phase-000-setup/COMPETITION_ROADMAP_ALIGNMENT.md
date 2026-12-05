@@ -16,3 +16,8 @@ Planning proposal for owner review. Links to CMP items are based on the owner ba
 | 009 Final Submission | Reconcile rules and submit only with authorization | Verify accepted links, evidence export, time and receipt | NOT_RUN; complete deliverables, registration and final approval needed |
 
 Proposed work to review once the edition is confirmed: a prior-work boundary check before Phase 004, evidence format check before more capture, and an independent clean-environment run before final review. Scheduling conflicts cannot be evaluated without an official window. Defer extras such as video or slides until the submission packet establishes scope. Keep proposed GitHub fields, Competition Readiness view and phase milestones unchanged until SET-011 access and authorized changes are available.
+
+
+## Current roadmap review (2026-12-04)
+
+Ten-phase mapping remains internal proposed planning, not verified official lifecycle requirements. Scheduling conflicts cannot be assessed without the official window. Proposed review gates: prior-code eligibility before Build, accepted evidence format before more capture, clean reviewer run before Submission. No MNR tasks, approved architecture, dates or Project configuration changed. SET-011 unresolved.

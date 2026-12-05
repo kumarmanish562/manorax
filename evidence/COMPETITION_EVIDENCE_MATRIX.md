@@ -13,3 +13,15 @@ Judging categories and weights remain the owner-supplied baseline. SET-012 verif
 The owner baseline lists a public GitHub repository with authentic history and AGENTS.md, a Codex Evidence Pack, and a live URL or runnable release. See the [deliverable register](../docs/phase-000-setup/DELIVERABLE_REGISTER.md) for current evidence and remaining approvals.
 
 SET-015 consolidated available lifecycle evidence but does not change competition readiness. The applicable official edition, rulebook, eligibility, schedule, and submission criteria remain unverified. See [SET-012](000-setup/SET-012/EVIDENCE_REGISTER.md) and [phase gaps](000-setup/PHASE_EVIDENCE_GAPS.md).
+
+
+## Current refresh limits (2026-12-04)
+
+Current SET-010 supplies a fresh local inventory, current actual model disclosure, privacy/identifier/link checks and traceability review. These support Phase 000 evidence infrastructure only. Owner-supplied marks remain 30/25/20/15/10; applicable official rubric/format verification is pending SET-012. No predicted scores, working product/release or future-phase execution is claimed. See [current gap register](EVIDENCE_GAP_REGISTER.md).
+
+
+Current SET-012 (2026-12-04) preserves owner-supplied marks and deliverables; exact official category/format/edition NOT_VERIFIED. New [current matrix](000-setup/SET-012/COMPETITION_VERIFICATION.md) records unknown rules, owner arithmetic, source gaps and conditional handover. Candidate-page facts do not verify the owner event. No predicted scores or future-phase evidence invented.
+
+SET-013 current continuation (2026-12-05): provisional local review art and independently rechecked files remain concept/draft evidence. No contest branding requirement or acceptance has been inferred; SET-012 rulebook and accepted evidence format remain unresolved.
+
+SET-013 current local brand outputs now include owner-selected Concept A and validated variants/icons. No contest rule has been found requiring or accepting these assets; SET-012 remains unresolved. No award, compliance or official brand claim.

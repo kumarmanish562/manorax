@@ -1,0 +1,21 @@
+{
+  "captured_utc": "2026-12-04T17:20:29.914894+00:00",
+  "model": "gpt-6.1-sol",
+  "effort": "NOT_EXPOSED",
+  "gcm_supported_path": "C:/Program Files/Git/ucrt64/bin/git-credential-manager.exe",
+  "gcm_version": "3.1.0+5c25c980e233961639704b4201a1e0e0e8a32326",
+  "top_level_version_and_help_exit_codes": [
+    0,
+    0
+  ],
+  "github_help_commands": [
+    "list",
+    "login",
+    "logout"
+  ],
+  "configuration_changes": [],
+  "authentication": "NOT_RUN; approval pending",
+  "new_scratch_commit": "NOT_RUN; approval required",
+  "local_head": "33e29ba66b0fc56dde368189e8e18b895d4faf76",
+  "source": "Authored record of actual terminal observations; not a raw transcript"
+}

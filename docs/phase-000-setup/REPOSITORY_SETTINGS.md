@@ -20,3 +20,10 @@ Evidence: EVD-000-008. Inspection date: 2026-12-03.
 | License | MIT proposed, explicit owner approval required | Existing tracked `LICENSE` contains MIT text; approval record not found | OWNER_APPROVAL_REQUIRED |
 
 No GitHub settings were changed. Repository creation, visibility changes, metadata/topic changes, security setting changes, project setup, and publication were not performed.
+
+
+## Current review (2026-12-04)
+
+Public API 200 confirms public visibility, default main, all fourteen supplied topics, issues/projects enabled, discussions disabled, template false and empty homepage. Wiki true differs from intended false. Description differs from exact supplied wording. Both branch endpoints report protected=false. Actions permissions HTTP 401; scanning, push protection, Dependabot and other restricted settings NOT_VERIFIED. No remote settings changed; authenticated administration is prerequisite.
+
+See [current EVD-000-008 verification](../../evidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md) and its dated JSON capture for actual results. Earlier sections are historical observations.

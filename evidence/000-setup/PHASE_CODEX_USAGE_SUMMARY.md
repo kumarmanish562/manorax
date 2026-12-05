@@ -9,3 +9,5 @@ This is a consolidation of contemporaneous repository records, not a reconstruct
 | SET-015 | `gpt-6.2-sol` / NOT_EXPOSED | Actual current session summary: repository/evidence inspection, local validation, documentation and assessment. See `SET-015/CODEX_SESSION_RECORD.md`. |
 
 Task-level capabilities, prompt references and limitations are in [CODEX_USAGE_LOG.md](../CODEX_USAGE_LOG.md) and each task's session record. No token or duration totals are inferred. Antigravity is specified by the owner; actual IDE integration is not verified.
+
+SET-015 continuation note (2026-12-05): current runtime model `gpt-6.1-sol`; reasoning effort `NOT_EXPOSED`. Prior assessment model `gpt-6.2-sol` remains historical. Current activity and prompt digest are recorded in `SET-015/CODEX_SESSION_RECORD.md` and the dated JSON capture.

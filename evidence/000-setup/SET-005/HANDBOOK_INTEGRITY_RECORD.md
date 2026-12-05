@@ -19,3 +19,11 @@ The repository workspace was inventoried for PDF, DOCX, Markdown, TXT, and archi
 ## Integrity procedure when source is provided
 
 Record the original file without alteration; identify source/provenance and version; record format/size; inspect pages/sections/appendices and extraction readability; compute SHA-256; note missing content and extraction limits; have the owner confirm that this is the authoritative complete copy. A checksum establishes byte identity only, not correctness or completeness.
+
+## Follow-up repository search
+
+- Follow-up date: 2026-12-04 (client date, Asia/Calcutta).
+- Search scope: Repository workspace only; excluded `.git`, `node_modules`, and Python virtual environments. No unrelated personal directories or private attachment stores were searched.
+- Filename search: Hidden and non-ignored repository paths for filenames containing Handbook, Manorax V3, or V3.0 patterns; no matches.
+- Text search: `Manorax Complete Development Handbook` and `Handbook V3.0`; matches were references in instructions/status/evidence files only, not handbook source content.
+- Result: The source remains unavailable. No source checksum, version, provenance, structure, or completeness claim can be made.

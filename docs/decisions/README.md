@@ -4,7 +4,7 @@ This directory contains project decisions and reusable decision templates. An AD
 
 | Record | Subject | Status |
 | --- | --- | --- |
-| [ADR-0001](ADR-0001-PROVISIONAL-NAME.md) | Retain MANORAX as provisional development name | Accepted by project owner; no legal clearance implied |
+| [ADR-0001](ADR-0001-PROVISIONAL-NAME.md) | Retain MANORAX as provisional development name | Accepted by project owner; EVD-000-002; no legal clearance implied |
 | [License decision](LICENSE_DECISION.md) | Existing MIT text / license selection | Owner approval required |
 | [ADR template](ADR_TEMPLATE.md) | Future project decisions | Template; not a decision |
 

@@ -7,3 +7,8 @@ The inspected repository documentation inventory and provenance/status/dependenc
 - Missing original source: Manorax Complete Development Handbook V3.0; no unrelated personal directories searched.
 - Source/version/provenance limitations: repository copy of owner instructions is available; official competition rules and actual ChatGPT/GitHub settings are not verified.
 - Date: 2026-12-03.
+
+
+## Current inventory (2026-12-04)
+
+The [machine-readable current inventory](documentation-refresh-2026-12-04.json) lists every repository Markdown path read during this audit, title, purpose/provenance limits, declared metadata/version, approval status, conservative completeness classification, modification timestamp, source dependencies, correction/validation status and point-in-time SHA-256. Filesystem timestamps do not prove author/date of approval. Hashes identify local snapshots, not original source authenticity. Prior counts above are historical. No document is approved merely because it exists.

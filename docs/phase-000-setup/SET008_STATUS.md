@@ -29,3 +29,10 @@
 ## Handover
 
 SET-008 remains incomplete. Resolve GitHub account/ownership and permission verification, confirm the license decision, verify repository settings, review exact publication contents, and obtain explicit publication authorization before the first production commit/push. Proceed to SET-009 only as separately authorized.
+
+
+## Current review (2026-12-04)
+
+PARTIALLY_VERIFIED. Public repository/name/default branch/topics verified via credential-free API. Committed dev HEAD matches remote; uncommitted changes remain local. Exact description and wiki settings differ from intended configuration. Authentication/admin rights, restricted security settings and owner license decision remain unresolved. No new publication, creation, commit or push. SET-001?007 statuses preserved; SET-009 not begun. Handover: review existing repo and current artifact scope, obtain missing authority/approvals, preserve Handbook and naming blockers.
+
+See [current EVD-000-008 verification](../../evidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md) and its dated JSON capture for actual results. Earlier sections are historical observations.

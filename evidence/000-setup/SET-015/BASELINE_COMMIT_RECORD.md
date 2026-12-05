@@ -25,3 +25,7 @@
 - Scope: the 17 owner-authorized provisional brand files and 14 related documentation/evidence updates; the manifest records the intended 281-path branch package.
 - Validation: staged diff check passed; 516 relative Markdown links checked, 0 broken; asset hash and static checks are recorded in the SET-013 and session evidence.
 - Push attempts after the owner reported authentication ready: HTTPS still failed because Git could not read an HTTPS username and no credential helper was configured; SSH failed host key verification. No remote ref update was confirmed. Commit remains local-only pending usable GitHub credential/host verification.
+
+## Current reference reconciliation — 2026-12-05
+
+This historical record describes the original `136a058...` setup-package commit and failed push attempts at that time. Later SET-007/008 dated 2026-12-04 public readback records `dev=33e29ba66b0fc56dde368189e8e18b895d4faf76`; local HEAD and cached `origin/dev` currently match it. Fresh live verification is unavailable. This SHA is not a formal Phase 000 baseline. Prior live `main=b054028...` conflicts with current local/cached `main=42d8b99...` and remains unresolved. No SET-015 continuation commit/push occurred.

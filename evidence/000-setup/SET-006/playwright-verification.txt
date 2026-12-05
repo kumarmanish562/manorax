@@ -3,3 +3,5 @@ Reason: Playwright is not installed and browser binaries are not verified. No pa
 
 ENV-T07 Local HTML DOM interaction and outcome assertions: BLOCKED / NOT_RUN.
 Reason: Requires Playwright and a browser installation; prerequisites unavailable.
+
+2026-12-04: ENV-T06/T07 NOT_RUN: download approval pending; dependencies absent.

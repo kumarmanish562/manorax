@@ -4,7 +4,7 @@
 
 The interim `BASE-*` requirements in `REQUIREMENTS_BASELINE.md` derive from owner-supplied project instructions only. They are not handbook requirements and are not mapped to unverified original MNR tasks.
 
-| Interim trace ID | Requirement / acceptance criteria | Phase | Original MNR task | Exact source location | Approval / implementation / verification | Dependencies and limits |
+| Interim trace ID | Requirement / acceptance criteria | Proposed phase association | Original MNR task | Exact source location | Approval / implementation / verification | Dependencies and limits |
 | --- | --- | --- | --- | --- | --- |
 | BASE-01 | Local-first browser automation platform objective | 000–009 | Unknown; MNR-001 only referenced by supplied Phase 000 plan | `MASTER_PROJECT_INSTRUCTIONS.md` §2 | Owner-supplied; implementation NOT_STARTED; verification NOT_RUN | Concrete architecture awaits Handbook V3.0 and Phase 003 |
 | BASE-02 | Record user demonstrations | 001–004 | Not mapped | `MASTER_PROJECT_INSTRUCTIONS.md` §2 | Owner-supplied objective; implementation NOT_STARTED; verification NOT_RUN | Recording method and criteria await handbook/design |
@@ -23,3 +23,5 @@ The interim `BASE-*` requirements in `REQUIREMENTS_BASELINE.md` derive from owne
 | BASE-15 | Follow phases 000–009 and entry/exit/handover rules | 000–009 | SET-001–015 supplement referenced MNR-001 | `MASTER_PROJECT_INSTRUCTIONS.md` §§4, 10 | Policy documented; phase completion not implied | Handbook and phase-specific approvals remain dependencies |
 
 When the original is supplied, create one row per requirement and preserve source terminology and IDs. Record classification, acceptance criteria, dependencies, phase, MNR linkage, and exact page/section. Track discrepancies against owner-approved instructions separately for review. BASE IDs are temporary administrative trace labels and must not be treated as Handbook or MNR identifiers.
+
+Phase associations are administrative planning suggestions from the documented lifecycle, not approved handbook task mappings. Row content and source sections were reviewed on 2026-12-04. A documented requirement does not establish implemented behavior.

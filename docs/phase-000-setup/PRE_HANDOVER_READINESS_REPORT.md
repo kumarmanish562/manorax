@@ -5,16 +5,16 @@ SET-014 is **PARTIALLY_VERIFIED**. The local review, inventory and bounded corre
 | Area | Current readiness |
 | --- | --- |
 | SET-001–013 | [Task audit](SETUP_TASK_AUDIT.md) preserves all actual statuses and dependencies |
-| Repository | Public initial commit verified and synchronized. Reviewed local setup remains largely untracked. Owner and publication approvals pending |
+| Repository | Prior SET-007/008 evidence records public `dev` readback at 33e29ba; current cached `origin/dev` matches. Main ref snapshots conflict (local/cached initial SHA versus dated SET-008 b054028 observation); live refresh failed. Current worktree still has broad uncommitted changes |
 | Security | No confirmed secrets in scoped scan. Ignore safeguard gap fixed. Public main unprotected per summary. Private settings and reporting route unverified |
 | Environment | Node and SQLite pass, Python 3.14.7 observed, five package candidates absent, historical Docker/WSL limits and no current Playwright runtime proof |
 | Documentation and evidence | Local baseline prepared and link defect fixed. Handbook/source authority and historical metadata gaps remain |
 | GitHub Project | Draft issue artifacts locally validated. Authenticated Project, issue mapping and workflow settings unavailable |
-| Brand | Draft proofs, hashes and tokens verified. Owner selection and distribution scope open under provisional ADR-0001 |
+| Brand | Owner selected Concept A and local derivatives were validated under SET-013. Original-art rights/distribution, seven palette contrast failures and publication/integration remain open under provisional ADR-0001 |
 | Competition | Owner rubric and three deliverables retained. Candidate program independently observed by SET-012, exact applicable rules unverified. No working release |
 | Handbook | SET-005 remains BLOCKED. Original V3.0 and original task extraction unavailable |
 
-High findings: the ignore exposure was corrected locally, and the missing published setup baseline remains open. Existing critical source risk persists because the Handbook remains unavailable. No newly discovered P0 exposure was confirmed. See the [findings register](REVIEW_FINDINGS_REGISTER.md).
+High findings: the ignore exposure was corrected locally, and current main/dev publication state needs reconciliation. A fresh live GitHub read failed due network unavailability; cached tracking refs are not a substitute for current remote readback. Existing critical source risk persists because the Handbook remains unavailable. No newly discovered P0 exposure was confirmed. See the [findings register](REVIEW_FINDINGS_REGISTER.md) and [current SET-014 refresh](CURRENT_REVIEW_REFRESH_2026-12-05.md).
 
 ## Required SET-015 assessment
 

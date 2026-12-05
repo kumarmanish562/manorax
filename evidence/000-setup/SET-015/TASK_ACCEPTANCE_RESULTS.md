@@ -16,7 +16,7 @@ See [phase acceptance register](../../../docs/phase-000-setup/PHASE_000_ACCEPTAN
 | SET-010 | VERIFIED (infrastructure scope) |
 | SET-011 | BLOCKED |
 | SET-012 | PARTIALLY_VERIFIED |
-| SET-013 | OWNER_APPROVAL_REQUIRED |
+| SET-013 | PARTIALLY_VERIFIED; owner selected Concept A and authorized local derivatives; rights, contrast and publication remain open |
 | SET-014 | PARTIALLY_VERIFIED |
 | SET-015 | VERIFIED (assessment scope only) |
 

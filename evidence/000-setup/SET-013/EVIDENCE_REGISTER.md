@@ -14,3 +14,18 @@
 | [EVIDENCE_REGISTER.md](EVIDENCE_REGISTER.md) | Bundle index |
 
 See [SET013_STATUS.md](../../../docs/phase-000-setup/SET013_STATUS.md), and the [asset index](../../../assets/brand/ASSET_REGISTER.md).
+
+## Current review continuation - 2026-12-05
+
+- [PROMPT_002.md](PROMPT_002.md) preserves the current supplied brief verbatim.
+- [verification-refresh-2026-12-05.json](verification-refresh-2026-12-05.json) records the actual on-disk checks, official source pages and Git state for this continuation.
+- Current review model gpt-6.1-sol; reasoning effort NOT_EXPOSED. Earlier asset creation remains attributed to its original recorded session/model.
+
+
+## Owner-selected local derivatives - 2026-12-05
+
+- Eight editable logo SVGs under `assets/brand/logos/`: primary, horizontal, stacked, symbol, light, dark, monochrome black and monochrome white.
+- Favicon SVG and multi-frame ICO plus transparent PNG icons under `assets/brand/icons/`. Sizes are 16, 32, 48, 128, 256 and 512 px; ICO frames 16/32/48.
+- Rendered selected-logo and selected-icon review boards: `assets/brand/previews/selected-logo-preview.png` and `selected-icon-preview.png`. The updated static review page is `assets/brand/previews/brand-preview.html`.
+- Current owner selection and scope: [approval record](BRAND_APPROVAL_RECORD.md). Current commands, hashes, image details and actual status: [verification capture](verification-refresh-2026-12-05.json). Asset licensing/publication and production integration remain open.
+- Current review model gpt-6.1-sol; reasoning effort NOT_EXPOSED. The original asset-generation session's gpt-6.2-sol attribution remains historical.

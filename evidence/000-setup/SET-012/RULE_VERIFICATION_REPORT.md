@@ -1,0 +1,3 @@
+# SET-012 Rule Verification
+
+Status: NOT_VERIFIED. No complete applicable rulebook, edition/version, amendments or matching organizer clarification obtained. CRS-014 supports candidate-page content only; see [discovery](SOURCE_DISCOVERY_LOG.md) and [sources](SOURCE_REGISTER.md). No official agreement or discrepancy against owner requirements can yet be established. Preserve internal owner baseline. Prior-work, development window, license/IP, tool surfaces, evidence, dates and submission clauses remain missing. Required next input: exact official announcement/participant URL and current rulebook, calendar, rubric, deliverable guide and Codex policy. No generated rulebook substitutes for these sources.

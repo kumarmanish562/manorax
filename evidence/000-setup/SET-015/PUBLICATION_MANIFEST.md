@@ -5,6 +5,10 @@
 - Manifest status: initial 264-path foundation is committed on `dev`; owner subsequently authorized the 17 provisional brand files. A follow-up asset commit and push are pending.
 - Full intended `dev` branch setup package: 281 paths (the initial 264-path foundation plus the 17-file brand set).
 - Owner direction updated 2026-12-04: include all 17 provisional brand files in the `dev` push. This authorizes publication only; logo selection and production approval remain pending.
+
+## Publication status continuation — 2026-12-05
+
+The pending push attempts documented below were superseded by later successful publication evidence: SET-007/008 recorded a public readback of `dev` at `33e29ba66b0fc56dde368189e8e18b895d4faf76` on 2026-12-04, including the provisional brand files. Current local `dev` and cached `origin/dev` remain at that SHA. Fresh live remote verification is unavailable. This does not authorize a new push or resolve current `main` divergence; do not treat the historical failed attempts as current state.
 - Existing `LICENSE` is unchanged and inherited from the already-public initial commit. Its owner approval remains `OWNER_APPROVAL_REQUIRED`; this manifest does not select or approve a license.
 - The initial commit includes the non-ignored setup files and modified `README.md`; the follow-up commit adds the 17 brand files. Ignored files and secrets are excluded.
 - No remote settings, branch protection, deployment, or `prod` branch are configured by this manifest.

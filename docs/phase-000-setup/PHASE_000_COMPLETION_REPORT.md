@@ -21,3 +21,11 @@ MANORAX remains provisional per ADR-0001. The MIT license text remains unapprove
 ## Definition of done and handover
 
 SET-015 assessment DoD is evaluated in its [verification matrix](../../evidence/000-setup/SET-015/PHASE_COMPLETION_VERIFICATION.md). Overall phase DoD is **not met**. [Phase 001 handover](HANDOVER_TO_PHASE_001.md) is conditional preparation only; Phase 001 is not formally started. All formal gates and owner actions remain in the linked registers.
+
+## Dated status continuation - 2026-12-05
+
+After this assessment snapshot, the owner selected Concept A - Elbow M and authorized local derivative preparation under SET-013. Rights/distribution, contrast remediation, publication and production integration remain open. SET-014 refreshed the local repository audit; a fresh live GitHub read failed, and a dated main-ref conflict remains unresolved. See [current SET-014 review](CURRENT_REVIEW_REFRESH_2026-12-05.md). This clarification does not change the assessment: Phase 000 remains BLOCKED and Phase 001 has not formally started.
+
+## SET-015 current continuation — 2026-12-05
+
+The current continuation uses model `gpt-6.1-sol`; reasoning effort was `NOT_EXPOSED`. Current local `dev` HEAD and cached `origin/dev` are `33e29ba66b0fc56dde368189e8e18b895d4faf76`. The prior dated public dev readback agrees; a fresh remote request was unavailable. The main-ref conflict is retained. The supplied continuation prompt is preserved as `PROMPT_002.md`; `PROMPT_001.md` remains unchanged. Current local verification results and limitations are in the dated JSON capture and SET-015 records. No commit, push, tag, phase acceptance, milestone closure, or Phase 001 start occurred in this continuation.

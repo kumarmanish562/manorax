@@ -17,3 +17,5 @@ Historical tests and results remain in original SET evidence. The [SET-015 valid
 | SET-015 | Git integrity, local versions/SQLite, initial diff checks; remote query failed network | Assessment documents require final link/whitespace validation after authoring |
 
 See [central validation register](../VALIDATION_REGISTER.md) for recorded procedures and exit codes. `NOT_RUN`, failed, restricted and blocked checks remain so classified.
+
+SET-015 continuation note (2026-12-05): supplied Prompt_002 and repository copy SHA-256 matched. A current JSON state capture was created. Final targeted Markdown link scan, JSON parse and Git whitespace checks are to be recorded after execution; current live remote access remains unavailable.

@@ -35,3 +35,36 @@
 ## Actual results
 
 The recorded actual results and scope are in `EVIDENCE_INTEGRITY_REPORT.md`, `EVIDENCE_LINK_VALIDATION.md`, and `EVIDENCE_SECURITY_REVIEW.md`. No historical task is closed by this infrastructure.
+
+
+## Current EVD-T01?T20 matrix (2026-12-04)
+
+VERIFIED for local infrastructure scope only. PASS denotes the stated structure, classification, navigation or local check; it does not independently authenticate historical author/model/result assertions. Historical metadata and platform-verification gaps remain open and do not establish prior task completion.
+
+| Check | Result | Evidence / exact scope |
+| --- | --- | --- |
+| EVD-T01 root | PASS | Actual evidence root inventoried |
+| EVD-T02 index | PASS | Existing bundle IDs preserved; current prompt/capture individually registered; actual paths checked |
+| EVD-T03 usage | PASS | Dated actual current session added, historical sessions remain separately labeled |
+| EVD-T04 model decisions | PASS | Current actual model/unknown effort recorded; no switching/resource claims invented |
+| EVD-T05 templates | PASS | Ten required neutral templates read, all explicitly TEMPLATE |
+| EVD-T06 phases | PASS | Ten evidence directories/README placeholders present; phases 001?009 still planned |
+| EVD-T07 task organization | PASS | SET-001?015 directories present; later historical records retained, not newly executed |
+| EVD-T08 IDs | PASS | Root registry uniqueness and matching per-task individual artifact paths checked; repeated prose references are not registrations |
+| EVD-T09 links/paths | PASS within scope | Measured local targets and repository-prefixed code paths checked; known SET005_STATUS absence is explicitly recorded as a failed lookup, not available evidence |
+| EVD-T10 provenance | PASS for classification | Per-artifact source/type/status/metadata limits recorded; original authorship/platform attribution remains NOT_VERIFIED where unsupported |
+| EVD-T11 actual/planned | PASS for reviewed labels | Templates/planned phase organization distinguished from captured files; file capture alone is not execution proof |
+| EVD-T12 model integrity | PASS for disclosure rules | Mixed session/model declarations preserved by source; current gpt-6.1-sol only attributed to this actual session; historical claims not independently authenticated |
+| EVD-T13 effort | PASS for disclosure rules | Actual effort NOT_EXPOSED; prompt recommendations never substituted for actual setting |
+| EVD-T14 validation | PASS for traceability | Actual current outputs/check results/Git exit codes captured; earlier failures remain in original logs |
+| EVD-T15 Git | PASS within scope | Seven actual local commits verified; scratch/remote-only/upstream build refs classified separately; current edits uncommitted |
+| EVD-T16 privacy | PASS within bounded screen | Targeted sensitive-pattern/path review and policy coverage; no forensic or full-history certification |
+| EVD-T17 competition | PASS for mapping | Owner marks/criteria retained, official edition/format pending SET-012; future release gaps explicit |
+| EVD-T18 gaps | PASS for recording | Current gap reconciliation added without fabricating historical metadata or closing source/authentication blockers |
+| EVD-T19 integrity | PASS within mechanical scope | Inventory, IDs, paths, templates, Git context and scan findings captured; independent historic provenance unavailable |
+| EVD-T20 handover | PASS for preparation | SET-011 inputs/account/Projects approval dependencies and no-execution boundary recorded |
+
+Current DoD: inventory/classification, index and eight central registers, ten directories, fifteen task folders, ten templates, prompt/session/model disclosure, local validation, privacy guidance, gap records and SET-011 handover are prepared and checked. Historical prompts/effort/attribution gaps remain open. SET-001?009 statuses preserved; Phase 000 still BLOCKED; Handbook missing; no SET-011 execution.
+
+
+Final measured local checks (2026-12-04): 151 evidence files inventoried; 35 required infrastructure artifacts present; ten phase README directories; fifteen SET directories; ten explicitly marked templates; 26 unique index rows (15 bundles + 11 SET-010 artifacts), 0 duplicate registrations and 11/11 individual artifact paths present. 184 relative evidence/policy links resolve; 13 external URLs skipped; 382 repository-prefixed code paths examined. One known absent SET005_STATUS.md reference is explicitly a recorded failed lookup, not registered available evidence. No unresolved missing target was accepted. Targeted token/key/credential-URL and personal-path screens: 0 findings. Seven local project commit objects verified; other hash contexts recorded separately. git diff --check exit 0; index empty; no new commit. Snapshot hashes precede final notes. These results validate local infrastructure, not historical source authenticity or application behavior.

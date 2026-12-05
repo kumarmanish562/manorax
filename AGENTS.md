@@ -1,5 +1,13 @@
 # MANORAX Repository Development Contract
 
+## Project and lifecycle reference
+
+- MANORAX (display name Manorax) is the provisional project name under ADR-0001. Full title: Manorax — Intelligent Self-Healing Automation Platform. Tagline: Automate once. Evolve forever.
+- Intended objective: local-first browser automation that records demonstrations, produces reusable structured workflows, executes supported tasks deterministically, detects supported failures, proposes controlled repairs, and verifies outcomes. These are planned capabilities.
+- Lifecycle: 000 Setup & Initialization; 001 Understand; 002 Plan; 003 Design; 004 Build; 005 Test; 006 Review; 007 Deploy; 008 Automate; 009 Final Submission. Follow the entry/exit gates in `docs/master/PHASE_HANDOVER_PROTOCOL.md`.
+- Proposed technologies and their status are maintained in `docs/master/TECHNOLOGY_STACK.md`; no application architecture or dependency approval follows from that list.
+- Git/contribution workflow: `CONTRIBUTING.md` and `docs/phase-000-setup/COMMIT_CONVENTIONS.md`. Select tools and Codex capabilities appropriate to the authorized task; record actual usage, results and limitations under `docs/master/CODEX_EVIDENCE_POLICY.md`.
+
 ## Authority and scope
 
 - Follow the approved project requirements, verified Manorax Complete Development Handbook V3.0, accepted ADRs, approved phase handovers, and repository records. Report conflicts; do not silently resolve them.

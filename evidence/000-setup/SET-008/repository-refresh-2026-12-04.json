@@ -1,0 +1,205 @@
+{
+  "captured_utc": "2026-12-04T17:21:10.255970+00:00",
+  "model": "gpt-6.1-sol",
+  "effort": "NOT_EXPOSED",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "ls-files"
+      ],
+      "exit_code": 0,
+      "output": ".env.example\n.gitattributes\n.github/ISSUE_TEMPLATE/bug-report.yml\n.github/ISSUE_TEMPLATE/config.yml\n.github/ISSUE_TEMPLATE/documentation-task.yml\n.github/ISSUE_TEMPLATE/engineering-task.yml\n.github/ISSUE_TEMPLATE/evidence-gap.yml\n.github/ISSUE_TEMPLATE/feature-request.yml\n.github/ISSUE_TEMPLATE/testing-task.yml\n.github/pull_request_template.md\n.gitignore\nAGENTS.md\nCHANGELOG.md\nCONTRIBUTING.md\nLICENSE\nREADME.md\nSECURITY.md\nassets/brand/ASSET_REGISTER.md\nassets/brand/LICENSES.md\nassets/brand/README.md\nassets/brand/banners/documentation-banner.svg\nassets/brand/banners/github-readme-banner.png\nassets/brand/banners/github-readme-banner.svg\nassets/brand/banners/github-social-preview.png\nassets/brand/banners/github-social-preview.svg\nassets/brand/concepts/concept-a.svg\nassets/brand/concepts/concept-b.svg\nassets/brand/concepts/concept-c.svg\nassets/brand/previews/brand-preview.html\nassets/brand/previews/icon-preview.png\nassets/brand/previews/logo-preview.png\nassets/brand/tokens/brand-tokens.css\nassets/brand/tokens/colors.json\nassets/brand/tokens/typography.json\ndocs/decisions/ADR-0001-PROVISIONAL-NAME.md\ndocs/decisions/ADR_TEMPLATE.md\ndocs/decisions/LICENSE_DECISION.md\ndocs/decisions/README.md\ndocs/master/CHAT_REGISTRY.md\ndocs/master/CODEX_EVIDENCE_POLICY.md\ndocs/master/COMPETITION_COMPLIANCE_MATRIX.md\ndocs/master/DEVELOPMENT_ROADMAP.md\ndocs/master/DOCUMENTATION_INDEX.md\ndocs/master/DOCUMENTATION_STANDARDS.md\ndocs/master/ENGINEERING_STANDARDS.md\ndocs/master/GITHUB_ISSUE_REGISTER.md\ndocs/master/HANDBOOK_ARCHITECTURE_REFERENCE.md\ndocs/master/MASTER_PROJECT_INSTRUCTIONS.md\ndocs/master/MASTER_SOURCE_REGISTER.md\ndocs/master/MNR_BACKLOG_REGISTER.md\ndocs/master/MODEL_SELECTION_POLICY.md\ndocs/master/PHASE_HANDOVER_PROTOCOL.md\ndocs/master/PROJECT_OVERVIEW.md\ndocs/master/PROJECT_STATUS.md\ndocs/master/REQUIREMENTS_BASELINE.md\ndocs/master/REQUIREMENTS_TRACEABILITY_MATRIX.md\ndocs/master/RISK_REGISTER.md\ndocs/master/TECHNOLOGY_STACK.md\ndocs/phase-000-setup/ACCEPTANCE_CRITERIA.md\ndocs/phase-000-setup/BRAND_ACCESSIBILITY_REPORT.md\ndocs/phase-000-setup/BRAND_ASSET_REVIEW.md\ndocs/phase-000-setup/BRAND_ASSET_SPECIFICATION.md\ndocs/phase-000-setup/BRAND_CLEARANCE_REPORT.md\ndocs/phase-000-setup/BRAND_GUIDELINES.md\ndocs/phase-000-setup/BRAND_LICENSE_REGISTER.md\ndocs/phase-000-setup/CHATGPT_PROJECT_SETUP.md\ndocs/phase-000-setup/COMMIT_CONVENTIONS.md\ndocs/phase-000-setup/COMPETITION_REQUIREMENTS_VERIFICATION.md\ndocs/phase-000-setup/COMPETITION_RISK_ASSESSMENT.md\ndocs/phase-000-setup/COMPETITION_ROADMAP_ALIGNMENT.md\ndocs/phase-000-setup/CORRECTIVE_ACTION_REGISTER.md\ndocs/phase-000-setup/DELIVERABLE_REGISTER.md\ndocs/phase-000-setup/DOCUMENTATION_AUDIT.md\ndocs/phase-000-setup/DOCUMENTATION_INVENTORY.md\ndocs/phase-000-setup/DOCUMENTATION_QUALITY_REVIEW.md\ndocs/phase-000-setup/DOCUMENTATION_STANDARDS.md\ndocs/phase-000-setup/ENVIRONMENT_SETUP.md\ndocs/phase-000-setup/EVIDENCE_COLLECTION_GUIDE.md\ndocs/phase-000-setup/EVIDENCE_INFRASTRUCTURE.md\ndocs/phase-000-setup/EVIDENCE_INTEGRITY_REVIEW.md\ndocs/phase-000-setup/EVIDENCE_SECURITY_POLICY.md\ndocs/phase-000-setup/GITHUB_AUTHENTICATION.md\ndocs/phase-000-setup/GITHUB_PROJECT_SETUP.md\ndocs/phase-000-setup/GIT_CONFIGURATION.md\ndocs/phase-000-setup/GIT_HISTORY_REVIEW.md\ndocs/phase-000-setup/GIT_WORKFLOW.md\ndocs/phase-000-setup/HANDBOOK_VERIFICATION_REPORT.md\ndocs/phase-000-setup/HANDOVER_TO_PHASE_001.md\ndocs/phase-000-setup/INITIAL_REPOSITORY_REVIEW.md\ndocs/phase-000-setup/ISSUE_MANAGEMENT_POLICY.md\ndocs/phase-000-setup/LABEL_REGISTER.md\ndocs/phase-000-setup/MASTER_INSTRUCTIONS_AUDIT.md\ndocs/phase-000-setup/MILESTONE_REGISTER.md\ndocs/phase-000-setup/PHASE_000_ACCEPTANCE_REGISTER.md\ndocs/phase-000-setup/PHASE_000_BLOCKER_REGISTER.md\ndocs/phase-000-setup/PHASE_000_COMPLETION_REPORT.md\ndocs/phase-000-setup/PHASE_000_DECISION_SUMMARY.md\ndocs/phase-000-setup/PHASE_000_DELIVERABLE_REGISTER.md\ndocs/phase-000-setup/PHASE_000_ISSUE_DRAFTS.md\ndocs/phase-000-setup/PHASE_000_READINESS_ASSESSMENT.md\ndocs/phase-000-setup/PHASE_OBJECTIVES.md\ndocs/phase-000-setup/PRE_HANDOVER_READINESS_REPORT.md\ndocs/phase-000-setup/PROJECT_AUTOMATION_POLICY.md\ndocs/phase-000-setup/PROJECT_FIELD_CONFIGURATION.md\ndocs/phase-000-setup/PROJECT_STATUS.md\ndocs/phase-000-setup/PROJECT_VIEW_CONFIGURATION.md\ndocs/phase-000-setup/README.md\ndocs/phase-000-setup/REPOSITORY_SECURITY_AUDIT.md\ndocs/phase-000-setup/REPOSITORY_SETTINGS.md\ndocs/phase-000-setup/REPOSITORY_SETUP.md\ndocs/phase-000-setup/REPOSITORY_STRUCTURE.md\ndocs/phase-000-setup/REVIEW_FINDINGS_REGISTER.md\ndocs/phase-000-setup/SET006_STATUS.md\ndocs/phase-000-setup/SET007_STATUS.md\ndocs/phase-000-setup/SET008_STATUS.md\ndocs/phase-000-setup/SET009_STATUS.md\ndocs/phase-000-setup/SET010_STATUS.md\ndocs/phase-000-setup/SET011_STATUS.md\ndocs/phase-000-setup/SET012_STATUS.md\ndocs/phase-000-setup/SET013_STATUS.md\ndocs/phase-000-setup/SET014_STATUS.md\ndocs/phase-000-setup/SET015_STATUS.md\ndocs/phase-000-setup/SETUP_TASK_AUDIT.md\ndocs/phase-000-setup/SMOKE_TESTS.md\ndocs/phase-000-setup/SUBMISSION_READINESS.md\ndocs/phase-000-setup/TASK_DEPENDENCY_REGISTER.md\ndocs/phase-000-setup/TASK_REGISTER.md\ndocs/phase-000-setup/TOOL_VERSION_REGISTER.md\ndocs/phase-000-setup/TROUBLESHOOTING.md\ndocs/phase-000-setup/VALIDATION_REPORT.md\ndocs/phase-001-understand/README.md\ndocs/phase-002-plan/README.md\ndocs/phase-003-design/README.md\ndocs/phase-004-build/README.md\ndocs/phase-005-test/README.md\ndocs/phase-006-review/README.md\ndocs/phase-007-deploy/README.md\ndocs/phase-008-automate/README.md\ndocs/phase-009-submission/README.md\nevidence/000-setup/PHASE_CODEX_USAGE_SUMMARY.md\nevidence/000-setup/PHASE_EVIDENCE_GAPS.md\nevidence/000-setup/PHASE_EVIDENCE_INDEX.md\nevidence/000-setup/PHASE_GIT_REFERENCES.md\nevidence/000-setup/PHASE_MODEL_USAGE_SUMMARY.md\nevidence/000-setup/PHASE_VALIDATION_SUMMARY.md\nevidence/000-setup/README.md\nevidence/000-setup/SET-001/IDENTITY_VERIFICATION.md\nevidence/000-setup/SET-002/BRAND_VERIFICATION.md\nevidence/000-setup/SET-002/CHECK_LOG_TEMPLATE.md\nevidence/000-setup/SET-002/OWNER_DECISION.md\nevidence/000-setup/SET-002/README.md\nevidence/000-setup/SET-002/SEARCH_LOG.md\nevidence/000-setup/SET-002/SOURCE_REGISTER.md\nevidence/000-setup/SET-003/PROJECT_ORGANIZATION_VERIFICATION.md\nevidence/000-setup/SET-003/README.md\nevidence/000-setup/SET-004/CONFIGURATION_RECORD.md\nevidence/000-setup/SET-004/INSTRUCTIONS_VALIDATION.md\nevidence/000-setup/SET-005/HANDBOOK_INTEGRITY_RECORD.md\nevidence/000-setup/SET-005/SOURCE_DISCOVERY_LOG.md\nevidence/000-setup/SET-006/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-006/ENVIRONMENT_VERIFICATION.md\nevidence/000-setup/SET-006/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-006/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-006/docker-verification.txt\nevidence/000-setup/SET-006/playwright-verification.txt\nevidence/000-setup/SET-006/runtime-smoke-tests.txt\nevidence/000-setup/SET-006/tool-versions.txt\nevidence/000-setup/SET-007/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-007/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-007/GITHUB_VERIFICATION.md\nevidence/000-setup/SET-007/GIT_VERIFICATION.md\nevidence/000-setup/SET-007/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-007/git-test-results.txt\nevidence/000-setup/SET-008/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-008/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-008/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-008/REPOSITORY_CREATION_LOG.md\nevidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md\nevidence/000-setup/SET-008/SECURITY_REVIEW.md\nevidence/000-setup/SET-009/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-009/DOCUMENTATION_INVENTORY.md\nevidence/000-setup/SET-009/DOCUMENTATION_VERIFICATION.md\nevidence/000-setup/SET-009/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-009/LINK_VALIDATION_REPORT.md\nevidence/000-setup/SET-009/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-010/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-010/EVIDENCE_INTEGRITY_REPORT.md\nevidence/000-setup/SET-010/EVIDENCE_LINK_VALIDATION.md\nevidence/000-setup/SET-010/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-010/EVIDENCE_SECURITY_REVIEW.md\nevidence/000-setup/SET-010/EVIDENCE_VERIFICATION.md\nevidence/000-setup/SET-010/EXISTING_EVIDENCE_INVENTORY.md\nevidence/000-setup/SET-010/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-010/PROMPT_001.md\nevidence/000-setup/SET-011/AUTOMATION_VERIFICATION.md\nevidence/000-setup/SET-011/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-011/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-011/FIELD_VERIFICATION.md\nevidence/000-setup/SET-011/ISSUE_VERIFICATION.md\nevidence/000-setup/SET-011/MILESTONE_VERIFICATION.md\nevidence/000-setup/SET-011/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-011/PROJECT_CREATION_LOG.md\nevidence/000-setup/SET-011/PROJECT_VERIFICATION.md\nevidence/000-setup/SET-011/PROMPT_001.md\nevidence/000-setup/SET-011/README.md\nevidence/000-setup/SET-012/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-012/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-012/PROMPT_001.md\nevidence/000-setup/SET-012/README.md\nevidence/000-setup/SET-012/SEARCH_LOG.md\nevidence/000-setup/SET-012/SOURCE_REGISTER.md\nevidence/000-setup/SET-012/VALIDATION_RECORD.md\nevidence/000-setup/SET-013/ACCESSIBILITY_VERIFICATION.md\nevidence/000-setup/SET-013/ASSET_CREATION_LOG.md\nevidence/000-setup/SET-013/ASSET_INVENTORY.md\nevidence/000-setup/SET-013/ASSET_VALIDATION_REPORT.md\nevidence/000-setup/SET-013/BRAND_APPROVAL_RECORD.md\nevidence/000-setup/SET-013/BRAND_VERIFICATION.md\nevidence/000-setup/SET-013/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-013/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-013/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-013/PROMPT_001.md\nevidence/000-setup/SET-013/README.md\nevidence/000-setup/SET-014/BRAND_ASSET_VALIDATION.md\nevidence/000-setup/SET-014/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-014/COMMIT_RECORD.md\nevidence/000-setup/SET-014/CORRECTION_VERIFICATION.md\nevidence/000-setup/SET-014/DOCUMENTATION_VALIDATION.md\nevidence/000-setup/SET-014/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-014/EVIDENCE_VALIDATION.md\nevidence/000-setup/SET-014/FILE_INVENTORY.md\nevidence/000-setup/SET-014/GIT_HISTORY_VERIFICATION.md\nevidence/000-setup/SET-014/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-014/PROMPT_001.md\nevidence/000-setup/SET-014/README.md\nevidence/000-setup/SET-014/REPOSITORY_VERIFICATION.md\nevidence/000-setup/SET-014/SCRIPT_VALIDATION.md\nevidence/000-setup/SET-014/SECURITY_VERIFICATION.md\nevidence/000-setup/SET-015/BASELINE_COMMIT_RECORD.md\nevidence/000-setup/SET-015/BLOCKER_VERIFICATION.md\nevidence/000-setup/SET-015/CODEX_SESSION_RECORD.md\nevidence/000-setup/SET-015/DELIVERABLE_VERIFICATION.md\nevidence/000-setup/SET-015/EVIDENCE_REGISTER.md\nevidence/000-setup/SET-015/HANDOVER_VALIDATION.md\nevidence/000-setup/SET-015/MODEL_SELECTION_RECORD.md\nevidence/000-setup/SET-015/PHASE_COMPLETION_VERIFICATION.md\nevidence/000-setup/SET-015/PROMPT_001.md\nevidence/000-setup/SET-015/PUBLICATION_MANIFEST.md\nevidence/000-setup/SET-015/README.md\nevidence/000-setup/SET-015/TASK_ACCEPTANCE_RESULTS.md\nevidence/001-understand/README.md\nevidence/002-plan/README.md\nevidence/003-design/README.md\nevidence/004-build/README.md\nevidence/005-test/README.md\nevidence/006-review/README.md\nevidence/007-deploy/README.md\nevidence/008-automate/README.md\nevidence/009-submission/README.md\nevidence/CAPABILITY_USAGE_MATRIX.md\nevidence/CODEX_USAGE_LOG.md\nevidence/COMPETITION_EVIDENCE_MATRIX.md\nevidence/EVIDENCE_GAP_REGISTER.md\nevidence/EVIDENCE_INDEX.md\nevidence/GIT_TRACEABILITY_REGISTER.md\nevidence/LIFECYCLE_COVERAGE_MATRIX.md\nevidence/MODEL_DECISION_LOG.md\nevidence/README.md\nevidence/VALIDATION_REGISTER.md\nevidence/templates/CAPABILITY_USAGE_TEMPLATE.md\nevidence/templates/CODEX_SESSION_TEMPLATE.md\nevidence/templates/FAILURE_ANALYSIS_TEMPLATE.md\nevidence/templates/GIT_REFERENCE_TEMPLATE.md\nevidence/templates/MODEL_DECISION_TEMPLATE.md\nevidence/templates/PHASE_EVIDENCE_TEMPLATE.md\nevidence/templates/PROMPT_TEMPLATE.md\nevidence/templates/README.md\nevidence/templates/SECURITY_REVIEW_TEMPLATE.md\nevidence/templates/TASK_EVIDENCE_TEMPLATE.md\nevidence/templates/VALIDATION_TEMPLATE.md\nscripts/smoke_playwright.py\nscripts/verify-environment.ps1\n"
+    },
+    {
+      "command": [
+        "git",
+        "log",
+        "--reverse",
+        "--format=%H %s"
+      ],
+      "exit_code": 0,
+      "output": "42d8b99cedf8cb79c40be1048024749c39593634 Initial commit\n136a0586a557ac7ef5a49a4337020db5357ef450 chore(setup): establish Phase 000 project foundation on dev\n459bcfe892b3c8f51d5d3ad7da20db859fd7e753 docs(setup): record Phase 000 dev commit reference\n0f56ff2ff900d00725ef40a4ded3ab236c4d9120 docs(setup): record blocked dev push authentication\nb75538fcaae95e368baf60a413d1c22a3c776f6e docs(setup): clarify dev push authentication status\naab80982d614ccf8690a2066a77824eb648aa806 chore(brand): publish provisional review assets\n33e29ba66b0fc56dde368189e8e18b895d4faf76 docs(setup): record provisional asset push status\n"
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        ".env",
+        ".env.local",
+        "credentials.json",
+        "id_ed25519",
+        "browser-profiles/test",
+        "storage_state.json",
+        "session-storage.json",
+        ".venv/test",
+        "node_modules/test",
+        "dist/test",
+        "local.sqlite",
+        "logs/test.log"
+      ],
+      "exit_code": 0,
+      "output": ".env\n.env.local\ncredentials.json\nid_ed25519\nbrowser-profiles/test\nstorage_state.json\n.venv/test\nnode_modules/test\ndist/test\nlocal.sqlite\nlogs/test.log\n"
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        ".env.example",
+        "evidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--get",
+        "credential.helper"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "check": "bounded tracked working-tree token/key/credential-URL scan",
+      "files_scanned": 282,
+      "finding_paths": [],
+      "limits": "Not full history or forensic scan; binary data searched as bytes; no secret values output"
+    },
+    {
+      "check": "required structure",
+      "exists": {
+        "README.md": true,
+        "AGENTS.md": true,
+        "LICENSE": true,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true,
+        "CHANGELOG.md": true,
+        ".gitignore": true,
+        ".gitattributes": true,
+        ".env.example": true,
+        "assets/brand": true,
+        "scripts": true,
+        ".github/ISSUE_TEMPLATE": true,
+        ".github/workflows": false
+      }
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "session-storage.json",
+        "session_storage.json"
+      ],
+      "exit_code": 0,
+      "output": "session-storage.json\nsession_storage.json\n"
+    }
+  ],
+  "public_api_refresh": {
+    "captured_utc": "2026-12-04T17:21:29.721320+00:00",
+    "authentication": "No credentials supplied",
+    "requests": [
+      {
+        "url": "https://api.github.com/repos/kumarmanish562/manorax",
+        "http_status": 200,
+        "selected_public_response": {
+          "name": "manorax",
+          "full_name": "kumarmanish562/manorax",
+          "html_url": "https://github.com/kumarmanish562/manorax",
+          "private": false,
+          "visibility": "public",
+          "default_branch": "main",
+          "description": "Manorax is an intelligent, local-first browser automation platform designed to reduce the fragility and maintenance burden of repetitive web tasks. It transforms recorded user demonstrations into reusable structured workflows, performs deterministic execution, detects supported failures, proposes safe repairs and verifies actual outcomes.",
+          "topics": [
+            "artificial-intelligence",
+            "browser-automation",
+            "chrome-extension",
+            "codex",
+            "developer-tools",
+            "fastapi",
+            "manorax",
+            "playwright",
+            "productivity",
+            "python",
+            "react",
+            "self-healing",
+            "typescript",
+            "workflow-automation"
+          ],
+          "has_issues": true,
+          "has_projects": true,
+          "has_wiki": true,
+          "has_discussions": false,
+          "is_template": false,
+          "homepage": "",
+          "archived": false,
+          "owner_login": "kumarmanish562"
+        }
+      },
+      {
+        "url": "https://api.github.com/repos/kumarmanish562/manorax/topics",
+        "http_status": 200,
+        "selected_public_response": {
+          "names": [
+            "artificial-intelligence",
+            "browser-automation",
+            "chrome-extension",
+            "codex",
+            "developer-tools",
+            "fastapi",
+            "playwright",
+            "productivity",
+            "python",
+            "react",
+            "self-healing",
+            "typescript",
+            "workflow-automation",
+            "manorax"
+          ]
+        }
+      },
+      {
+        "url": "https://api.github.com/repos/kumarmanish562/manorax/branches/main",
+        "http_status": 200,
+        "selected_public_response": {
+          "name": "main",
+          "sha": "b054028459facd4e4189d67c268ddd3d84b7096e",
+          "protected": false
+        }
+      },
+      {
+        "url": "https://api.github.com/repos/kumarmanish562/manorax/branches/dev",
+        "http_status": 200,
+        "selected_public_response": {
+          "name": "dev",
+          "sha": "33e29ba66b0fc56dde368189e8e18b895d4faf76",
+          "protected": false
+        }
+      },
+      {
+        "url": "https://api.github.com/repos/kumarmanish562/manorax/actions/permissions",
+        "http_status": 401,
+        "result": "Metadata unavailable; no absence or permission inference"
+      }
+    ]
+  },
+  "local_validation": {
+    "relative_links": 24,
+    "broken": [],
+    "targeted_findings": []
+  }
+}

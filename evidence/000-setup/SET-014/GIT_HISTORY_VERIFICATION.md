@@ -17,3 +17,7 @@
 | Signed-in settings | GH CLI unavailable, authenticated identity, Projects association, rulesets, Actions policy, Dependabot, secret scanning and push protection unverified |
 
 Remote reference was read without altering local Git refs. The public result is a point-in-time observation, not publication of the local setup. The SET-007 temporary scratch history is a separate repository. Public source: [GitHub repository](https://github.com/kumarmanish562/manorax).
+
+## Current local continuation - 2026-12-05
+
+Current local branch `dev` is at `33e29ba66b0fc56dde368189e8e18b895d4faf76`; seven commits are reachable and `git fsck --strict --no-reflogs --no-dangling` exited 0. Cached `origin/dev` and local `dev` are equal (0/0); local `main` and cached `origin/main` are both at the initial commit. The latest commit is unsigned (`%G?` returned `N`). A fresh `git ls-remote --heads origin main dev` failed with exit 128 because the host could not connect to github.com:443. GitHub CLI metadata and branch-protection reads exited 4. The prior public-API observations above are preserved as historical evidence and do not establish current live refs/settings. No fetch or ref update succeeded, and no commit/push was performed in this continuation.

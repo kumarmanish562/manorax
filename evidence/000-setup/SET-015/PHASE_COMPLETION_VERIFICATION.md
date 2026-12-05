@@ -19,7 +19,7 @@
 | CLOSE-T15 model/effort metadata | INCOMPLETE | SET-015 model exposed; historical gaps and effort NOT_EXPOSED |
 | CLOSE-T16 GitHub Project | BLOCKED | EVD-000-011 authenticated access unavailable |
 | CLOSE-T17 competition rules | INCOMPLETE | EVD-000-012 candidate only |
-| CLOSE-T18 assets/approval | OWNER_APPROVAL_REQUIRED | EVD-000-013 concepts not selected; production derivatives pending |
+| CLOSE-T18 assets/approval | PARTIALLY_VERIFIED | EVD-000-013 owner selected Concept A and authorized local derivatives; rights/distribution, seven contrast pairs, production integration and publication remain open |
 | CLOSE-T19 security | PASS (bounded review) | EVD-000-014 scoped scan; not certification or full forensic review |
 | CLOSE-T20 corrections/revalidation | PASS (recorded scope) | Five local corrections and rechecks, EVD-000-014 |
 | CLOSE-T21 authentic Git history | PASS (initial commit only) | Local object check; one genuine initial commit, no setup baseline |

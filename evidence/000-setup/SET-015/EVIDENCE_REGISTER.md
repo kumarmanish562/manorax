@@ -1,6 +1,6 @@
 # EVD-000-015 Evidence Register
 
-Source: actual SET-015 task brief supplied by the owner and local workspace/repository records inspected during this session. Model `gpt-6.2-sol`; effort `NOT_EXPOSED`. No session transcript export, screenshot, commit, or external write exists.
+Source: actual SET-015 task brief supplied by the owner and local workspace/repository records inspected during this session. Prior assessment model `gpt-6.2-sol`; current continuation `gpt-6.1-sol`; effort `NOT_EXPOSED`. No session transcript export, screenshot, new commit, or external write exists.
 
 | Artifact | Repository-relative path | Type / status |
 |---|---|---|
@@ -19,8 +19,9 @@ Source: actual SET-015 task brief supplied by the owner and local workspace/repo
 | Git record | `evidence/000-setup/SET-015/BASELINE_COMMIT_RECORD.md` | Actual HEAD; not a baseline; no new commit |
 | Session | `evidence/000-setup/SET-015/CODEX_SESSION_RECORD.md` | Actual current session summary |
 | Model | `evidence/000-setup/SET-015/MODEL_SELECTION_RECORD.md` | Actual exposed model, effort unavailable |
-| Prompt | `evidence/000-setup/SET-015/PROMPT_001.md` | To contain supplied brief verbatim |
+| Prompt | `evidence/000-setup/SET-015/PROMPT_001.md`; `PROMPT_002.md` | Prior prompt preserved; current supplied brief copied and hash-checked |
+| Current capture | `evidence/000-setup/SET-015/current-assessment-refresh-2026-12-05.json` | Current state, model, checks and limitations |
 
 Supporting evidence EVD-000-001 through EVD-000-014 remains in its original task directories. Historical session and prompt gaps are retained in the phase gap register.
 
-- [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md) ? exact branch and publication scope; provisional artwork publication is owner-authorized while selection and production approval remain pending.
+- [PUBLICATION_MANIFEST.md](PUBLICATION_MANIFEST.md) — historical authorized scope and later dated public dev readback; current live ref remains unavailable.

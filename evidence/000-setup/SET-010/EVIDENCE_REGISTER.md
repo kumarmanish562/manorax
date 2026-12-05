@@ -13,3 +13,11 @@
 | EVD-000-010-009 | `EVIDENCE_REGISTER.md` | Current task artifact registry | Self-reference only; not execution evidence |
 
 No screenshot, application behavior, production commit, historical transcript, or model metadata is fabricated.
+
+
+## Current additional artifacts (2026-12-04)
+
+| Artifact ID | Artifact | Type | Status |
+| --- | --- | --- | --- |
+| EVD-000-010-010 | `PROMPT_002.md` | Actual current submitted owner prompt | CAPTURED; prior prompt preserved |
+| EVD-000-010-011 | `evidence-refresh-2026-12-04.json` | Dated local inventory/validation capture | Current measured results and limitations |

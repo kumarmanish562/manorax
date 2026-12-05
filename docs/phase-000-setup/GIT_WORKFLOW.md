@@ -16,3 +16,11 @@ The repository began on `main` with the existing initial commit. The project own
 ## Solo workflow
 
 For a task: inspect status → create a focused branch from `dev` if appropriate → edit → validate → inspect staged diff → commit meaningful work only when authorized → merge/push only with authorization. `dev` integrates work, `main` holds accepted stable work, and `prod` is reserved for an approved release.
+
+
+## 2026-12-04 refresh
+
+Existing dev branch is already created and matches remote dev at 33e29ba. Preserve owner-approved main+dev; prod remains reserved. No branches created in MANORAX during this refresh. Short-lived release/<version> branches may be proposed for approved release preparation.
+
+
+Revised SET-007 review (2026-12-04): existing conventions preserved. No new production branch/commit/push. Any new scratch commit requires explicit approval under the revised owner brief. Existing main+dev approval remains applicable.

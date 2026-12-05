@@ -15,3 +15,12 @@
 | SVG, PNG, token, HTML and hash checks | Python XML/JSON/HTML parsers, Pillow PNG decode and asset digest comparison | Combined exit 0. See [asset validation](ASSET_VALIDATION_REPORT.md) |
 
 The visual concepts were authored directly as SVG. PNG files are actual local render outputs. Fonts were referenced by family name with local fallbacks. No third-party artwork or font binaries were added.
+
+
+## Owner-selection derivative generation - 2026-12-05
+
+The owner selected Concept A - Elbow M for primary-logo derivatives and icon preparation. Eight editable SVG files were created under `assets/brand/logos/` from the selected concept path and rounded terminal. The selected lockups use local font-family references `Inter, Segoe UI, Arial, sans-serif`; Inter was not installed in the rendering OS, so the proof uses Segoe UI as the actual system fallback. No font binary was bundled. `favicon.svg` reuses the symbol geometry.
+
+Six transparent RGBA PNGs were rasterized from the selected source path at 16, 32, 48, 128, 256 and 512 px using Python/Pillow 13, 8x supersampling, BOX downsampling at 16px and Lanczos at larger sizes. A three-frame ICO was made from the 256px PNG with 16/32/48 frames. A first raster attempt used an incorrect source-to-output scale; contact-sheet inspection exposed clipped, oversized silhouettes. The scale was corrected to map the SVG 96-unit viewBox to each requested output, icons were regenerated, and the corrected light/dark contact sheet was viewed. The initial supersampled 16px Lanczos pass showed faint alpha at the canvas boundary; BOX filtering was used for the corrected 16px export and the alpha bounds now retain clear transparent padding.
+
+A headless Edge screenshot attempt returned process code 2147483651 before a screenshot was produced. No browser render is claimed from that attempt. The selected logo proof was instead rasterized from the SVG geometry and SVG text layout using Pillow with the installed Segoe UI fallback, saved as `selected-logo-preview.png`, and visually inspected. The icon proof composites the actual PNG exports over Midnight and Cloud White. Existing static `brand-preview.html` links were updated to show the selected derivatives; the HTML was not browser-rendered during this continuation.

@@ -14,3 +14,10 @@ The existing local setup tree is being prepared in the current workspace. Only t
 - `assets/brand/` and future phase folders — no application/brand asset scaffold added in this task.
 
 The complete directory structure and documentation baseline belong to SET-009 and SET-010. No frontend, backend, extension, production database, or production workflow implementation was added.
+
+
+## Current review (2026-12-04)
+
+282 tracked paths inspected, plus prior uncommitted changes preserved. Root setup policies and safe comment-only .env.example exist; docs/master, decisions, phases 000?009, evidence and scripts are present. .github/ISSUE_TEMPLATE exists; .github/workflows absent. No CI workflow created. Future phase folders are planned documentation, not completed work. Existing .gitattributes preserved. Added session-storage*.json and session_storage*.json to .gitignore after representative check exposed missing protection.
+
+See [current EVD-000-008 verification](../../evidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md) and its dated JSON capture for actual results. Earlier sections are historical observations.

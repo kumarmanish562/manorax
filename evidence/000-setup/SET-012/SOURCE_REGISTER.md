@@ -18,3 +18,13 @@ Access on **2026-12-03, approximately 23:27–23:30 Asia/Kolkata**. Classificati
 | CRS-012 | Build with Codex corroborating references | [IIMT Opportunities Hub](https://iimtciie.com/opportunities-hub/), [participant LinkedIn](https://in.linkedin.com/in/naveen-vishwakarma-881b44451) | Exact reference dates unavailable | Listing and search-indexed participant reference | SECONDARY leads. IIMT outbound link resolved to an unrelated event path; participant text is a search snippet. Candidate claims are sourced to CRS-003 |
 
 Access was limited to public content and supplied project files. No evidence that the owner is registered or eligible was provided.
+
+
+## Current access (2026-12-04)
+
+| ID | Publisher / source | Location / type | Date/version / access | Relevant sections and verification |
+| --- | --- | --- | --- | --- |
+| CRS-013 | Project owner / current SET-012 brief | [PROMPT_002](PROMPT_002.md), submitted task source | Supplied current session; version unspecified | OWNER_PROVIDED; complete current task, not official contest rules |
+| CRS-014 | GeeksforGeeks / Build with Codex | [Publisher page](https://www.geeksforgeeks.org/build-with-codex), public program landing page | Publication/version unavailable; accessed 2026-12-04; UTC capture in current JSON | OFFICIAL_VERIFIED for candidate page content; exact MANORAX event equivalence NOT_VERIFIED |
+
+CRS-014 access summary: the publisher describes an invite-based working-professional program, a 90-minute live activity and a separate month-long contest run by GeeksforGeeks. The FAQ identifies at least one year of full-time software experience for the program and says an invite supplies session details. These facts do not establish the contest's solo rules, calendar, rubric or submission terms. No applicable rulebook/version, exact matching rubric or owner registration proof was obtained. Source title/publisher identity does not establish that OpenAI operates the contest. Earlier sources and classifications retain their original dates.

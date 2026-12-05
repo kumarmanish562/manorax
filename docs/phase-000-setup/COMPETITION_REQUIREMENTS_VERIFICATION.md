@@ -47,3 +47,8 @@ The public page describes practical building with Codex. It publishes no scored 
 The public candidate page describes building with Codex in the live program and recognizes projects built with Codex in the contest. Its workflow examples include reading code, debugging, testing and refactoring. The examples leave the mandatory contest capability list unresolved. CLI, IDE integration, web or cloud surfaces, other AI tools, prompt logs, screenshots, session export, evidence file format, supported model families, model switching, reasoning settings, resource/token limits and selection-justification rules remain NOT_VERIFIED.
 
 Ask the contest organizer whether the existing Codex integration in Antigravity qualifies, whether a specific surface is mandatory, and which proof is accepted if actual effort is unexposed. Also ask which model, capabilities, screenshots or session exports are required and whether other AI tools may participate. Keep the current IDE and evidence policy. Low, Medium and High effort guidance remains internal engineering policy. Record actual metadata only when exposed.
+
+
+## Current source refresh (2026-12-04)
+
+Reinspected candidate page and executed ten current public queries. No applicable original rulebook, calendar, rubric or contest submission terms established. Current split navigation is in [requirements](COMPETITION_REQUIREMENTS.md), [sources](COMPETITION_SOURCE_REGISTER.md), [eligibility](COMPETITION_ELIGIBILITY.md), [schedule](COMPETITION_SCHEDULE.md), [judging](JUDGING_CRITERIA.md), [Codex](CODEX_USAGE_COMPLIANCE.md) and [submission](SUBMISSION_REQUIREMENTS.md). Prior observations retain original dates. No private communications, legal acceptance, registration or entry submission performed.

@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param()
 
-$ErrorActionPreference = 'Continue'
-$results = [System.Collections.Generic.List[object]]::new()
+$ErrorActionPreference = 'Stop'
+$script:results = [System.Collections.Generic.List[object]]::new()
 
 function Add-Check {
     param([string]$Name, [string]$Status, [string]$Version, [string]$Details, [bool]$Mandatory)
@@ -11,12 +11,13 @@ function Add-Check {
 
 function Read-Version {
     param([string]$Command, [string[]]$Arguments=@('--version'))
+    $ErrorActionPreference = 'Continue'
     $cmd = Get-Command $Command -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $cmd) { return $null }
     try {
         $output = @(& $cmd.Source @Arguments 2>$null)
         if ($LASTEXITCODE -ne 0) { return $null }
-        return [string]($output | Select-Object -First 1)
+        return ([string]($output | Select-Object -First 1)).Replace([string][char]0, '')
     } catch { return $null }
 }
 
@@ -36,7 +37,7 @@ $toolSpecs = @(
     @{Name='Docker'; Command='docker'; Args=@('--version'); Mandatory=$true},
     @{Name='WSL'; Command='wsl'; Args=@('--version'); Mandatory=$true},
     @{Name='GitHub CLI'; Command='gh'; Args=@('--version'); Mandatory=$false},
-    @{Name='Codex CLI'; Command='codex'; Args=@('--version'); Mandatory=$false}
+    @{Name='Codex CLI'; Command='codex.cmd'; Args=@('--version'); Mandatory=$false}
 )
 
 foreach ($spec in $toolSpecs) {
@@ -62,7 +63,10 @@ foreach ($spec in $toolSpecs) {
     } catch { $version = '' }
     $status = 'INSTALLED_VERSION_REVIEW_REQUIRED'
     if ($version) {
-        $status = 'INSTALLED_AND_COMPATIBLE'
+        $status = 'INSTALLED_VERSION_REVIEW_REQUIRED'
+        if ($spec.Name -in @('Git','Node.js','npm','pip')) { $status = 'INSTALLED_AND_COMPATIBLE' }
+        if ($spec.Name -eq 'PowerShell 7' -and $version -match '^7\.') { $status = 'INSTALLED_AND_COMPATIBLE' }
+        if ($spec.Name -eq 'Python' -and $version -match 'Python 3\.13\.') { $status = 'INSTALLED_AND_COMPATIBLE' }
         if ($spec.Name -eq 'Python' -and $version -notmatch 'Python 3\.13\.') { $status = 'INSTALLED_VERSION_REVIEW_REQUIRED' }
         if ($spec.Name -eq 'Node.js' -and $version -notmatch '^v24\.') { $status = 'INSTALLED_VERSION_REVIEW_REQUIRED' }
         if ($spec.Name -eq 'Git' -and $version -notmatch 'git version 2\.') { $status = 'INSTALLED_VERSION_REVIEW_REQUIRED' }

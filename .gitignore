@@ -37,6 +37,8 @@ browser-profile/
 user-data/
 playwright/.auth/
 storage_state*.json
+session-storage*.json
+session_storage*.json
 auth-state*.json
 browser-state.json
 cookies.json

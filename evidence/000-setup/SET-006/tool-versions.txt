@@ -19,3 +19,65 @@ Python 3.13 launcher: `py -3.13 --version` exit 103; no suitable runtime
 Antigravity UI: not verified
 
 System resources via CIM: access denied. Docker daemon: not verified. Do not infer these as absent.
+
+2026-12-04 actual refresh capture
+{
+  "check": "system",
+  "command": "$ErrorActionPreference='Stop'; Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture,TotalVisibleMemorySize,FreePhysicalMemory; Get-CimInstance Win32_Processor | Select-Object Name,VirtualizationFirmwareEnabled; Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free,Used",
+  "exit_code": 1,
+  "output": "Get-CimInstance : Access denied \nAt line:1 char:32\n+ ... ctionPreference='Stop'; Get-CimInstance Win32_OperatingSystem | Selec ...\n+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : PermissionDenied: (root\\cimv2:Win32_OperatingSystem:String) [Get-CimInstance], CimExcept \n   ion\n    + FullyQualifiedErrorId : HRESULT 0x80041003,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand\n \n"
+}
+{
+  "check": "shell",
+  "command": "$PSVersionTable.PSVersion.ToString(); [Environment]::Is64BitOperatingSystem",
+  "exit_code": 0,
+  "output": "5.1.26100.9818\nTrue\n"
+}
+{
+  "check": "path_resolution",
+  "command": "'pwsh','winget','git','node','npm.cmd','python','py','chrome','docker','wsl','gh','antigravity','codex' | ForEach-Object { $c=Get-Command $_ -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; [pscustomobject]@{Command=$_;Found=[bool]$c} } | Format-Table -AutoSize",
+  "exit_code": 0,
+  "output": "\nCommand     Found\n-------     -----\npwsh        False\nwinget      False\ngit          True\nnode         True\nnpm.cmd      True\npython       True\npy           True\nchrome      False\ndocker       True\nwsl          True\ngh          False\nantigravity False\ncodex        True\n\n\n"
+}
+{
+  "check": "compose",
+  "command": "docker compose version; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "output": "Docker Compose version v5.7.0\nWARNING: Error loading config file: open <USERPROFILE>\\.docker\\config.json: Access is denied.\n"
+}
+{
+  "check": "wsl",
+  "command": "wsl --status; exit $LASTEXITCODE",
+  "exit_code": 4294967295,
+  "output": "A\u0000c\u0000c\u0000e\u0000s\u0000s\u0000 \u0000i\u0000s\u0000 \u0000d\u0000e\u0000n\u0000i\u0000e\u0000d\u0000.\u0000 \u0000\n\u0000\n\u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000c\u0000o\u0000d\u0000e\u0000:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000E\u0000_\u0000A\u0000C\u0000C\u0000E\u0000S\u0000S\u0000D\u0000E\u0000N\u0000I\u0000E\u0000D\u0000\n\u0000\n\u0000I\u0000f\u0000 \u0000t\u0000h\u0000i\u0000s\u0000 \u0000e\u0000r\u0000r\u0000o\u0000r\u0000 \u0000w\u0000a\u0000s\u0000 \u0000u\u0000n\u0000e\u0000x\u0000p\u0000e\u0000c\u0000t\u0000e\u0000d\u0000,\u0000 \u0000p\u0000l\u0000e\u0000a\u0000s\u0000e\u0000 \u0000c\u0000o\u0000n\u0000s\u0000i\u0000d\u0000e\u0000r\u0000 \u0000s\u0000e\u0000a\u0000r\u0000c\u0000h\u0000i\u0000n\u0000g\u0000 \u0000f\u0000o\u0000r\u0000 \u0000e\u0000x\u0000i\u0000s\u0000t\u0000i\u0000n\u0000g\u0000 \u0000i\u0000s\u0000s\u0000u\u0000e\u0000s\u0000 \u0000o\u0000r\u0000 \u0000f\u0000i\u0000l\u0000i\u0000n\u0000g\u0000 \u0000a\u0000 \u0000n\u0000e\u0000w\u0000 \u0000i\u0000s\u0000s\u0000u\u0000e\u0000 \u0000a\u0000t\u0000 \u0000h\u0000t\u0000t\u0000p\u0000s\u0000:\u0000/\u0000/\u0000g\u0000i\u0000t\u0000h\u0000u\u0000b\u0000.\u0000c\u0000o\u0000m\u0000/\u0000m\u0000i\u0000c\u0000r\u0000o\u0000s\u0000o\u0000f\u0000t\u0000/\u0000W\u0000S\u0000L\u0000/\u0000i\u0000s\u0000s\u0000u\u0000e\u0000s\u0000.\u0000\n\u0000\n\u0000"
+}
+{
+  "check": "python313",
+  "command": "py -3.13 --version; exit $LASTEXITCODE",
+  "exit_code": 103,
+  "output": "No suitable Python runtime found\nPass --list (-0) to see all detected environments on your machine\nor set environment variable PYLAUNCHER_ALLOW_INSTALL to use winget\nor open the Microsoft Store to the requested version.\n"
+}
+{
+  "check": "pip",
+  "command": "python -m pip --version; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "output": "pip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)\n\n"
+}
+{
+  "check": "codex_cmd",
+  "command": "codex.cmd --version; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "output": "codex-cli 0.174.0\nWARNING: proceeding, even though we could not create PATH aliases: Could not find home directory\n"
+}
+{
+  "check": "disk",
+  "command": "Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free,Used | Format-Table -AutoSize",
+  "exit_code": 0,
+  "output": "\nName Free Used\n---- ---- ----\nC            0\nM            0\n\n\n"
+}
+{
+  "check": "runtime_versions",
+  "command": "git --version; node --version; npm.cmd --version; python --version; docker --version",
+  "exit_code": 0,
+  "output": "git version 2.56.1.windows.2\nv24.21.0\n11.19.0\nPython 3.14.7\nDocker version 29.9.3, build 5457199\nWARNING: Error loading config file: open <USERPROFILE>\\.docker\\config.json: Access is denied.\n"
+}
