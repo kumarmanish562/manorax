@@ -14,3 +14,6 @@ Use this practical workflow for each approved engineering task. Follow `docs/mas
 10. Prepare a handover listing completed and incomplete work, dependencies, actual validation, evidence, and next authorized scope.
 
 Required evidence for a task depends on its acceptance criteria. Use concise sanitized text output when sufficient; screenshots are optional and only useful when they establish relevant UI state. Never capture unrestricted terminal transcripts. Never treat this guide, a blank template, or a prompt as evidence of implementation.
+
+
+For a follow-up session, preserve existing captured prompts/logs, add a new prompt iteration and dated record, and link to actual source captures instead of repeating complete logs across registers. Label retrospective register entries with their source date; do not replace historical failures or infer unavailable model/effort values. File snapshots should state their cutoff and exclude self-hashing.

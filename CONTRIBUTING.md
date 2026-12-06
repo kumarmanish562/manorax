@@ -6,6 +6,8 @@ Manorax is a solo software engineering project. Contributions are owner-managed.
 
 Primary environment: Windows with Antigravity IDE and OpenAI Codex. Installation of application dependencies is not available yet because architecture and supported versions are pending. Do not invent application setup or run instructions.
 
+For observed tool versions and approved setup boundaries, use [environment setup](docs/phase-000-setup/ENVIRONMENT_SETUP.md) and [smoke checks](docs/phase-000-setup/SMOKE_TESTS.md). These describe development prerequisites, not an application installation procedure.
+
 ## Task workflow
 
 1. Confirm the active phase, task scope, source requirements, dependencies, acceptance criteria, and prior handover.

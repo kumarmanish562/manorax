@@ -20,3 +20,8 @@ SET-012 is PARTIALLY_VERIFIED. CMP identifiers are local traceability references
 | CMP-014 | Submission procedure, attached files, declarations and receipt | Contest clause unavailable | NOT_VERIFIED | 009 / SET-012 | Verify portal, file limits, editing and receipt process | Reviewer dry run of documented procedure without submitting | Local submission gap list | BLOCKED | Organizer submission instructions |
 
 Review any rule conflicts with the owner before altering the approved baseline. Readiness depends on the actual contest clauses and genuine evidence for each published artifact.
+
+
+## Current refresh (2026-12-04)
+
+CRS-014 records current candidate-page access; CRS-013 is the revised owner brief. Exact event identity/applicable clauses NOT_VERIFIED. Existing CMP IDs and owner requirements preserved; no official threshold or new implementation obligation inferred. See [requirements](../phase-000-setup/COMPETITION_REQUIREMENTS.md) and [discovery](../../evidence/000-setup/SET-012/SOURCE_DISCOVERY_LOG.md). GitHub Project alignment NOT_RUN: SET-011 live access blocked. No issues, dates, milestones or views changed; no date converted without a verified timestamp/timezone.

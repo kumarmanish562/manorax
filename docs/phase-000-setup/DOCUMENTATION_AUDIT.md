@@ -46,3 +46,20 @@ Validation matrix and command results are in [DOCUMENTATION_VERIFICATION.md](../
 - Original MNR identifier scan found only MNR-001 as an asserted identifier; MNR-002 appears only in the explicit instruction “Do not infer MNR-002 or later IDs.”
 - A 107-file text scan found no high-confidence token/private-key patterns, local attachment paths, or trailing whitespace. This is a targeted pattern scan, not a security audit or publication approval.
 - `git diff --check` passed; no staged files or commit were present.
+
+
+## Current SET-009 review (2026-12-04)
+
+Status: PARTIALLY_VERIFIED. Scope: actual local documentation foundation; no application implementation. The current inventory is documentation-refresh-2026-12-04.json under EVD-000-009. Historical initial findings above remain historical, not statements of current file absence.
+
+Current review found required root/master/decision/phase documentation already present. Preserved the original owner requirements, proposed stack, ADR-0001 and all open SET-001 through SET-008 work. Existing evidence dated SET-010?015 was inspected as repository records only; this task did not execute those tasks or accept Phase 000 completion.
+
+Corrections performed: expanded AGENTS identity/objective/lifecycle pointers without changing source authority; linked CONTRIBUTING to real environment records; corrected the malformed brand-asset specification H1; moved SRC-016 into its source table; replaced ambiguous handbook paths with actual links; corrected stale README/changelog/publication and risk summaries; labeled the tool snapshot historical; documented exact source sections for all 15 BASE requirements; labeled traceability phase associations proposed; updated active task and navigation. No approved architecture, product requirement, license decision, or original MNR task was changed.
+
+Review boundaries: root SECURITY already covers credential/session/local data, controlled execution/repair, approvals, outcomes, redaction, dependencies, disclosure and missing private reporting. No invented contact was added. Existing ADR template contains all requested decision fields. Phase 000 documentation standard points to the master standard; no competing policy introduced. No byte-identical Markdown documents were found in the snapshot. Repeated historical summaries and status records exist; these are observations, not independent policy authorities. Full editorial deduplication of historical evidence is not claimed. Handbook conflicts and original MNR mappings cannot be checked without the source. Source hierarchy approval remains pending.
+
+Known open matters: Handbook V3.0 absent, detailed phase artifacts incomplete, source hierarchy unapproved, MIT owner approval pending, live ChatGPT organization/settings unverified, environment/auth/editor/repository administration gaps, official competition packet unresolved. Existing prose/status inconsistencies in older evidence are retained as dated historical records; current task summaries point to the latest dated evidence. No approval or runtime loading claim follows from AGENTS edits.
+
+SET-010 handover: use current inventory, source register, evidence index and canonical Codex evidence policy. Review task IDs, source provenance, authentic prompt/log/model/effort metadata, sanitized artifacts and genuine commit references. Keep templates distinct from executed evidence and historical failures intact. Resolve missing historical metadata through new evidence, never reconstruction. This handover does not authorize execution, publication or a new commit.
+
+Current measured results: 253 Markdown files, 535 local targets, 0 missing; 28 required files and ten phase READMEs present; diff/identity/stack/interim trace checks passed. See current EVD-000-009 JSON for snapshot and bounded scan limits.

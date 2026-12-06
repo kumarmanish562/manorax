@@ -1,0 +1,145 @@
+{
+  "client_date": "2026-12-04",
+  "captured_utc": "2026-12-04T17:15:17.156023+00:00",
+  "scope": "SET-006; repository-local checks and disposable venv; no downloads",
+  "checks": [
+    {
+      "check": "system",
+      "command": "$ErrorActionPreference='Stop'; Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,OSArchitecture,TotalVisibleMemorySize,FreePhysicalMemory; Get-CimInstance Win32_Processor | Select-Object Name,VirtualizationFirmwareEnabled; Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free,Used",
+      "exit_code": 1,
+      "output": "Get-CimInstance : Access denied \nAt line:1 char:32\n+ ... ctionPreference='Stop'; Get-CimInstance Win32_OperatingSystem | Selec ...\n+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : PermissionDenied: (root\\cimv2:Win32_OperatingSystem:String) [Get-CimInstance], CimExcept \n   ion\n    + FullyQualifiedErrorId : HRESULT 0x80041003,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand\n \n"
+    },
+    {
+      "check": "shell",
+      "command": "$PSVersionTable.PSVersion.ToString(); [Environment]::Is64BitOperatingSystem",
+      "exit_code": 0,
+      "output": "5.1.26100.9818\nTrue\n"
+    },
+    {
+      "check": "path_resolution",
+      "command": "'pwsh','winget','git','node','npm.cmd','python','py','chrome','docker','wsl','gh','antigravity','codex' | ForEach-Object { $c=Get-Command $_ -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; [pscustomobject]@{Command=$_;Found=[bool]$c} } | Format-Table -AutoSize",
+      "exit_code": 0,
+      "output": "\nCommand     Found\n-------     -----\npwsh        False\nwinget      False\ngit          True\nnode         True\nnpm.cmd      True\npython       True\npy           True\nchrome      False\ndocker       True\nwsl          True\ngh          False\nantigravity False\ncodex        True\n\n\n"
+    },
+    {
+      "check": "verifier",
+      "command": "& ./scripts/verify-environment.ps1; exit $LASTEXITCODE",
+      "exit_code": 0,
+      "output": "& : File M:\\SpringBoot\\Project\\manorax\\scripts\\verify-environment.ps1 cannot be loaded because running scripts is \ndisabled on this system. For more information, see about_Execution_Policies at \nhttps:/go.microsoft.com/fwlink/?LinkID=135170.\nAt line:1 char:3\n+ & ./scripts/verify-environment.ps1; exit $LASTEXITCODE\n+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : SecurityError: (:) [], PSSecurityException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n"
+    },
+    {
+      "check": "compose",
+      "command": "docker compose version; exit $LASTEXITCODE",
+      "exit_code": 0,
+      "output": "Docker Compose version v5.7.0\nWARNING: Error loading config file: open <USERPROFILE>\\.docker\\config.json: Access is denied.\n"
+    },
+    {
+      "check": "wsl",
+      "command": "wsl --status; exit $LASTEXITCODE",
+      "exit_code": 4294967295,
+      "output": "A\u0000c\u0000c\u0000e\u0000s\u0000s\u0000 \u0000i\u0000s\u0000 \u0000d\u0000e\u0000n\u0000i\u0000e\u0000d\u0000.\u0000 \u0000\n\u0000\n\u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000c\u0000o\u0000d\u0000e\u0000:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000E\u0000_\u0000A\u0000C\u0000C\u0000E\u0000S\u0000S\u0000D\u0000E\u0000N\u0000I\u0000E\u0000D\u0000\n\u0000\n\u0000I\u0000f\u0000 \u0000t\u0000h\u0000i\u0000s\u0000 \u0000e\u0000r\u0000r\u0000o\u0000r\u0000 \u0000w\u0000a\u0000s\u0000 \u0000u\u0000n\u0000e\u0000x\u0000p\u0000e\u0000c\u0000t\u0000e\u0000d\u0000,\u0000 \u0000p\u0000l\u0000e\u0000a\u0000s\u0000e\u0000 \u0000c\u0000o\u0000n\u0000s\u0000i\u0000d\u0000e\u0000r\u0000 \u0000s\u0000e\u0000a\u0000r\u0000c\u0000h\u0000i\u0000n\u0000g\u0000 \u0000f\u0000o\u0000r\u0000 \u0000e\u0000x\u0000i\u0000s\u0000t\u0000i\u0000n\u0000g\u0000 \u0000i\u0000s\u0000s\u0000u\u0000e\u0000s\u0000 \u0000o\u0000r\u0000 \u0000f\u0000i\u0000l\u0000i\u0000n\u0000g\u0000 \u0000a\u0000 \u0000n\u0000e\u0000w\u0000 \u0000i\u0000s\u0000s\u0000u\u0000e\u0000 \u0000a\u0000t\u0000 \u0000h\u0000t\u0000t\u0000p\u0000s\u0000:\u0000/\u0000/\u0000g\u0000i\u0000t\u0000h\u0000u\u0000b\u0000.\u0000c\u0000o\u0000m\u0000/\u0000m\u0000i\u0000c\u0000r\u0000o\u0000s\u0000o\u0000f\u0000t\u0000/\u0000W\u0000S\u0000L\u0000/\u0000i\u0000s\u0000s\u0000u\u0000e\u0000s\u0000.\u0000\n\u0000\n\u0000"
+    },
+    {
+      "check": "python313",
+      "command": "py -3.13 --version; exit $LASTEXITCODE",
+      "exit_code": 103,
+      "output": "No suitable Python runtime found\nPass --list (-0) to see all detected environments on your machine\nor set environment variable PYLAUNCHER_ALLOW_INSTALL to use winget\nor open the Microsoft Store to the requested version.\n"
+    },
+    {
+      "check": "pip",
+      "command": "python -m pip --version; exit $LASTEXITCODE",
+      "exit_code": 0,
+      "output": "pip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)\n\n"
+    },
+    {
+      "check": "codex",
+      "command": "codex --version; exit $LASTEXITCODE",
+      "exit_code": 0,
+      "output": "codex : File <USERPROFILE>\\AppData\\Roaming\\npm\\codex.ps1 cannot be loaded because running scripts is disabled on this \nsystem. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.\nAt line:1 char:1\n+ codex --version; exit $LASTEXITCODE\n+ ~~~~~\n    + CategoryInfo          : SecurityError: (:) [], PSSecurityException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n"
+    },
+    {
+      "check": "node_smoke",
+      "command": "node -e \"if(6*7!==42)process.exit(1);console.log('NODE_OK 42')\"; exit $LASTEXITCODE",
+      "exit_code": 0,
+      "output": "NODE_OK 42\n"
+    },
+    {
+      "check": "venv",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-m",
+        "venv",
+        "<temporary-venv-python>"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "check": "venv_sqlite",
+      "command": [
+        "<temporary-venv-python>",
+        "-c",
+        "import sqlite3; c=sqlite3.connect(':memory:'); assert c.execute('select 6*7').fetchone()[0]==42; print('SQLITE_OK',sqlite3.sqlite_version)"
+      ],
+      "exit_code": 0,
+      "output": "SQLITE_OK 3.50.4\n"
+    },
+    {
+      "check": "venv_pip_check",
+      "command": [
+        "<temporary-venv-python>",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "check": "dependency_imports",
+      "command": [
+        "<temporary-venv-python>",
+        "-c",
+        "import importlib; mods=['fastapi','sqlalchemy','pydantic','pytest','playwright']; failed=[]\nfor m in mods:\n try: importlib.import_module(m); print(m,'PASS')\n except ImportError: failed.append(m); print(m,'MISSING')\nraise SystemExit(bool(failed))"
+      ],
+      "exit_code": 1,
+      "output": "fastapi MISSING\nsqlalchemy MISSING\npydantic MISSING\npytest MISSING\nplaywright MISSING\n"
+    },
+    {
+      "check": "verifier_scriptblock",
+      "command": "& ([scriptblock]::Create((Get-Content -Raw -LiteralPath './scripts/verify-environment.ps1'))); exit $LASTEXITCODE",
+      "exit_code": 0,
+      "output": "\nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \n"
+    },
+    {
+      "check": "codex_cmd",
+      "command": "codex.cmd --version; exit $LASTEXITCODE",
+      "exit_code": 0,
+      "output": "codex-cli 0.174.0\nWARNING: proceeding, even though we could not create PATH aliases: Could not find home directory\n"
+    },
+    {
+      "check": "disk",
+      "command": "Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free,Used | Format-Table -AutoSize",
+      "exit_code": 0,
+      "output": "\nName Free Used\n---- ---- ----\nC            0\nM            0\n\n\n"
+    },
+    {
+      "check": "runtime_versions",
+      "command": "git --version; node --version; npm.cmd --version; python --version; docker --version",
+      "exit_code": 0,
+      "output": "git version 2.56.1.windows.2\nv24.21.0\n11.19.0\nPython 3.14.7\nDocker version 29.9.3, build 5457199\nWARNING: Error loading config file: open <USERPROFILE>\\.docker\\config.json: Access is denied.\n"
+    },
+    {
+      "check": "verifier_after_scope_fix",
+      "command": "& ([scriptblock]::Create((Get-Content -Raw -LiteralPath './scripts/verify-environment.ps1'))); exit $LASTEXITCODE",
+      "exit_code": 1,
+      "output": "\nName          Status                            Version                                                          Mandatory Details                                                               \n----          ------                            -------                                                          --------- -------                                                               \nWindows       INSTALLED_VERSION_REVIEW_REQUIRED 10.0.26300.0                                                          True Windows runtime detected; supported Windows 11 release not verified.  \nPowerShell 7  MISSING                                                                                                 True Command 'pwsh' was not found on PATH.                                 \nWinGet        MISSING                                                                                                 True Command 'winget' was not found on PATH.                               \nGit           INSTALLED_AND_COMPATIBLE          git version 2.56.1.windows.2                                          True Executable found. Version policy is provisional pending Handbook V3.0.\nNode.js       INSTALLED_AND_COMPATIBLE          v24.21.0                                                              True Executable found. Version policy is provisional pending Handbook V3.0.\nnpm           INSTALLED_AND_COMPATIBLE          11.19.0                                                               True Executable found. Version policy is provisional pending Handbook V3.0.\nPython        INSTALLED_VERSION_REVIEW_REQUIRED Python 3.14.7                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\npip           INSTALLED_AND_COMPATIBLE          pip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)      True Executable found. Version policy is provisional pending Handbook V3.0.\nChrome        INSTALLED_AND_COMPATIBLE          158.0.8127.89                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\nDocker        INSTALLED_VERSION_REVIEW_REQUIRED                                                                       True Executable found. Version policy is provisional pending Handbook V3.0.\nWSL           INSTALLED_AND_COMPATIBLE          W\u0000S\u0000L\u0000 \u0000v\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000:\u0000 \u00003\u0000.\u00000\u0000.\u00005\u0000.\u00000\u0000                              True Executable found. Version policy is provisional pending Handbook V3.0.\nGitHub CLI    OPTIONAL                                                                                               False Command 'gh' was not found on PATH.                                   \nCodex CLI     INSTALLED_VERSION_REVIEW_REQUIRED                                                                      False Executable found. Version policy is provisional pending Handbook V3.0.\nDocker Engine BLOCKED                                                                                                 True Docker engine query failed.                                           \n\n\n\n"
+    },
+    {
+      "check": "verifier_final",
+      "command": "& ([scriptblock]::Create((Get-Content -Raw -LiteralPath './scripts/verify-environment.ps1'))); exit $LASTEXITCODE",
+      "exit_code": 1,
+      "output": "\nName          Status                            Version                                                          Mandatory Details                                                               \n----          ------                            -------                                                          --------- -------                                                               \nWindows       INSTALLED_VERSION_REVIEW_REQUIRED 10.0.26300.0                                                          True Windows runtime detected; supported Windows 11 release not verified.  \nPowerShell 7  MISSING                                                                                                 True Command 'pwsh' was not found on PATH.                                 \nWinGet        MISSING                                                                                                 True Command 'winget' was not found on PATH.                               \nGit           INSTALLED_AND_COMPATIBLE          git version 2.56.1.windows.2                                          True Executable found. Version policy is provisional pending Handbook V3.0.\nNode.js       INSTALLED_AND_COMPATIBLE          v24.21.0                                                              True Executable found. Version policy is provisional pending Handbook V3.0.\nnpm           INSTALLED_AND_COMPATIBLE          11.19.0                                                               True Executable found. Version policy is provisional pending Handbook V3.0.\nPython        INSTALLED_VERSION_REVIEW_REQUIRED Python 3.14.7                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\npip           INSTALLED_AND_COMPATIBLE          pip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)      True Executable found. Version policy is provisional pending Handbook V3.0.\nChrome        INSTALLED_VERSION_REVIEW_REQUIRED 158.0.8127.89                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\nDocker        INSTALLED_VERSION_REVIEW_REQUIRED Docker version 29.9.3, build 5457199                                  True Executable found. Version policy is provisional pending Handbook V3.0.\nWSL           INSTALLED_VERSION_REVIEW_REQUIRED WSL version: 3.0.5.0                                                  True Executable found. Version policy is provisional pending Handbook V3.0.\nGitHub CLI    OPTIONAL                                                                                               False Command 'gh' was not found on PATH.                                   \nCodex CLI     INSTALLED_VERSION_REVIEW_REQUIRED codex-cli 0.174.0                                                    False Executable found. Version policy is provisional pending Handbook V3.0.\nDocker Engine BLOCKED                                                                                                 True Docker engine query failed.                                           \n\n\n\n"
+    }
+  ]
+}

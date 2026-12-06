@@ -17,3 +17,392 @@ Cleanup: removed only verified unique scratch directory; no production repo file
 
 Initial sandboxed remote check (separate from scratch test): `git ls-remote --heads origin` failed to connect to github.com:443; exit 1.
 After approval for the read-only network operation: `git ls-remote --heads origin` exit 0; returned `42d8b99cedf8cb79c40be1048024749c39593634 refs/heads/main`, matching local HEAD. The command exposed no account identity; no push or authentication flow occurred.
+
+2026-12-04 sanitized refresh
+{
+  "captured_utc": "2026-12-04T17:17:49.966120+00:00",
+  "model": "gpt-6.1-sol",
+  "effort": "NOT_EXPOSED",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "git version 2.56.1.windows.2\n"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--is-inside-work-tree"
+      ],
+      "exit_code": 0,
+      "output": "true\n"
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "output": "dev\n"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "output": "33e29ba66b0fc56dde368189e8e18b895d4faf76\n"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "output": " M docs/decisions/README.md\n M docs/master/DOCUMENTATION_INDEX.md\n M docs/master/MASTER_SOURCE_REGISTER.md\n M docs/master/PROJECT_STATUS.md\n M docs/phase-000-setup/BRAND_GUIDELINES.md\n M docs/phase-000-setup/ENVIRONMENT_SETUP.md\n M docs/phase-000-setup/HANDBOOK_VERIFICATION_REPORT.md\n M docs/phase-000-setup/PROJECT_STATUS.md\n M docs/phase-000-setup/SET006_STATUS.md\n M docs/phase-000-setup/SMOKE_TESTS.md\n M docs/phase-000-setup/TOOL_VERSION_REGISTER.md\n M docs/phase-000-setup/TROUBLESHOOTING.md\n M evidence/000-setup/SET-002/README.md\n M evidence/000-setup/SET-003/README.md\n M evidence/000-setup/SET-005/HANDBOOK_INTEGRITY_RECORD.md\n M evidence/000-setup/SET-005/SOURCE_DISCOVERY_LOG.md\n M evidence/000-setup/SET-006/CODEX_SESSION_RECORD.md\n M evidence/000-setup/SET-006/ENVIRONMENT_VERIFICATION.md\n M evidence/000-setup/SET-006/EVIDENCE_REGISTER.md\n M evidence/000-setup/SET-006/MODEL_SELECTION_RECORD.md\n M evidence/000-setup/SET-006/docker-verification.txt\n M evidence/000-setup/SET-006/playwright-verification.txt\n M evidence/000-setup/SET-006/runtime-smoke-tests.txt\n M evidence/000-setup/SET-006/tool-versions.txt\n M evidence/EVIDENCE_INDEX.md\n M scripts/verify-environment.ps1\n?? evidence/000-setup/SET-002/CODEX_SESSION_RECORD.md\n?? evidence/000-setup/SET-003/CODEX_SESSION_RECORD.md\n?? evidence/000-setup/SET-005/CODEX_SESSION_RECORD.md\n?? evidence/000-setup/SET-006/verification-refresh-2026-12-04.json\n"
+    },
+    {
+      "command": [
+        "git",
+        "check-attr",
+        "text",
+        "eol",
+        "--",
+        "README.md",
+        "scripts/verify-environment.ps1",
+        "assets/brand/previews/logo-preview.png"
+      ],
+      "exit_code": 0,
+      "output": "README.md: text: set\nREADME.md: eol: lf\nscripts/verify-environment.ps1: text: set\nscripts/verify-environment.ps1: eol: lf\nassets/brand/previews/logo-preview.png: text: unset\nassets/brand/previews/logo-preview.png: eol: unspecified\n"
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "user.name"
+      ],
+      "exit_code": 0,
+      "output": "global\tfile:<USERPROFILE>/.gitconfig\t<configured value redacted; owner confirmation pending>\n"
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "user.email"
+      ],
+      "exit_code": 0,
+      "output": "global\tfile:<USERPROFILE>/.gitconfig\t<configured value redacted; owner confirmation pending>\n"
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "init.defaultBranch"
+      ],
+      "exit_code": 0,
+      "output": "system\tfile:C:/Program Files/Git/etc/gitconfig\tmaster\n"
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "core.editor"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "core.autocrlf"
+      ],
+      "exit_code": 0,
+      "output": "system\tfile:C:/Program Files/Git/etc/gitconfig\ttrue\n"
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "core.safecrlf"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "credential.helper"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "pull.rebase"
+      ],
+      "exit_code": 0,
+      "output": "system\tfile:C:/Program Files/Git/etc/gitconfig\tfalse\n"
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--show-origin",
+        "--show-scope",
+        "--get",
+        "fetch.prune"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "command_discovery",
+        "git"
+      ],
+      "exit_code": 0,
+      "output": "C:\\Program Files\\Git\\cmd\\git.exe\n"
+    },
+    {
+      "command": [
+        "command_discovery",
+        "gh"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "command_discovery",
+        "git-credential-manager"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "command_discovery",
+        "git-credential-manager-core"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "command": [
+        "command_discovery",
+        "ssh"
+      ],
+      "exit_code": 0,
+      "output": "C:\\windows\\System32\\OpenSSH\\ssh.exe\n"
+    },
+    {
+      "command": [
+        "command_discovery",
+        "antigravity"
+      ],
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "init",
+        "--initial-branch=main"
+      ],
+      "exit_code": 0,
+      "output": "Initialized empty Git repository in <USERPROFILE>/AppData/Local/Temp/manorax-set007-5t5gbsoi/.git/\n"
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "config",
+        "--local",
+        "user.name",
+        "MANORAX isolated smoke test"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "config",
+        "--local",
+        "user.email",
+        "smoke-test@example.invalid"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "output": "?? smoke.txt\n"
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "add",
+        "--",
+        "smoke.txt"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "diff",
+        "--cached"
+      ],
+      "exit_code": 0,
+      "output": "diff --git a/smoke.txt b/smoke.txt\nnew file mode 100644\nindex 0000000..9b1a1f1\n--- /dev/null\n+++ b/smoke.txt\n@@ -0,0 +1 @@\n+MANORAX isolated Git verification\n"
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "commit",
+        "-m",
+        "test(setup): verify isolated Git operations"
+      ],
+      "exit_code": 0,
+      "output": "[main (root-commit) 61baf09] test(setup): verify isolated Git operations\n 1 file changed, 1 insertion(+)\n create mode 100644 smoke.txt\n"
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "log",
+        "-1",
+        "--format=%H %s"
+      ],
+      "exit_code": 0,
+      "output": "61baf090b8af2def10865ee560b6fcdeef4d1d04 test(setup): verify isolated Git operations\n"
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "switch",
+        "-c",
+        "test/verification"
+      ],
+      "exit_code": 0,
+      "output": "Switched to a new branch 'test/verification'\n"
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "switch",
+        "main"
+      ],
+      "exit_code": 0,
+      "output": "Switched to branch 'main'\n"
+    },
+    {
+      "scope": "isolated scratch",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "output": "Matches intended HTTPS remote"
+    },
+    {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "origin"
+      ],
+      "exit_code": 128,
+      "output": "fatal: unable to access 'https://github.com/kumarmanish562/manorax.git/': Failed to connect to github.com:443 after 106 ms: Could not connect to server\n"
+    },
+    {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "origin"
+      ],
+      "scope": "approved network escalation; noninteractive; read only",
+      "exit_code": 0,
+      "output": "33e29ba66b0fc56dde368189e8e18b895d4faf76 refs/heads/dev\nb054028459facd4e4189d67c268ddd3d84b7096e refs/heads/main\n",
+      "interpretation": "Public/read reachability only; no authenticated identity conclusion."
+    }
+  ],
+  "scratch_directory": "System temporary directory / manorax-set007-5t5gbsoi",
+  "scratch_cleanup": "Retained; no cleanup authorization requested; no remote configured.",
+  "owner_identity_decision": "Retain existing identity, explicit owner reply 2026-12-04. No identity write performed."
+}
+
+Revised SET-007 pass 2026-12-04: no new scratch test/commit or remote request. GCM version/help verified; see revised-execution-review-2026-12-04.json. Earlier logs preserved as historical actual results.

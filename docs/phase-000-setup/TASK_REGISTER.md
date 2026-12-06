@@ -16,8 +16,8 @@ Statuses below are evidence-based summaries. SET-001–SET-014 are assessed in t
 | SET-010 | Establish evidence infrastructure | VERIFIED (infrastructure scope) | Historical evidence gaps remain; EVD-000-010 |
 | SET-011 | Initialize GitHub project management | BLOCKED | Authenticated Projects access and owner approval; EVD-000-011 |
 | SET-012 | Verify competition requirements | PARTIALLY_VERIFIED | Applicable edition rulebook and eligibility; EVD-000-012 |
-| SET-013 | Prepare brand assets | OWNER_APPROVAL_REQUIRED | Owner selection and production assets; EVD-000-013 |
+| SET-013 | Prepare brand assets | PARTIALLY_VERIFIED | Owner selected Concept A; local derivatives validated. Rights, contrast and integration open; EVD-000-013 |
 | SET-014 | Audit repository | PARTIALLY_VERIFIED | Authenticated settings, runtime gates and approved publication; EVD-000-014 |
-| SET-015 | Assess completion and handover | VERIFIED (assessment scope) | Assessment records created; phase itself remains blocked; EVD-000-015 |
+| SET-015 | Assess completion and handover | VERIFIED (current assessment scope) | Current assessment refresh and conditional handover; phase itself remains blocked; EVD-000-015 |
 
-**Actual repository state at assessment:** `main`, HEAD `42d8b99cedf8cb79c40be1048024749c39593634`; existing unstaged README change and untracked setup files; no staged paths. This is not a Phase 000 baseline commit. After assessment, the setup package was committed on `dev` as `136a0586a557ac7ef5a49a4337020db5357ef450`; remote publication remains pending.
+**Current repository state (2026-12-05):** branch `dev`, HEAD `33e29ba66b0fc56dde368189e8e18b895d4faf76`; cached `origin/dev` matches and prior SET-008 public readback confirmed that SHA on 2026-12-04. Current live remote could not be re-read. The cached `main` ref is at initial `42d8b99cedf8cb79c40be1048024749c39593634`, conflicting with a dated SET-008 report of `b054028459facd4e4189d67c268ddd3d84b7096e`. Neither commit is a Phase 000 completion baseline; no staged changes or new commit were made in this refresh.

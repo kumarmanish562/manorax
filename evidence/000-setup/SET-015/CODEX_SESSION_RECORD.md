@@ -31,3 +31,12 @@ The owner changed the earlier exclusion and explicitly authorized publication of
 ## Authorized asset publication and push retry
 
 On 2026-12-04, committed owner-authorized provisional review assets on local `dev` as `aab80982d614ccf8690a2066a77824eb648aa806` (`chore(brand): publish provisional review assets`). Scope was 17 brand files plus 14 documentation/evidence updates. `git diff --cached --check` passed; 516 Markdown relative links were checked with 0 broken. The prior recorded asset hash/static checks passed. Push was retried over HTTPS and failed because no GitHub username/credential helper was available to Git; an SSH retry failed host key verification. No remote update was verified. No credential values were read or exposed.
+
+## Current continuation — 2026-12-05
+
+- Actual model identifier: `gpt-6.1-sol`; reasoning effort: `NOT_EXPOSED`.
+- Prompt source: supplied attachment copied verbatim to `PROMPT_002.md`; SHA-256 source and copy both `B9C65FAABBE9B6505ACFDC544FE1059E9DFCBDCBE4F3D389E75929B0595AB9D1`.
+- Inspected and reconciled Phase 000 acceptance/status, handover, Git reference, evidence gap and model/validation summaries. Owner-selected Concept A and newer Git readback were preserved with dates and limits.
+- Current local branch `dev`, HEAD `33e29ba66b0fc56dde368189e8e18b895d4faf76`; cached `origin/dev` matches. Current local/cached `main` is `42d8b99cedf8cb79c40be1048024749c39593634`; dated 2026-12-04 public readback recorded `main=b054028...`. This discrepancy remains unresolved. Fresh remote access is unavailable.
+- Captured current state in `current-assessment-refresh-2026-12-05.json`. No commit, push, tag, external write, phase acceptance, milestone closure or Phase 001 start was performed.
+- Current limitations: Handbook V3.0 remains unavailable; no owner phase acceptance; records are repository evidence and not platform-signed transcripts; selected artwork rights/contrast/publication remain open.

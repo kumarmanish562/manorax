@@ -14,5 +14,8 @@
 - [MODEL_SELECTION_RECORD.md](MODEL_SELECTION_RECORD.md)
 - [PROMPT_001.md](PROMPT_001.md)
 - [EVIDENCE_REGISTER.md](EVIDENCE_REGISTER.md)
+- [Current review refresh](../../../docs/phase-000-setup/CURRENT_REVIEW_REFRESH_2026-12-05.md)
+- [Current workspace file inventory](current-workspace-inventory-2026-12-05.json)
+- [Current machine-readable validation capture](current-review-refresh-2026-12-05.json)
 
 See [SET014_STATUS.md](../../../docs/phase-000-setup/SET014_STATUS.md) and [pre-handover readiness](../../../docs/phase-000-setup/PRE_HANDOVER_READINESS_REPORT.md). The existing SHA belongs to the initial repository only.

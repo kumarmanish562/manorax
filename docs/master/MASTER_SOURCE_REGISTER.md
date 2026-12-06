@@ -5,12 +5,12 @@ Administrative source IDs below are proposed traceability labels, not original h
 | Source ID | Document | Status | Notes |
 | --- | --- | --- | --- |
 | SRC-001 | Original Master Project Instructions (owner supplied) | Available as supplied text | Repository copy: `docs/master/MASTER_PROJECT_INSTRUCTIONS.md`. |
-| SRC-002 | Manorax Complete Development Handbook V3.0 | BLOCKED / unavailable | Not found in supplied SET-005 materials or current authorized workspace inventory; version, completeness, architecture, requirements, and backlog cannot be verified. See `HANDBOOK_INTEGRITY_RECORD.md`. |
+| SRC-002 | Manorax Complete Development Handbook V3.0 | BLOCKED / unavailable | Fresh repository filename search on 2026-12-04 found no candidate source; text matches are references only. It was not found in supplied SET-005 materials or the authorized repository workspace. Version, provenance, completeness, architecture, requirements, and backlog cannot be verified. See [verification report](../phase-000-setup/HANDBOOK_VERIFICATION_REPORT.md) and [integrity record](../../evidence/000-setup/SET-005/HANDBOOK_INTEGRITY_RECORD.md). |
 | SRC-003 | Phase 000 Implementation Plan | Referenced / supplied in conversation | States SET-001 through SET-015 supplement MNR-001; complete plan file is not present in repository inventory. |
-| SRC-004 | ADR-0001 — Provisional Name Decision | Owner approved | `docs/decisions/ADR-0001-PROVISIONAL-NAME.md`; no legal clearance implied. |
+| SRC-004 | ADR-0001 — Provisional Name Decision | Owner approved | `docs/decisions/ADR-0001-PROVISIONAL-NAME.md`; registered in `docs/decisions/README.md`; EVD-000-002; no legal clearance implied. |
 | SRC-005 | Master Project Instructions V1.0.0 | Repository draft; project configuration pending | `docs/master/MASTER_PROJECT_INSTRUCTIONS.md`. |
-| SRC-006 | ChatGPT Project Setup Guide | Prepared; actual organization unverified | `docs/phase-000-setup/CHATGPT_PROJECT_SETUP.md`. |
-| SRC-007 | Brand Clearance Report | Preliminary research | `docs/phase-000-setup/BRAND_CLEARANCE_REPORT.md`; not legal clearance. |
+| SRC-006 | ChatGPT Project Setup Guide | Prepared; actual organization unverified | `docs/phase-000-setup/CHATGPT_PROJECT_SETUP.md`; EVD-000-003 records documentation readiness and owner verification requirements, not interface configuration. |
+| SRC-007 | Brand Clearance Report | Preliminary research | `docs/phase-000-setup/BRAND_CLEARANCE_REPORT.md`; EVD-000-002; not legal clearance, with official verification still pending. |
 | SRC-008 | Codex Evidence Policy | Repository draft | `docs/master/CODEX_EVIDENCE_POLICY.md`. |
 | SRC-009 | Official edition-specific competition rules | UNAVAILABLE | The candidate public program is recorded under SRC-014. Applicable edition rules and amendments remain pending. |
 | SRC-010 | SET-009 task instructions | Owner-supplied task source | Current documentation scope and required artifacts; not a replacement for Handbook V3.0. |
@@ -19,6 +19,7 @@ Administrative source IDs below are proposed traceability labels, not original h
 | SRC-013 | SET-011 task brief and public GitHub inventory | Owner-supplied scope and observed public API results | Prompt and observations in `evidence/000-setup/SET-011/`. Projects authentication and actual configuration remain unverified. |
 | SRC-014 | Build with Codex public program | Official candidate program | [GeeksforGeeks program page](https://www.geeksforgeeks.org/build-with-codex) and [SET-012 source register](../../evidence/000-setup/SET-012/SOURCE_REGISTER.md). Edition match and separate contest rules are unresolved. |
 | SRC-015 | SET-014 scope and repository observations | Owner task and observed local/public results | [EVD-000-014](../../evidence/000-setup/SET-014/EVIDENCE_REGISTER.md) records the file and Git audits. Authenticated GitHub settings and missing Handbook remain unresolved. |
+| SRC-016 | SET-015 completion assessment | Owner-supplied brief and workspace observations | `docs/phase-000-setup/PHASE_000_COMPLETION_REPORT.md`; assessment only, not a replacement for original handbook or owner acceptance. |
 
 ## Source hierarchy — proposed for owner confirmation
 
@@ -43,4 +44,5 @@ The exact precedence and conflict procedure require owner confirmation. Until co
 - Handbook architecture placeholder: `docs/master/HANDBOOK_ARCHITECTURE_REFERENCE.md` (blocked).
 - Handbook requirements traceability placeholder: `docs/master/REQUIREMENTS_TRACEABILITY_MATRIX.md` (blocked).
 
-| SRC-016 | SET-015 completion assessment | Owner-supplied brief and workspace observations | `docs/phase-000-setup/PHASE_000_COMPLETION_REPORT.md`; assessment only, not a replacement for original handbook or owner acceptance. |
+
+SET-012 refresh (2026-12-04): SRC-014 remains a candidate program source. Current access is CRS-014 in [competition source register](../../evidence/000-setup/SET-012/SOURCE_REGISTER.md). Exact owner-event equivalence/applicable rulebook remains unavailable. Current owner brief is preserved as PROMPT_002; it does not replace official terms.

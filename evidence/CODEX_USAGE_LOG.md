@@ -1,5 +1,6 @@
 # Codex Usage Log
 
+Earlier rows retain their original session/snapshot context. Current dated refresh sections supersede stale-state summaries without rewriting historical evidence.
 This log records only activity supported by repository records or the current session. Historical entries without contemporaneous session records are marked retrospective/unverified.
 
 | Session/task | Phase | Source and actual capabilities | Outputs / validation | Model / effort | Status and limitations |
@@ -18,6 +19,20 @@ This log records only activity supported by repository records or the current se
 | SET-012 / EVD-000-012 | 000 | Workspace/Git inspection, public source research, official candidate verification and local compliance documentation | Candidate organizer page and redirects verified, local traceability checked | gpt-6.2-sol / NOT_EXPOSED | Official edition-specific rules and submission readiness remain open |
 | SET-013 / EVD-000-013 | 000 | Workspace review, source verification, SVG design, isolated PNG rendering, accessibility and traceability checks | 3 concepts, 4 PNGs, 26 contrast checks, 14 asset hashes | gpt-6.2-sol / NOT_EXPOSED | Owner selection and production exports pending |
 | SET-014 / EVD-000-014 | 000 | Repository and source audit, public GitHub reads, corrective edits and revalidation | 228 initial inventory paths, 18 ignore decisions, five corrections | gpt-6.2-sol / NOT_EXPOSED | No commit, authenticated settings and runtime gaps remain |
+
+Current SET-014 continuation (2026-12-05): current local workspace/Git audit, ignore/attribute checks, sanitized token-pattern scan, Markdown link scan, script syntax, Git integrity and dated status/inventory refresh. Model gpt-6.1-sol / effort NOT_EXPOSED. GitHub live reads failed due network unavailability; no external write, stage, commit or push. See [current session record](000-setup/SET-014/CODEX_SESSION_RECORD.md).
 | SET-015 / EVD-000-015 | 000 | Actual workspace/evidence review, local PowerShell/Git/runtime checks, documentation and assessment | Assessment records; `git fsck` exit 0; SQLite query returned 42; local commit `136a0586a557ac7ef5a49a4337020db5357ef450` on `dev`; push pending | gpt-6.2-sol / NOT_EXPOSED | Assessment verified in scope; Phase 000 blocked; no external write or owner acceptance |
 
 The SET-001–005 entries summarize existing repository artifacts; they do not reconstruct session history. The SET-006–009 entries cite their current session records, which are authored records rather than raw transcripts. See [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) for the evidence path register.
+
+
+## Current refresh session (2026-12-04)
+
+SET-010 / EVD-000-010: actual current Codex agent model gpt-6.1-sol, effort NOT_EXPOSED. Used repository inspection, documentation editing, evidence/provenance analysis, local shell validation and Git read operations. Prompt [PROMPT_002](000-setup/SET-010/PROMPT_002.md); inputs include existing task captures, registers, policies and templates. Outputs and changed paths in [session record](000-setup/SET-010/CODEX_SESSION_RECORD.md); results in [current verification](000-setup/SET-010/EVIDENCE_VERIFICATION.md). IDE integration state not independently inspected. No model switch, resource measurement, production application work, commit or push. Earlier table rows retain historical session boundaries; later model disclosures must not be applied to earlier sessions.
+
+
+Current SET-012 (2026-12-04): actual gpt-6.1-sol / effort NOT_EXPOSED. Public web search/page inspection, source comparison, local document edits and validation used. Ten actual queries, inspected source and outputs are in [current capture](000-setup/SET-012/competition-refresh-2026-12-04.json); [PROMPT_002](000-setup/SET-012/PROMPT_002.md) is the submitted prompt. No private communications, organizer contact, registration, submission, Project edit or commit/push. Prior model/session records remain historical.
+
+Current SET-013 continuation (2026-12-05): actual model gpt-6.1-sol / effort NOT_EXPOSED. Existing real SVG/PNG concepts were inspected and revalidated; official W3C, GitHub and font source pages reviewed; no new visual asset generation or external publication. See [current session](000-setup/SET-013/CODEX_SESSION_RECORD.md) and [capture](000-setup/SET-013/verification-refresh-2026-12-05.json). Original asset-generation model remains historical.
+
+SET-013 owner-selection continuation (2026-12-05): owner selected A - Elbow M and authorized local derivative preparation. Actual model gpt-6.1-sol; effort NOT_EXPOSED. Eight logo SVG variants, favicon SVG/ICO, six transparent icon sizes and two raster proof boards produced/updated. Actual validation and limitations in [session record](000-setup/SET-013/CODEX_SESSION_RECORD.md) and [capture](000-setup/SET-013/verification-refresh-2026-12-05.json). No public mutation, commit or push.

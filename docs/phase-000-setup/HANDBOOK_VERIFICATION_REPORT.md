@@ -4,10 +4,13 @@
 
 **Blocked — original Manorax Complete Development Handbook V3.0 unavailable.** The supplied SET-005 record states the source was searched for but not found. The authorized repository workspace inventory contains no original handbook PDF, DOCX, Markdown, text, or archive. A reference to the handbook is not the handbook itself. Unrelated personal directories were not searched.
 
+Verification refresh: 2026-12-04. A new filename search across the authorized repository workspace found no candidate handbook file. A repository text search found only references to the handbook in project instructions and status records, not source content. This refresh does not extend beyond the repository workspace.
+
 ## Verification performed
 
 - Inspected repository files and existing `AGENTS.md`, project instructions, ADR-0001, SET-003 guide, SET-004 audit, and project status.
 - Searched the repository inventory for handbook-like source files; none were present.
+- On 2026-12-04, repeated the filename search using hidden/non-ignored repository paths, excluding `.git`, dependency directories, and Python virtual environments; no candidate filename matched Handbook, Manorax V3, or V3.0 patterns. A repository text search found references only.
 - Searched workspace file names for handbook/version/architecture/MNR references; only this SET-005 report, source log, and related setup records were present, not the original source.
 - Confirmed the supplied source record reports no original handbook and no complete MNR backlog.
 - Reviewed the supplied owner instructions and recorded an interim baseline in `docs/master/REQUIREMENTS_BASELINE.md`.
@@ -54,6 +57,7 @@ Component boundaries, architecture diagrams, frontend/backend and extension comm
 ## Completion checklist
 
 - [x] Repository and accessible source inventory reviewed.
+- [x] 2026-12-04 repository filename and text-reference search repeated; no original source found.
 - [x] Source register and interim baseline prepared.
 - [x] MNR-001 reference documented without inventing its title or criteria.
 - [x] Architecture, traceability, and integrity placeholders marked BLOCKED/NOT_VERIFIED.

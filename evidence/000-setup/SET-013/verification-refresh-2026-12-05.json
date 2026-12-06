@@ -1,0 +1,111 @@
+{
+  "captured_at": "2026-12-05T10:23:58+05:30",
+  "timezone": "Asia/Calcutta",
+  "task": "SET-013",
+  "evidence_id": "EVD-000-013",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "NOT_EXPOSED",
+  "owner_decision": {
+    "selection": "Concept A - Elbow M",
+    "date": "2026-12-05",
+    "authorized_scope": "Prepare local logo variants and icon assets",
+    "not_authorized_by_this_decision": ["repository upload", "commit", "push"],
+    "rights_or_trademark_clearance": false
+  },
+  "status": "PARTIALLY_VERIFIED",
+  "source_pages_reviewed": [
+    {
+      "url": "https://rsms.me/inter/",
+      "finding": "Publisher page identifies Inter as free/open source and links SIL OFL 1.1 terms."
+    },
+    {
+      "url": "https://www.jetbrains.com/lp/mono/#license",
+      "finding": "Publisher page identifies JetBrains Mono licensing under SIL OFL 1.1."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "finding": "WCAG 2.2 contrast guidance and logo exception reviewed."
+    },
+    {
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview",
+      "finding": "GitHub social preview recommendations reviewed: 1280x640 and under 1 MB."
+    }
+  ],
+  "owner_selected_derivatives": {
+    "logo_svg_count": 8,
+    "icons": ["favicon.svg", "favicon.ico", "icon-16.png", "icon-32.png", "icon-48.png", "icon-128.png", "icon-256.png", "icon-512.png"],
+    "proof_boards": ["assets/brand/previews/selected-logo-preview.png", "assets/brand/previews/selected-icon-preview.png"],
+    "generated_or_modified_files": [
+      "assets/brand/logos/manorax-primary.svg",
+      "assets/brand/logos/manorax-horizontal.svg",
+      "assets/brand/logos/manorax-stacked.svg",
+      "assets/brand/logos/manorax-symbol.svg",
+      "assets/brand/logos/manorax-light.svg",
+      "assets/brand/logos/manorax-dark.svg",
+      "assets/brand/logos/manorax-monochrome-black.svg",
+      "assets/brand/logos/manorax-monochrome-white.svg",
+      "assets/brand/icons/favicon.svg",
+      "assets/brand/icons/favicon.ico",
+      "assets/brand/icons/icon-16.png",
+      "assets/brand/icons/icon-32.png",
+      "assets/brand/icons/icon-48.png",
+      "assets/brand/icons/icon-128.png",
+      "assets/brand/icons/icon-256.png",
+      "assets/brand/icons/icon-512.png",
+      "assets/brand/previews/selected-logo-preview.png",
+      "assets/brand/previews/selected-icon-preview.png"
+    ]
+  },
+  "validation": {
+    "asset_register_rows": 32,
+    "sha256_entries_verified": 32,
+    "svg_files_xml_parsed": 15,
+    "svg_static_security_findings": [],
+    "png_files_decoded": 12,
+    "selected_png_icon_sizes_px": [16, 32, 48, 128, 256, 512],
+    "selected_png_alpha": "RGBA; transparent corners and opaque mark pixels verified",
+    "ico_frames_px": [[16, 16], [32, 32], [48, 48]],
+    "token_json_files_parsed": 2,
+    "css_color_values_checked": 13,
+    "contrast_pairs_recalculated": 26,
+    "contrast_pairs_pass": 19,
+    "contrast_pairs_fail": 7,
+    "scoped_markdown_documents": 22,
+    "local_relative_links_checked": 129,
+    "broken_local_links": 0,
+    "preview_html_references_checked": 58,
+    "preview_html_scripts_or_external_references": 0,
+    "visual_review": "Selected logo and icon boards inspected on light and dark backgrounds; small-size detail tradeoffs remain.",
+    "accessibility_scope": "Selected logo contrast pairs meet the documented symbol/text targets; seven other palette pairs fail. No application conformance claim."
+  },
+  "execution_record": {
+    "asset_validation": "Python local validator completed successfully; exact checks summarized above and in ASSET_VALIDATION_REPORT.md.",
+    "git_diff_check_exit_code": 0,
+    "git_diff_check_note": "Whitespace check passed; Git emitted line-ending conversion warnings.",
+    "branch": "dev",
+    "head_before_and_after": "33e29ba66b0fc56dde368189e8e18b895d4faf76",
+    "staged_path_count": 0,
+    "new_commit_or_push": false,
+    "earlier_asset_publication_commit_in_history": "aab80982d614ccf8690a2066a77824eb648aa806",
+    "browser_capture": "Headless Edge exited with code 2147483651 and produced no screenshot; proof boards were rendered locally and inspected.",
+    "font_environment": "Inter was not found in C:\\Windows\\Fonts; local preview used Segoe UI fallback. SVGs retain Inter-first font stacks.",
+    "initial_icon_render_issue": "First raster attempt used an incorrect scale; the preview caught it, and output was regenerated with corrected scaling and small-icon downsampling."
+  },
+  "remaining_gaps": [
+    "Original artwork ownership and distribution rights are not evidenced.",
+    "Seven documented palette contrast pairs still fail their stated targets.",
+    "Root README integration, GitHub upload, commit and push were outside this authorization and remain undone here.",
+    "Application-specific browser/extension integration and accessibility verification are not performed.",
+    "MANORAX naming/trademark checks remain open under SET-002; no legal or trademark clearance is claimed.",
+    "SET-014 review has not begun."
+  ],
+  "history_note": "The initial pre-selection capture and records describe earlier asset counts and pending owner choice. This dated current capture supersedes them for post-selection derivatives; prior records are preserved as history.",
+  "related_records": [
+    "BRAND_APPROVAL_RECORD.md",
+    "BRAND_VERIFICATION.md",
+    "ASSET_CREATION_LOG.md",
+    "ASSET_VALIDATION_REPORT.md",
+    "ASSET_INVENTORY.md",
+    "../PROMPT_002.md"
+  ]
+}

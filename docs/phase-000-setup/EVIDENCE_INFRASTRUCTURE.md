@@ -21,3 +21,8 @@ Use the central usage, model, capability, lifecycle, validation, Git, competitio
 ## Limitations and handover
 
 Phase 000 evidence is mostly repository text and selected sanitized command logs. Historical prompts, model/effort metadata, screenshots, authenticated GitHub exports, official competition verification, and some original command output are absent. No encryption/access-control mechanism is claimed. See [Evidence Gap Register](../../evidence/EVIDENCE_GAP_REGISTER.md) and [SET-010 status](SET010_STATUS.md) for status and SET-011 handover requirements.
+
+
+## Current capture convention (2026-12-04)
+
+Use one task source artifact for detailed output and link central registers to it. Subsequent sessions keep earlier prompt captures and add distinct sequential prompt records. SET-010 now registers -010 for PROMPT_002 and -011 for the current JSON snapshot. Bundle IDs through EVD-000-015 remain intact. Inventory records separate file capture from authenticity of assertions, preserve mixed-session model metadata, and identify scratch/upstream hashes separately from MANORAX commits. Do not treat a filesystem timestamp or local checksum as execution provenance.

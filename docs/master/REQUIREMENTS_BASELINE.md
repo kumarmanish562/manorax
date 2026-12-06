@@ -23,3 +23,8 @@
 ## Scope limitations
 
 The proposed technology stack is recorded in `MASTER_PROJECT_INSTRUCTIONS.md`; detailed architectural integration is unverified. The capability sequence above is a conceptual summary of the objective, not an approved runtime state machine. Detailed acceptance criteria, contracts, architecture, and original MNR mapping await Handbook V3.0.
+
+
+## Source-location review (2026-12-04)
+
+Reviewed all 15 interim rows against the actual repository copy of [Master Project Instructions](MASTER_PROJECT_INSTRUCTIONS.md). BASE-01?07 and BASE-11 derive from section 2; BASE-08?10 from section 6; BASE-12 from sections 6, 8 and 9; BASE-13 from sections 6 and 7; BASE-14 from section 3; BASE-15 from sections 4 and 10. These references support the stated owner-supplied requirements only. The [traceability matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) records phase association, implementation, verification and dependencies. No original Handbook requirement or MNR mapping was extracted. Competition criteria remain owner-supplied until SET-012 official verification.

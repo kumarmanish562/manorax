@@ -14,8 +14,8 @@
 | EVD-000-010 | SET-010 | VERIFIED, infrastructure scope | `SET-010/EVIDENCE_REGISTER.md` |
 | EVD-000-011 | SET-011 | BLOCKED | `SET-011/EVIDENCE_REGISTER.md` |
 | EVD-000-012 | SET-012 | PARTIALLY_VERIFIED | `SET-012/EVIDENCE_REGISTER.md` |
-| EVD-000-013 | SET-013 | OWNER_APPROVAL_REQUIRED | `SET-013/EVIDENCE_REGISTER.md` |
+| EVD-000-013 | SET-013 | PARTIALLY_VERIFIED; owner selected Concept A, local derivatives validated; rights/contrast/publication remain open | `SET-013/EVIDENCE_REGISTER.md` |
 | EVD-000-014 | SET-014 | PARTIALLY_VERIFIED | `SET-014/EVIDENCE_REGISTER.md` |
 | EVD-000-015 | SET-015 | VERIFIED, assessment scope | `SET-015/EVIDENCE_REGISTER.md` |
 
-No external screenshot/export, official completion certificate, or Phase 000 baseline commit is indexed. See [evidence gaps](PHASE_EVIDENCE_GAPS.md), [usage](PHASE_CODEX_USAGE_SUMMARY.md), [validation](PHASE_VALIDATION_SUMMARY.md), and the central [evidence index](../EVIDENCE_INDEX.md).
+No current owner UI export, official completion certificate, or Phase 000 baseline commit is indexed. EVD-000-015 current refresh references are in its evidence register. See [evidence gaps](PHASE_EVIDENCE_GAPS.md), [usage](PHASE_CODEX_USAGE_SUMMARY.md), [validation](PHASE_VALIDATION_SUMMARY.md), and the central [evidence index](../EVIDENCE_INDEX.md).

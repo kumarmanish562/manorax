@@ -25,3 +25,10 @@ No files were staged, committed, pushed, or otherwise published during this task
 ## Deferred work
 
 Detailed documentation remains in SET-009; complete evidence infrastructure remains in SET-010; GitHub Project configuration remains in SET-011. No production application scaffold was added.
+
+
+## Current review (2026-12-04)
+
+Reuse the existing repository without reinitialization. Public destination: https://github.com/kumarmanish562/manorax; owner login in public metadata kumarmanish562, authenticated account/admin rights unverified. Local dev and remote dev both 33e29ba66b0fc56dde368189e8e18b895d4faf76. Remote main b054028459facd4e4189d67c268ddd3d84b7096e differs; no pull/fetch/merge/reset performed. Existing history preserved, no creation/staging/commit/push. SET-007 authentication dependency still open.
+
+See [current EVD-000-008 verification](../../evidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md) and its dated JSON capture for actual results. Earlier sections are historical observations.

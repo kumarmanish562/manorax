@@ -20,7 +20,7 @@
 
 Use [TOOL_VERSION_REGISTER.md](../phase-000-setup/TOOL_VERSION_REGISTER.md) for observed local tools and versions. Do not confuse those observed tools with project dependencies. Resolve Python/Playwright and Docker compatibility only when source requirements and design are available. No application stack decision is made by this document.
 
-## Observed local development tools (SET-006)
+## Historical observed local development tools (SET-006, 2026-12-03)
 
 These are environment observations, not selected application dependencies:
 
@@ -40,3 +40,6 @@ These are environment observations, not selected application dependencies:
 | GitHub CLI | Not found on PATH | Not available for authenticated GitHub checks |
 
 Full environment and smoke-check context is in `ENVIRONMENT_SETUP.md`, `TOOL_VERSION_REGISTER.md`, and `SMOKE_TESTS.md`. Their target versions remain provisional until Handbook V3.0 is verified.
+
+
+Current observations are maintained in the dated [tool register](../phase-000-setup/TOOL_VERSION_REGISTER.md), [SET-007 review](../../evidence/000-setup/SET-007/GIT_VERIFICATION.md) and [SET-008 review](../../evidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md). For example, the later Codex CLI observation is 0.174.0; the historical row above is not a current version claim. No application dependency approval follows from any tool observation.

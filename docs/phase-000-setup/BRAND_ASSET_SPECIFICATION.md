@@ -1,4 +1,4 @@
-[# MANORAX Brand Asset Specification
+# MANORAX Brand Asset Specification
 
 ## Concepts available for selection
 
@@ -8,7 +8,7 @@
 | B — Return loop | Continuous automation | Two paths turn around a shared core. Their arrowheads trace a controlled return through the same workflow. | Expresses repeat use and repair most clearly. At small sizes the arrows may read as squared tips. |
 | C — Switch X | Workflow transformation | One diagonal carries through the crossing. The other breaks at the junction and resumes on the far side. | Shows a change of route with simple geometry. The X has a weaker connection to the name than Concept A. |
 
-Recommend **A — Elbow M**. It gives the clearest initial and the simplest silhouette at 16 px. At this size the terminal on A and the corner accents on C lose detail, while B's arrowheads become hard to distinguish. At 24–32 px the three concepts differentiate more clearly. Actual previews: [full concepts](../../assets/brand/previews/logo-preview.png), [size and mono proofs](../../assets/brand/previews/icon-preview.png), [editable local review](../../assets/brand/previews/brand-preview.html).
+The owner selected **A - Elbow M** on 2026-12-05 for local logo-variant and icon preparation. This selection does not approve external publication or settle artwork rights. It gives the clearest initial and the simplest silhouette at 16 px. At this size the terminal on A and the corner accents on C lose detail, while B's arrowheads become hard to distinguish. At 24–32 px the three concepts differentiate more clearly. Actual previews: [full concepts](../../assets/brand/previews/logo-preview.png), [size and mono proofs](../../assets/brand/previews/icon-preview.png), [editable local review](../../assets/brand/previews/brand-preview.html).
 
 ## Provisional scale and variant rules
 
@@ -39,3 +39,8 @@ Use the documentation banner sparingly in design notes, architecture reports and
 | Inactive or not executed | — | `neutral` | No execution evidence |
 
 Keep text with the glyph. On light surfaces use dark glyphs where the semantic color fails 3:1. Workflow completion and outcome verification are distinct. This is a visual reference for Phase 003 review. See [calculated contrast and limitations](BRAND_ACCESSIBILITY_REPORT.md).
+
+
+## Owner selection and derivative status - 2026-12-05
+
+Concept A - Elbow M was selected by the owner for local primary, light/dark, monochrome and icon derivatives. The local logo/icon files and rendered proof are indexed in [the asset register](../../assets/brand/ASSET_REGISTER.md). Distribution, root README integration and public GitHub upload were not part of that authorization.

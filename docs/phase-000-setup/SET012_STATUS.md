@@ -22,3 +22,8 @@
 ## Handover
 
 Request the edition-specific organizer rulebook or sanitized invite/starter-kit excerpt, contest deadline with timezone, judging and deliverable guide, and accepted Codex evidence instructions. Owner checks private eligibility and registration directly. If applicable, reconcile each CMP item in-place and present any conflict before revising the owner baseline. SET-011 remains blocked on authenticated Project access. SET-013 and later task execution stay pending.
+
+
+## Current review (2026-12-04)
+
+PARTIALLY_VERIFIED. Candidate page reinspected; ten public queries logged; applicable official rulebook/edition/eligibility/dates/rubric/tool/submission rules remain NOT_VERIFIED. Current [CMP-T01?T20 matrix](../../evidence/000-setup/SET-012/COMPETITION_VERIFICATION.md) separates local framework checks from unavailable contest evidence. Owner 30/25/20/15/10 baseline preserved. No registration, legal acceptance, organizer communication, submission, Project mutation, implementation, commit or push. Prior task blockers preserved; SET-011 remains blocked. Conditional SET-013 handover only.

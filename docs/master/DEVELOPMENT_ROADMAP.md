@@ -24,3 +24,6 @@ Phase 001 status is CONDITIONAL_PREPARATION_ONLY under `docs/phase-000-setup/HAN
 SET-011 proposes [phase milestones](../phase-000-setup/MILESTONE_REGISTER.md) for this sequence and an [issue register](GITHUB_ISSUE_REGISTER.md) for Phase 000. Approved schedule dates and live milestone configuration remain pending.
 
 SET-012's [competition roadmap alignment](../phase-000-setup/COMPETITION_ROADMAP_ALIGNMENT.md) maps proposed evidence and checks onto this sequence. Specific contest dates and eligibility conditions remain open.
+
+
+Current SET-012 review (2026-12-04): no applicable official calendar/clauses established. Existing sequence remains unchanged; [competition alignment](../phase-000-setup/COMPETITION_ROADMAP_ALIGNMENT.md) lists proposed review gates only. No milestone dates, phase execution, original MNR tasks or architecture decisions introduced.

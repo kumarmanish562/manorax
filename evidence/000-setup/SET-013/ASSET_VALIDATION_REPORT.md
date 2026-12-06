@@ -19,3 +19,18 @@
 The combined local asset validator exited 0. File validation, CSS parsing, visual review and transparency used separate actual checks.
 
 The first identity string assertion was affected by PowerShell converting the em dash at the Python process boundary. The corrected rerun used an explicit Unicode code point and exited 0.
+
+## Independent local revalidation - 2026-12-05
+
+The current review re-parsed all six SVGs as XML, checked for active content, event handlers and non-fragment external references, and found no findings. Pillow decoded four PNGs at their registered dimensions. All 14 SHA-256 entries in the asset register matched current files. Both token JSON files parsed, and all 13 color values occur in the CSS token file. The 26 documented foreground/background contrast pairs were independently recalculated; all reported values/statuses matched (19 pass, 7 fail). The seven failures remain documented; no overall accessibility conformance is claimed. The two existing visual review boards were opened and inspected.
+
+Production logo variants and browser/application icons are absent; ICO/favicon and standalone icon checks are NOT_RUN pending owner selection. The actual current capture is [verification-refresh-2026-12-05.json](verification-refresh-2026-12-05.json). This revalidation was local; it does not certify copyright, ownership, trademark, license rights in the original art, or production accessibility.
+
+
+## Selected derivative verification - 2026-12-05
+
+Validated 15 SVGs with XML parsing and static checks for scripts, DTD/entities, event handlers, foreign content and non-fragment external references; no findings. Pillow decoded 12 PNG files. The six selected icons are RGBA at exactly 16, 32, 48, 128, 256 and 512 square pixels; each corner is alpha 0 and each file has opaque mark pixels. Pillow reports the ICO frames at 16, 32 and 48 square pixels with alpha. The SVG proof uses the same concept A path geometry. The selected logo and icon proof boards were visually inspected on light/dark surfaces. All 32 asset-register SHA-256 values were verified after the files were updated.
+
+The selected mark's Violet has 4.52:1 against Midnight and 4.05:1 against Cloud White, both exceeding the 3:1 internal non-text symbol target. Primary wordmark text uses Midnight on Cloud White (18.30:1); dark treatment uses Cloud White on Midnight (18.30:1); tagline uses Violet Ink on Cloud White (6.79:1). These values do not resolve the seven other failing palette pairs and do not establish application accessibility conformance.
+
+The official font pages and W3C/GitHub guidance were reviewed in the previous 2026-12-05 continuation. The selected asset preview generation and corrected icon render limitations are described in the creation log. Full current results are in [verification-refresh-2026-12-05.json](verification-refresh-2026-12-05.json).

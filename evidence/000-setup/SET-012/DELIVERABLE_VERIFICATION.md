@@ -1,0 +1,3 @@
+# SET-012 Deliverable Verification
+
+Status: INCOMPLETE for owner baseline; official classification NOT_VERIFIED. Public repo/history/AGENTS, Codex Evidence Pack and live URL or runnable release are owner requirements. See [deliverables](../../../docs/phase-000-setup/DELIVERABLE_REGISTER.md). Earlier SET-008 source supports a public dev setup snapshot, not accepted contest branch/license or runnable application. Evidence infrastructure exists; historical gaps/future phases remain incomplete. No production release or submission verified. Extra media, declarations and archives remain NOT_VERIFIED as requirements.

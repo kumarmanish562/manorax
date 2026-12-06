@@ -24,3 +24,6 @@ Status: SET-010 evidence infrastructure was verified within its documented local
 Distinguish contemporaneous command output from a written summary, owner-reported information, a template, and planned evidence. Do not relabel ChatGPT planning as Codex execution. Retrospective records must cite their actual repository source and must not be presented as original session transcripts. If metadata is unavailable, use `NOT_EXPOSED`; if an activity did not run, use `NOT_RUN`.
 
 Current evidence is concentrated in Phase 000. Future phase directories are planning/index placeholders only. Preserve unresolved tasks and the SET-005 handbook blocker.
+
+
+Current SET-010 refresh (2026-12-04): see [current inventory and checks](000-setup/SET-010/evidence-refresh-2026-12-04.json), [verification matrix](000-setup/SET-010/EVIDENCE_VERIFICATION.md) and [actual submitted prompt](000-setup/SET-010/PROMPT_002.md). Earlier records retain historical context; current summaries do not certify older attribution or phase completion.

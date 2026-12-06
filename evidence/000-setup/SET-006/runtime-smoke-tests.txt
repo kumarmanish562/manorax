@@ -40,3 +40,77 @@ Playwright smoke script
 File: scripts/smoke_playwright.py
 Syntax validation: Python AST parse passed (no package import or browser launch performed).
 Functional result: NOT_RUN; dependencies and Chromium absent.
+
+2026-12-04 actual refresh capture
+{
+  "check": "verifier",
+  "command": "& ./scripts/verify-environment.ps1; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "output": "& : File M:\\SpringBoot\\Project\\manorax\\scripts\\verify-environment.ps1 cannot be loaded because running scripts is \ndisabled on this system. For more information, see about_Execution_Policies at \nhttps:/go.microsoft.com/fwlink/?LinkID=135170.\nAt line:1 char:3\n+ & ./scripts/verify-environment.ps1; exit $LASTEXITCODE\n+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : SecurityError: (:) [], PSSecurityException\n    + FullyQualifiedErrorId : UnauthorizedAccess\n"
+}
+{
+  "check": "node_smoke",
+  "command": "node -e \"if(6*7!==42)process.exit(1);console.log('NODE_OK 42')\"; exit $LASTEXITCODE",
+  "exit_code": 0,
+  "output": "NODE_OK 42\n"
+}
+{
+  "check": "venv",
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-m",
+    "venv",
+    "<temporary-venv-python>"
+  ],
+  "exit_code": 0,
+  "output": ""
+}
+{
+  "check": "venv_sqlite",
+  "command": [
+    "<temporary-venv-python>",
+    "-c",
+    "import sqlite3; c=sqlite3.connect(':memory:'); assert c.execute('select 6*7').fetchone()[0]==42; print('SQLITE_OK',sqlite3.sqlite_version)"
+  ],
+  "exit_code": 0,
+  "output": "SQLITE_OK 3.50.4\n"
+}
+{
+  "check": "venv_pip_check",
+  "command": [
+    "<temporary-venv-python>",
+    "-m",
+    "pip",
+    "check"
+  ],
+  "exit_code": 0,
+  "output": "No broken requirements found.\n"
+}
+{
+  "check": "dependency_imports",
+  "command": [
+    "<temporary-venv-python>",
+    "-c",
+    "import importlib; mods=['fastapi','sqlalchemy','pydantic','pytest','playwright']; failed=[]\nfor m in mods:\n try: importlib.import_module(m); print(m,'PASS')\n except ImportError: failed.append(m); print(m,'MISSING')\nraise SystemExit(bool(failed))"
+  ],
+  "exit_code": 1,
+  "output": "fastapi MISSING\nsqlalchemy MISSING\npydantic MISSING\npytest MISSING\nplaywright MISSING\n"
+}
+{
+  "check": "verifier_scriptblock",
+  "command": "& ([scriptblock]::Create((Get-Content -Raw -LiteralPath './scripts/verify-environment.ps1'))); exit $LASTEXITCODE",
+  "exit_code": 0,
+  "output": "\nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \nYou cannot call a method on a null-valued expression.\nAt line:9 char:5\n+     $script:results.Add([pscustomobject]@{Name=$Name; Status=$Status; ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \n"
+}
+{
+  "check": "verifier_after_scope_fix",
+  "command": "& ([scriptblock]::Create((Get-Content -Raw -LiteralPath './scripts/verify-environment.ps1'))); exit $LASTEXITCODE",
+  "exit_code": 1,
+  "output": "\nName          Status                            Version                                                          Mandatory Details                                                               \n----          ------                            -------                                                          --------- -------                                                               \nWindows       INSTALLED_VERSION_REVIEW_REQUIRED 10.0.26300.0                                                          True Windows runtime detected; supported Windows 11 release not verified.  \nPowerShell 7  MISSING                                                                                                 True Command 'pwsh' was not found on PATH.                                 \nWinGet        MISSING                                                                                                 True Command 'winget' was not found on PATH.                               \nGit           INSTALLED_AND_COMPATIBLE          git version 2.56.1.windows.2                                          True Executable found. Version policy is provisional pending Handbook V3.0.\nNode.js       INSTALLED_AND_COMPATIBLE          v24.21.0                                                              True Executable found. Version policy is provisional pending Handbook V3.0.\nnpm           INSTALLED_AND_COMPATIBLE          11.19.0                                                               True Executable found. Version policy is provisional pending Handbook V3.0.\nPython        INSTALLED_VERSION_REVIEW_REQUIRED Python 3.14.7                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\npip           INSTALLED_AND_COMPATIBLE          pip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)      True Executable found. Version policy is provisional pending Handbook V3.0.\nChrome        INSTALLED_AND_COMPATIBLE          158.0.8127.89                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\nDocker        INSTALLED_VERSION_REVIEW_REQUIRED                                                                       True Executable found. Version policy is provisional pending Handbook V3.0.\nWSL           INSTALLED_AND_COMPATIBLE          W\u0000S\u0000L\u0000 \u0000v\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000:\u0000 \u00003\u0000.\u00000\u0000.\u00005\u0000.\u00000\u0000                              True Executable found. Version policy is provisional pending Handbook V3.0.\nGitHub CLI    OPTIONAL                                                                                               False Command 'gh' was not found on PATH.                                   \nCodex CLI     INSTALLED_VERSION_REVIEW_REQUIRED                                                                      False Executable found. Version policy is provisional pending Handbook V3.0.\nDocker Engine BLOCKED                                                                                                 True Docker engine query failed.                                           \n\n\n\n"
+}
+{
+  "check": "verifier_final",
+  "command": "& ([scriptblock]::Create((Get-Content -Raw -LiteralPath './scripts/verify-environment.ps1'))); exit $LASTEXITCODE",
+  "exit_code": 1,
+  "output": "\nName          Status                            Version                                                          Mandatory Details                                                               \n----          ------                            -------                                                          --------- -------                                                               \nWindows       INSTALLED_VERSION_REVIEW_REQUIRED 10.0.26300.0                                                          True Windows runtime detected; supported Windows 11 release not verified.  \nPowerShell 7  MISSING                                                                                                 True Command 'pwsh' was not found on PATH.                                 \nWinGet        MISSING                                                                                                 True Command 'winget' was not found on PATH.                               \nGit           INSTALLED_AND_COMPATIBLE          git version 2.56.1.windows.2                                          True Executable found. Version policy is provisional pending Handbook V3.0.\nNode.js       INSTALLED_AND_COMPATIBLE          v24.21.0                                                              True Executable found. Version policy is provisional pending Handbook V3.0.\nnpm           INSTALLED_AND_COMPATIBLE          11.19.0                                                               True Executable found. Version policy is provisional pending Handbook V3.0.\nPython        INSTALLED_VERSION_REVIEW_REQUIRED Python 3.14.7                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\npip           INSTALLED_AND_COMPATIBLE          pip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)      True Executable found. Version policy is provisional pending Handbook V3.0.\nChrome        INSTALLED_VERSION_REVIEW_REQUIRED 158.0.8127.89                                                         True Executable found. Version policy is provisional pending Handbook V3.0.\nDocker        INSTALLED_VERSION_REVIEW_REQUIRED Docker version 29.9.3, build 5457199                                  True Executable found. Version policy is provisional pending Handbook V3.0.\nWSL           INSTALLED_VERSION_REVIEW_REQUIRED WSL version: 3.0.5.0                                                  True Executable found. Version policy is provisional pending Handbook V3.0.\nGitHub CLI    OPTIONAL                                                                                               False Command 'gh' was not found on PATH.                                   \nCodex CLI     INSTALLED_VERSION_REVIEW_REQUIRED codex-cli 0.174.0                                                    False Executable found. Version policy is provisional pending Handbook V3.0.\nDocker Engine BLOCKED                                                                                                 True Docker engine query failed.                                           \n\n\n\n"
+}

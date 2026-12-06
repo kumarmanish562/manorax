@@ -16,3 +16,8 @@ Ratings represent potential impact. Likelihood is unknown where the rules or fut
 | CR-010 | Handbook V3.0 missing, EVD-000-005 | High / observed blocker | Approved requirements and original tasks cannot be reconciled | Owner provides original V3.0. SET-005 BLOCKED |
 
 See [master risk register](../master/RISK_REGISTER.md), [source register](../../evidence/000-setup/SET-012/SOURCE_REGISTER.md) and [deliverables](DELIVERABLE_REGISTER.md).
+
+
+## Current risk review (2026-12-04)
+
+Existing risks remain open. Research did not resolve event equivalence, exact terms, registration, tool eligibility, dates or submission. Public setup snapshot has dated SET-008 support; final reviewer package, runnable release and license remain unresolved. Potential impacts are not confirmed disqualification conditions. Likelihood unknown where unsupported.

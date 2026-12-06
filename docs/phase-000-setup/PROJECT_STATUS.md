@@ -4,15 +4,15 @@
 
 - Overall phase status: BLOCKED from formal completion
 - Product name: MANORAX (provisional under ADR-0001)
-- Active task: SET-015 — Phase 000 Completion Assessment
-- Last updated: 2026-12-04
+- Active task: SET-015 - Phase 000 Completion Assessment and Handover (current assessment refresh).
+- Last updated: 2026-12-05
 
 ## Task status
 
 | Task | Status |
 | --- | --- |
 | SET-001 — Finalize identity | PARTIALLY_VERIFIED; guidelines and verification record prepared; version metadata, license approval, visual assets, and handbook review remain open |
-| SET-002 — Verify brand availability | Public-source screening refreshed; owner decision accepted; official registry/platform checks and final commercial review remain open |
+| SET-002 — Verify brand availability | Preliminary public-source screening completed; owner decision accepted; official registry/platform verification and final commercial review remain pending |
 | SET-003 — Organize ChatGPT project | Documentation verified/prepared; interface-level project/conversation/source verification OWNER_VERIFICATION_REQUIRED |
 | SET-004 — Add project instructions | Repository requirements and contract PARTIALLY_VERIFIED; ChatGPT settings OWNER_VERIFICATION_REQUIRED; handbook reconciliation pending |
 | SET-005 — Upload master handbook | Blocked; original Handbook V3.0 unavailable. Interim source records prepared, handbook-dependent extraction not done. |
@@ -23,7 +23,7 @@
 | SET-010 — Create evidence structure | VERIFIED for infrastructure; historical evidence gaps remain open |
 | SET-011 — Create GitHub Project | BLOCKED; local setup artifacts and public inventory prepared, Projects access and approval pending |
 | SET-012 — Verify competition requirements | PARTIALLY_VERIFIED; public candidate program and separate month-long contest found, edition and detailed contest terms pending |
-| SET-013 — Create brand assets | OWNER_APPROVAL_REQUIRED; editable concepts, preliminary banners and tokens prepared, final logo pending |
+| SET-013 — Create brand assets | PARTIALLY_VERIFIED; owner selected Concept A and authorized local variants/icons, now prepared and verified. Rights review and publication/integration remain open |
 | SET-014 — Review initial files | PARTIALLY_VERIFIED; local review and five corrections verified, authenticated GitHub and environment gaps remain |
 | SET-015 — Complete setup handover | VERIFIED (assessment scope); Phase 000 remains BLOCKED; Phase 001 CONDITIONAL_PREPARATION_ONLY |
 
@@ -89,12 +89,34 @@ The candidate GeeksforGeeks × OpenAI program and its separate month-long contes
 
 ## SET-013 status
 
-Three concepts and their local visual proofs are ready for owner selection. Provisional banners and tokens are prepared. Final variants, approved icon exports and publication remain pending. See [SET013_STATUS.md](SET013_STATUS.md) and [EVD-000-013](../../evidence/000-setup/SET-013/).
+The owner selected Concept A - Elbow M and authorized local preparation of its variants and icons. Eight logo SVGs, favicon SVG/ICO, six transparent PNG sizes, and review boards were prepared and locally validated. Rights review, external publication, and production integration remain open. See [SET013_STATUS.md](SET013_STATUS.md) and [EVD-000-013](../../evidence/000-setup/SET-013/).
 
 ## SET-014 status
 
-Local history, public branch equality, inventory, security, documentation, evidence, brand assets and scripts were reviewed. Five local corrections were revalidated. Authenticated settings, live Projects and full runtime outcomes remain open. See [SET014_STATUS.md](SET014_STATUS.md), [EVD-000-014](../../evidence/000-setup/SET-014/) and [pre-handover readiness](PRE_HANDOVER_READINESS_REPORT.md).
+Local history, public branch equality, inventory, security, documentation, evidence, brand assets and scripts were reviewed. Five original local corrections plus two dated status/documentation corrections are recorded. Current live refs could not be re-read; authenticated settings, live Projects and full runtime outcomes remain open. See [SET014_STATUS.md](SET014_STATUS.md), [current review](CURRENT_REVIEW_REFRESH_2026-12-05.md), [EVD-000-014](../../evidence/000-setup/SET-014/) and [pre-handover readiness](PRE_HANDOVER_READINESS_REPORT.md).
 
 ## SET-015 status
 
 The consolidated assessment is **VERIFIED for assessment scope** under EVD-000-015. Phase 000 remains **BLOCKED** from formal completion because mandatory source, competition, environment and owner-verification dependencies remain. Phase 001 is **CONDITIONAL_PREPARATION_ONLY** and has not formally started. SET-015 commit `136a0586a557ac7ef5a49a4337020db5357ef450` is on local `dev`; no tag or push is recorded yet. Owner acceptance and remote publication remain pending. See the [completion report](PHASE_000_COMPLETION_REPORT.md), [blockers](PHASE_000_BLOCKER_REGISTER.md), and [conditional handover](HANDOVER_TO_PHASE_001.md).
+
+
+SET-007 refresh (2026-12-04): Git 2.56.1 verified, configured identity retention owner-confirmed, isolated scratch test passed. Remote dev readback matches local 33e29ba; remote main=b054028. Account authentication, secure credential helper, editor integration and init default branch remain unresolved. SET-007 PARTIALLY_VERIFIED; see EVD-000-007 dated verification. SET-001?004 remain partially verified, SET-005 blocked and SET-006 in progress. No production commit/push performed in this refresh.
+
+
+SET-008 refresh (2026-12-04): PARTIALLY_VERIFIED. Public API confirms kumarmanish562/manorax, main default, all requested topics, issues/projects enabled; wiki enabled differs from intended policy. Remote dev matches local committed 33e29ba; main b054028 differs. Authenticated account/admin rights, exact description alignment and restricted security settings remain unresolved. License approval pending. No new publication or repo creation; SET-001?007 blockers retained. See EVD-000-008 current verification.
+
+
+SET-009 current review (2026-12-04): PARTIALLY_VERIFIED. Required local documentation foundation reviewed and bounded defects corrected; actual checks recorded under EVD-000-009. Source hierarchy approval, Handbook/MNR content, license and external configuration dependencies remain open. Earlier task statuses retained. SET-010 handover prepared without starting that task. No commit/push.
+
+
+SET-010 current review (2026-12-04): VERIFIED within local evidence-infrastructure scope; current inventory/registrations/templates/paths/Git classification and bounded privacy checks recorded. Historical attribution and metadata gaps retained; SET-001?004/007?009 remain partial, SET-005 blocked, SET-006 in progress. Phase 000 remains blocked. SET-011 handover only, no execution or external writes; current evidence uncommitted.
+
+
+SET-012 current review (2026-12-04): PARTIALLY_VERIFIED. Candidate publisher page checked; applicable official rules/edition, eligibility/registration, dates/rubric, tool acceptance and submission remain unverified. Local framework prepared; no official compliance claim. SET-001?004/007?009 remain partial, SET-005 blocked, SET-006 in progress, SET-010 verified within local infrastructure scope, SET-011 blocked. No previous task closed; conditional SET-013 handover only.
+
+
+SET-013 pre-selection snapshot (2026-12-05): at that point, logo choice and exports remained pending. This snapshot is superseded by the following owner-selection continuation.
+
+SET-013 owner-selection continuation (2026-12-05): the owner selected Concept A - Elbow M and authorized local variants/icons, which are now prepared and validated. Status PARTIALLY_VERIFIED; original art rights, external publication and production integration remain open. Actual model gpt-6.1-sol; effort NOT_EXPOSED. No upload, commit or push in this continuation. See `evidence/000-setup/SET-013/`.
+
+SET-014 current refresh (2026-12-05): local inventory, Git state, ignore/attributes, syntax, links, scoped secret-pattern and Git-integrity checks recorded. Status remains PARTIALLY_VERIFIED. Live GitHub recheck failed; cached refs and earlier public readbacks are not represented as current live proof. See [current review](CURRENT_REVIEW_REFRESH_2026-12-05.md) and EVD-000-014.

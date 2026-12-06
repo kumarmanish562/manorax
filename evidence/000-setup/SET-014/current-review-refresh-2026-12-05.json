@@ -1,0 +1,88 @@
+{
+  "captured_at": "2026-12-05T19:01:36+05:30",
+  "timezone": "Asia/Calcutta",
+  "task": "SET-014",
+  "evidence_id": "EVD-000-014",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "NOT_EXPOSED",
+  "workspace": "M:/SpringBoot/Project/manorax",
+  "status": "PARTIALLY_VERIFIED",
+  "inventory": "current-workspace-inventory-2026-12-05.json",
+  "current_git_state": {
+    "branch": "dev",
+    "head": "33e29ba66b0fc56dde368189e8e18b895d4faf76",
+    "reachable_commits": 7,
+    "local_origin_dev_left_right": "0/0",
+    "local_main_head": "42d8b99cedf8cb79c40be1048024749c39593634",
+    "local_origin_main_left_right": "0/0",
+    "staged_paths": 0,
+    "worktree_modified_paths_before_this_refresh": 113,
+    "nonignored_untracked_paths_before_this_refresh": 46,
+    "git_fsck_strict_exit": 0,
+    "worktree_diff_check_exit": 0,
+    "index_diff_check_exit": 0,
+    "commit_signature_status": "N (unsigned)",
+    "new_commit_or_push": false
+  },
+  "inventory_capture_counts": {
+    "tracked_paths": 282,
+    "nonignored_untracked_paths_at_capture": 49,
+    "modified_tracked_paths_at_capture": 128,
+    "staged_paths_at_capture": 0,
+    "manifest_entries": 330,
+    "manifest_excludes_itself": true
+  },
+  "verification": {
+    "ignore_probes_passed": 11,
+    "ignore_probe_failures": 0,
+    "expected_ignored_cases": 9,
+    "expected_trackable_cases": 2,
+    "attributes": "SVG text/LF and PNG binary were confirmed; PowerShell script is text/LF.",
+    "powershell_parser_errors": 0,
+    "python_ast_exit": 0,
+    "markdown_files_scanned": 271,
+    "relative_inline_links_scanned": 713,
+    "broken_or_out_of_workspace_links": 0,
+    "known_secret_pattern_matches": 0,
+    "sensitive_filename_match": "Only .env.example, an expected public template; no live .env or private-key file was identified in the current non-ignored inventory.",
+    "secret_scan_limits": "Text files at or below 2 MB in tracked and nonignored untracked paths; known token/private-key patterns only. This does not certify absence of secrets or rescan all history blobs.",
+    "git_author_identity": "No personal author/config values disclosed; historical SET-014 record notes prior local match, account ownership remains unverified."
+  },
+  "external_reads": {
+    "git_ls_remote_exit": 128,
+    "git_ls_remote_result": "Failed to connect to github.com:443; current live refs NOT_VERIFIED.",
+    "github_cli_available": true,
+    "repository_metadata_api_exit": 4,
+    "main_protection_api_exit": 4,
+    "dev_protection_api_exit": 4,
+    "authenticated_identity_or_settings": "NOT_VERIFIED; GitHub CLI is unauthenticated, live Git reads were network-blocked, and the configured web reader could not open the URLs.",
+    "github_cli_auth": "CLI available but unauthenticated; `gh` requested `gh auth login`.",
+    "api_read_reason": "Unauthenticated CLI; no settings data returned.",
+    "web_reader": "Configured web reader could not open public repository or API URLs.",
+    "cached_ref_conflict": "Local/cached origin/main points to the initial SHA; a dated SET-008 record reports main at b054028. Live refs could not reconcile the conflict. Earlier SET-007/008 records report public dev at 33e29ba."
+  },
+  "project_governance": {
+    "handbook_v3": "UNAVAILABLE; SET-005 remains BLOCKED.",
+    "name": "MANORAX remains provisional under ADR-0001; no legal/trademark clearance claim.",
+    "SET_013": "Owner selected Concept A - Elbow M; local variants/icons were prepared and validated. Rights/distribution, seven palette contrast failures and external publication/integration remain open.",
+    "SET_011": "BLOCKED pending actual authenticated GitHub Projects verification.",
+    "SET_012": "PARTIALLY_VERIFIED pending applicable official competition edition/rules and eligibility evidence.",
+    "phase_000": "BLOCKED from formal completion; no new SET-015 work occurred in this continuation; the prior assessment remains separately recorded; Phase 001 not started."
+  },
+  "corrective_action": "Updated stale SET-013 approval state in the task audit, root README and Phase 000 blocker/readiness/status records; recorded conflicting dated main refs. Previous snapshots remain historical.",
+  "limitations": [
+    "Fresh git ls-remote was blocked by network access; GitHub CLI is installed but unauthenticated and the configured web reader could not open the public repository/API URLs. Authenticated identity/settings and current live refs remain unverified.",
+    "The full runtime, Playwright, Docker, WSL, Antigravity/Codex integration and actual GitHub Projects were not functionally verified in this refresh.",
+    "External links were not tested for reachability; Markdown fragments and rendered GitHub forms were outside the local link scan.",
+    "No external security scanner, repository setting change, file staging, commit, push or production application work was performed."
+  ],
+  "related_records": [
+    "../../../docs/phase-000-setup/CURRENT_REVIEW_REFRESH_2026-12-05.md",
+    "../../../docs/phase-000-setup/SETUP_TASK_AUDIT.md",
+    "../../../docs/phase-000-setup/REVIEW_FINDINGS_REGISTER.md",
+    "../../../docs/phase-000-setup/CORRECTIVE_ACTION_REGISTER.md",
+    "../../../docs/phase-000-setup/PRE_HANDOVER_READINESS_REPORT.md",
+    "GIT_HISTORY_VERIFICATION.md",
+    "SECURITY_VERIFICATION.md"
+  ]
+}

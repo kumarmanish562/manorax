@@ -40,3 +40,9 @@
 | REV-T34 | Authentic commit verification | NOT_APPLICABLE | No SET-014 commit authorized or created |
 | REV-T35 | Evidence security | PASS | Local pattern and configured scope review, no confirmed findings |
 | REV-T36 | SET-015 handover readiness | PASS | Pre-handover package prepared with explicit unresolved gates |
+
+## Current continuation - 2026-12-05
+
+The table above records the original SET-014 audit and its historical results. This continuation is authoritative for the current local snapshot: workspace inventory 282 tracked paths plus 49 nonignored untracked paths at capture; 128 tracked modifications; zero staged. The owner has selected Concept A and SET-013 derivatives are now locally validated, so REV-T26 is PARTIALLY_VERIFIED rather than awaiting owner selection. Current ignore probes: 11/11 expected decisions; documentation scan: 271 Markdown files and 713 relative links, zero missing/out-of-workspace targets; Python AST and PowerShell syntax checks passed; `git fsck` and both diff checks exited 0.
+
+Local `dev` HEAD is `33e29ba66b0fc56dde368189e8e18b895d4faf76`, and cached `origin/dev` matches. Fresh live `git ls-remote` exited 128 due network unavailability; GitHub CLI is unauthenticated (three API reads exited 4 and requested login). Current public refs and authenticated settings are NOT_VERIFIED. See [current review refresh](../../../docs/phase-000-setup/CURRENT_REVIEW_REFRESH_2026-12-05.md) and [current JSON capture](current-review-refresh-2026-12-05.json). SET-014 remains PARTIALLY_VERIFIED.

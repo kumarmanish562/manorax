@@ -9,3 +9,8 @@
 | `MODEL_SELECTION_RECORD.md` | Model and effort disclosure | Not exposed |
 
 Evidence is limited to actual local inspection and read-only Git results. No screenshots, authenticated account data, repository settings exports, new production commits, or publication results exist for this task.
+
+
+## 2026-12-04 current review
+
+Actual model gpt-6.1-sol; effort NOT_EXPOSED. Existing model used, no switch. Prompt reference 7e07d037-6f91-4165-96b1-aad71d6095cb/Pasted text.txt. See REPOSITORY_VERIFICATION.md dated matrix and repository-refresh-2026-12-04.json for actual UTC timestamp, commands, exit codes, public HTTP metadata and bounded security results. Current task changed .gitignore, README stale status text, license decision status note, four SET-008 setup documents, six existing evidence documents, new JSON capture, evidence index and two project status trackers. No authentication or remote mutation, production commit/push, or SET-009 execution. Historical records remain dated; current review supersedes old initial-two-file/public-visibility uncertainty.

@@ -2,7 +2,7 @@
 
 - Evidence ID: EVD-000-002
 - Task: SET-002 — Brand Availability Verification
-- Status: Public-source screening refreshed; official checks and platform availability pending
+- Status: Preliminary public-source screening completed (research record dated 2026-12-03); official checks and platform availability pending
 - Evidence directory: `evidence/000-setup/SET-002/`
 - Research reference: `docs/phase-000-setup/BRAND_CLEARANCE_REPORT.md`
 
@@ -12,9 +12,8 @@ The report records observed public-source findings and access limitations. Searc
 
 ## Codex execution record
 
-- Model identifier: unavailable in session metadata; not recorded
-- Reasoning effort: unavailable in session metadata; not recorded
-- Execution date: 2026-12-03 (client date)
+- Current documentation review: see `CODEX_SESSION_RECORD.md` (2026-12-04 client date); no new external searches were performed in that review.
+- Historical research model and reasoning effort: NOT_EXPOSED in its session metadata; do not infer them from this later documentation review.
 
 ## Next evidence to capture
 

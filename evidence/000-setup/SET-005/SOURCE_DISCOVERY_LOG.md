@@ -50,3 +50,12 @@ These hashes fingerprint repository copies only. They do not authenticate a miss
 - No original handbook, screenshot, or shared-source access evidence captured.
 - No tests or cross-phase access validation run.
 - No commit created.
+
+## Follow-up search — 2026-12-04
+
+- Tool: repository-local `rg --files --hidden --no-ignore` filename search and `rg -n -i` text-reference search.
+- Scope: Current repository workspace; `.git`, `node_modules`, and Python virtual environments excluded. No unrelated personal directories or private attachment stores searched.
+- Filename result: No candidate Handbook, Manorax V3, or V3.0 file found.
+- Text result: References to the handbook were found in repository instructions, status, and evidence records; no handbook content was found.
+- Outcome: SET-005 remains BLOCKED. No version/provenance/structure/hash verification or handbook-dependent extraction was possible.
+- Model / reasoning effort for this follow-up: NOT_EXPOSED / NOT_EXPOSED.
