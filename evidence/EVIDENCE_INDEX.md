@@ -64,3 +64,11 @@ Current local inventory, repository checks, status refresh and network limits ar
 ### EVD-001-004 — MNR-001.01 continuation (2026-12-09)
 
 See [the current session record](001-understand/sessions/MNR-001.01-session-02.md), the [Phase 000 verification report](../docs/phase-001-understand/PHASE_000_VERIFICATION.md), and [Phase 001 proposed task tracker](../docs/phase-001-understand/TASK_TRACKER.md). Existing SET-001–SET-015 assessments and inherited Phase 000 issues were re-reviewed; no source status was changed. Git/runtime versions and current worktree state were observed locally. Actual model/effort NOT_EXPOSED. MNR-001.01 is awaiting human review; Phase 000 BLOCKED, Phase 001 PLANNED/NO-GO. No test, external operation, stage, commit, or push.
+
+### EVD-001-006 — MNR-001.03 competition verification refresh (2026-12-10)
+
+See [the evidence record](001-understand/MNR-001.03/EVIDENCE_RECORD.md), [source verification report](001-understand/MNR-001.03/SOURCE_VERIFICATION_REPORT.md), and [competition refresh](../docs/phase-001-understand/competition/COMPETITION_VERIFICATION_REFRESH_2026-12-10.md). Reopened official GeeksforGeeks Build with Codex page and ran bounded official-domain/exact-name public searches. Candidate program facts verified; exact owner event/edition, contest rulebook, deadline, official rubric and submission procedure remain UNVERIFIED. Owner eligibility/attendance not assessed. No registration/contact/submission or external write. Task label conflict with earlier MNR-001.03 evidence remains open; Phase 000 BLOCKED, Phase 001 PLANNED/NO-GO.
+
+### EVD-001-005 — MNR-001.02 Handbook review (2026-12-10)
+
+Owner-supplied Handbook V3.0 PDF inspected from Downloads; 21 pages, SHA-256 `F01D0B201562021E1BC041E99BA0116CC9D843C967C77557148C4395AE912CED`. All 19 chapter headings and FR-01–FR-12/NFR-01–NFR-07 source text reviewed. Conditional verification, requirements, traceability, conflicts, MVP, assumptions and task evidence records prepared. `pypdf`; exact model/effort NOT_EXPOSED. PDF not copied; visual rendering unavailable; authority/completeness and owner review pending. The MNR-001.02/.03 mapping conflict and all Phase 000 blockers remain open. See [task evidence](001-understand/MNR-001.02/EVIDENCE_RECORD.md).

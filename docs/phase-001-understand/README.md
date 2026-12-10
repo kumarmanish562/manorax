@@ -10,11 +10,15 @@
 - [Preliminary problem definition](../../docs/PROBLEM_STATEMENT.md) — conditional, hypothesis-led draft; founder-specific input and formal phase authorization remain pending.
 - [Problem-definition records](problem-definition/) — founder intake, pain points, hypotheses, and research questions; no user research is claimed.
 - [MNR-001.02 competition compliance](competition/README.md) — conditional candidate-source baseline, eligibility, timeline, lifecycle, rubric and requirements mapping.
+- [Current competition verification refresh](competition/COMPETITION_VERIFICATION_REFRESH_2026-12-10.md) — GeeksforGeeks candidate page rechecked; exact event/rules remain unverified.
+- [Handbook V3.0 verification](HANDBOOK_VERIFICATION.md) — source identity and nineteen-chapter review; owner confirmation and requirements approval remain pending.
+- [Handbook requirements register](REQUIREMENTS_REGISTER.md) and [traceability matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — source-preserved FR/NFR IDs, proposed criteria and unimplemented status.
+- [Requirements conflicts](REQUIREMENTS_CONFLICT_REGISTER.md), [assumptions](ASSUMPTIONS_REGISTER.md), and [proposed MVP scope](MVP_SCOPE_BASELINE.md) — open decisions and proposal classifications.
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.
 
 ## Authority and limits
 
-The original Handbook V3.0 is not present in the inspected workspace. The task identifiers and task descriptions recorded in this phase documentation were supplied in the MNR-001.01 prompt; their original-handbook provenance is not independently verified. The repository's MNR backlog register currently supports only the MNR-001 reference and states that later original identifiers must not be inferred. This source conflict is preserved for owner reconciliation.
+An owner-supplied Handbook V3.0 PDF outside the repository was inspected for MNR-001.02. Its origin/completeness and owner approval remain pending. The task identifiers and task descriptions recorded in this phase documentation were supplied in owner prompts; their original-handbook provenance is not independently verified. The repository's MNR backlog register currently supports only the MNR-001 reference and states that later original identifiers must not be inferred. The conflicting MNR-001.02/.03 mappings are preserved for owner reconciliation.
 
 These audit and conditional-preparation documents do not satisfy the entry gate, close Phase 000, authorize participant research/interviews or prototype execution, or approve production architecture. The phase remains planned until authoritative inputs, an approved handover, acceptance criteria and owner authorization are established. MNR-001.03 remains formally blocked; its draft records missing founder input rather than inventing it.
 
