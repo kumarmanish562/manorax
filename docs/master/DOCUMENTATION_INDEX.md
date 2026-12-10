@@ -26,6 +26,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Documentation Standards](DOCUMENTATION_STANDARDS.md) — writing, provenance, link, and evidence rules.
 - [Risk Register](RISK_REGISTER.md) — open Phase 000 and future design risks.
 - [Phase Handover Protocol](PHASE_HANDOVER_PROTOCOL.md) — entry/exit and handover criteria.
+- [Phase 001 Handbook V3.0 verification](../phase-001-understand/HANDBOOK_VERIFICATION.md) — owner-supplied copy inspected; authority and approval pending.
 
 ## Codex and collaboration
 

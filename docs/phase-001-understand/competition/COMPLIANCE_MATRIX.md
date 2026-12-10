@@ -22,3 +22,7 @@
 | CMP-REQ-016 | Ownership and licensing | CMP-SRC-006 unavailable; repository license decision | UNVERIFIED as contest rule; owner MIT approval still required | 000, 003, 009 / Owner | IP/reuse clause, dependency licenses and explicit owner license decision reviewed | NOT_ASSESSED against contest; LICENSE approval `OWNER_APPROVAL_REQUIRED` | Official IP terms and owner decision |
 
 Official/organizer source rows with no actual clause are not silently classified mandatory or optional. Use `UNKNOWN` until the applicable terms are available. No requirement is marked fully satisfied by a plan or template.
+
+## Current verification refresh (2026-12-10)
+
+The official GeeksforGeeks candidate page was reopened. It explicitly says the separate month-long contest is run by GeeksforGeeks and provides program-level facts; it still publishes no exact contest edition, deadline, official scored rubric, or full submission procedure. This reinforces the existing UNKNOWN/OWNER_BASELINE classifications; no CMP-REQ row is upgraded to fully verified or satisfied. See [current verification report](COMPETITION_VERIFICATION_REFRESH_2026-12-10.md) and source row CMP-SRC-008.
