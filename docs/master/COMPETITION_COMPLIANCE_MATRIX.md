@@ -21,6 +21,10 @@ SET-012 is PARTIALLY_VERIFIED. CMP identifiers are local traceability references
 
 Review any rule conflicts with the owner before altering the approved baseline. Readiness depends on the actual contest clauses and genuine evidence for each published artifact.
 
+## MNR-001.02 conditional refresh (2026-12-06)
+
+The official [GeeksforGeeks Build with Codex page](https://www.geeksforgeeks.org/build-with-codex) was re-opened. It supports candidate-program facts only: an invite-based working-professional program, a 90-minute live activity, and a separate month-long contest run by GeeksforGeeks. Exact event/edition match, rulebook, contest eligibility, schedule, lifecycle, rubric, mandatory deliverables and submission process remain UNVERIFIED. No owner-specific eligibility or registration is claimed. The owner 30/25/20/15/10 rubric and delivery list remain internal baselines, not official rules. See [MNR-001.02 matrix](../phase-001-understand/competition/COMPLIANCE_MATRIX.md) and [source register](../phase-001-understand/competition/SOURCE_REGISTER.md); evidence EVD-001-002.
+
 
 ## Current refresh (2026-12-04)
 

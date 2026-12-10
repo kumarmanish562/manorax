@@ -25,3 +25,5 @@ Current SET-012 (2026-12-04) preserves owner-supplied marks and deliverables; ex
 SET-013 current continuation (2026-12-05): provisional local review art and independently rechecked files remain concept/draft evidence. No contest branding requirement or acceptance has been inferred; SET-012 rulebook and accepted evidence format remain unresolved.
 
 SET-013 current local brand outputs now include owner-selected Concept A and validated variants/icons. No contest rule has been found requiring or accepting these assets; SET-012 remains unresolved. No award, compliance or official brand claim.
+
+MNR-001.02 / EVD-001-002 (2026-12-06): official GeeksforGeeks “Build with Codex” page supports candidate-program facts, but exact owner event/edition and official judging terms remain unverified. Owner 30/25/20/15/10 categories stay an internal baseline; no marks are attributed. Current problem-validation and release gaps remain. See the [conditional rubric mapping](../docs/phase-001-understand/competition/JUDGING_CRITERIA.md) and [compliance matrix](../docs/phase-001-understand/competition/COMPLIANCE_MATRIX.md).

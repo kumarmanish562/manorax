@@ -19,6 +19,8 @@ The owner-supplied goal is a local-first platform that records user demonstratio
 
 Working problem framing (an inference from the owner-supplied objective, not validated user research): repetitive browser tasks can be time-consuming to repeat and may be brittle to maintain. Manorax proposes capturing demonstrations into reusable structured workflows and combining deterministic execution with bounded repair proposals and outcome checks. Workflow formats, trust boundaries, failure taxonomy, user roles, data model, and architecture require design approval and the missing Handbook V3.0; they are intentionally not specified here.
 
+The fuller [preliminary problem statement](../PROBLEM_STATEMENT.md) is a conditional MNR-001.03 draft. It records no founder task or user research as verified and does not authorize Phase 001 entry.
+
 ## Identity and use restrictions
 
 The name is provisional under [ADR-0001](../decisions/ADR-0001-PROVISIONAL-NAME.md). Brand, trademark, and final commercial naming checks remain open. No legal clearance is claimed. The tracked MIT license text lacks located owner approval; see [LICENSE_DECISION.md](../decisions/LICENSE_DECISION.md).

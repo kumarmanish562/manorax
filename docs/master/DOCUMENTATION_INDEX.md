@@ -7,6 +7,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Master Project Instructions](MASTER_PROJECT_INSTRUCTIONS.md) — owner-supplied project instructions, repository copy.
 - [Master Source Register](MASTER_SOURCE_REGISTER.md) — source provenance, status, proposed hierarchy, and gaps.
 - [Project Overview](PROJECT_OVERVIEW.md) — objective, problem framing, identity and limitations.
+- [Preliminary Problem Statement](../PROBLEM_STATEMENT.md) — conditional problem definition; hypotheses and founder-input gaps are explicit.
 - [Project Status Register](PROJECT_STATUS.md) — current Phase 000 task status summary.
 - [ADR index and template](../decisions/README.md) — decision-record structure.
 - [ADR-0001](../decisions/ADR-0001-PROVISIONAL-NAME.md) — accepted provisional project name decision.

@@ -31,3 +31,9 @@ Scratch-only SHAs b49b2a4a7a1599d802f6d3d4426e189fd0d1f6ad and 61baf090b8af2def1
 SET-013 asset publication reference: `aab80982d614ccf8690a2066a77824eb648aa806` (`chore(brand): publish provisional review assets`), verified from local Git history for `assets/brand`. Current review continuation on `dev` at `33e29ba66b0fc56dde368189e8e18b895d4faf76` is uncommitted, unstaged and has no new commit. No push performed.
 
 SET-013 selected derivative continuation (2026-12-05): owner-authorized local asset changes remain unstaged/uncommitted on `dev`; HEAD `33e29ba66b0fc56dde368189e8e18b895d4faf76`. Earlier asset commit `aab80982d614ccf8690a2066a77824eb648aa806` is actual historical evidence. No commit/push in the current continuation.
+
+## Current MNR-001 Phase 001 documentation publication (2026-12-10)
+
+| Task/evidence | Commit | Branch | Message | Changed files | Validation / publication status |
+|---|---|---|---|---:|---|
+| MNR-001.01/.02/.03; EVD-001-001–004 | `7a2e622c1afbb4acfe6be5d666dbcd8f4f3bacbf` | `dev` | `docs(understand): document initial phase findings` | 31 documentation/evidence files | Local Conventional Commit created after review; relative Markdown links and credential-pattern scan passed; `git diff --cached --check` passed. Push to configured `origin/dev` was attempted with user authorization but failed because HTTPS credentials were unavailable (`gh auth status` exit 1; no credential helper configured; Git could not prompt). Remote update is unconfirmed. The commit records conditional findings only; Phase 000 remains blocked and Phase 001 remains planned/NO-GO. |
