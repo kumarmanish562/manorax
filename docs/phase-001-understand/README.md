@@ -4,6 +4,8 @@
 
 ## Documentation index
 
+- [Conditional project charter](PROJECT_CHARTER.md) — MNR-001.04 draft; owner review and phase entry remain pending.
+
 - [Phase 000 verification](PHASE_000_VERIFICATION.md) — repository-level audit and SET-001–SET-015 assessment.
 - [Inherited dependency register](DEPENDENCY_REGISTER.md) — unresolved Phase 000 items and their effects.
 - [Phase 001 task tracker](TASK_TRACKER.md) — owner-supplied proposed subtasks; no task is represented as complete.

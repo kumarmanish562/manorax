@@ -7,7 +7,7 @@
 | MNR-001.01 | Phase 000 handover verification | AWAITING HUMAN REVIEW (verification report prepared; acceptance criteria remain blocked) | EVD-001-001 and EVD-001-004; Phase 000 blocked; no formal authorization |
 | MNR-001.02 | Competition compliance verification | PENDING (conditional baseline prepared; owner review required) | EVD-001-002; DEP-003 remains open for exact edition/rules |
 | MNR-001.03 | Problem definition | BLOCKED (conditional draft prepared; owner review and entry gate pending) | EVD-001-003; founder task/input absent; DEP-001/002 and DEP-014 remain open |
-| MNR-001.04 | Project charter and documentation review | BLOCKED | Handbook and source authority reconciliation required |
+| MNR-001.04 | Project charter and documentation review | CONDITIONAL DRAFT; owner review and entry gate pending | `PROJECT_CHARTER.md`; inherited handbook/source and competition blockers remain open |
 | MNR-002.01 | Personal repetitive task identification | BLOCKED | Entry authorization; owner-controlled personal task evidence |
 | MNR-002.02 | Manual task baseline measurement | BLOCKED | Entry authorization; actual timed observations required |
 | MNR-002.03 | User research and interviews | BLOCKED | Entry authorization; consent and privacy plan required |
