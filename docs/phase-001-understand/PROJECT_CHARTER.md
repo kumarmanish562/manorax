@@ -6,7 +6,7 @@
 | Phase / task | 001 Understand / owner-supplied MNR-001.04 under MNR-001 |
 | Owner | Manish, solo developer and decision authority |
 | Environment | Windows; Antigravity IDE and OpenAI Codex are owner-selected tools |
-| Review / approval | Prepared for owner review; charter approval and phase entry **not recorded** |
+| Review / approval | Owner accepted draft 0.1 conditionally in conversation on 2026-12-10; phase entry **not authorized** |
 | Sources | Supplied Handbook V3.0 review in [HANDBOOK_VERIFICATION.md](HANDBOOK_VERIFICATION.md); [master instructions](../master/MASTER_PROJECT_INSTRUCTIONS.md); [requirements](REQUIREMENTS_REGISTER.md); [scope](MVP_SCOPE_BASELINE.md) |
 
 ## Purpose and current authority
@@ -38,7 +38,7 @@ These are proposed project objectives; none is accepted as achieved by this char
 
 Manish owns requirements, scope, security, acceptance, Git publication and any competition submission. Potential users include students, researchers, professionals, developers, data analysts, small businesses, HR and operations teams, freelancers and QA teams; priority and demand are unvalidated. Consenting research participants may supply evidence in later authorized work. Organizers and judges define competition requirements, which remain unverified for the exact edition. Codex is an engineering tool, Antigravity is an IDE, and GitHub is repository infrastructure; none is a human decision maker.
 
-Changes to approved requirements or architecture require a recorded rationale, alternatives, effects and owner decision. Sensitive browser actions and repair persistence require appropriate human approval. Actual outcomes must be checked before success is recorded. The owner must review this draft before it becomes an approved charter. See [handover protocol](../master/PHASE_HANDOVER_PROTOCOL.md) and [decision records](../decisions/).
+Changes to approved requirements or architecture require a recorded rationale, alternatives, effects and owner decision. Sensitive browser actions and repair persistence require appropriate human approval. Actual outcomes must be checked before success is recorded. The owner accepted this version as a conditional governance draft on 2026-12-10; this does not approve unverified requirements, architecture or phase entry. See [handover protocol](../master/PHASE_HANDOVER_PROTOCOL.md) and [decision records](../decisions/).
 
 ## Scope and boundaries
 
