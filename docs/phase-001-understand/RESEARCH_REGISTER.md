@@ -10,6 +10,7 @@
 | RES-004 | Compare relevant automation tools for a defined comparable workflow | Dated source research and, if authorized, permitted comparison; `COMPETITOR_RESEARCH.md` | None | NOT_STARTED | No competitor claims or market conclusions established |
 | RES-005 | Test a bounded technical feasibility hypothesis | Controlled experiment; `TECHNICAL_EXPERIMENT.md` | None | NOT_AUTHORIZED | Proposed MNR-003 experiments remain blocked in the task tracker; not started here |
 | RES-006 | Synthesize supported observations into a traceable finding | Evidence-linked synthesis; `RESEARCH_FINDING.md` | None | NOT_STARTED | Requires actual source evidence, counterevidence and limitation review |
+| RES-007 | Prepare preliminary target-user segment, persona, and needs hypotheses from supplied project scope | Conditional document analysis; `TARGET_USER_ANALYSIS.md`, `USER_SEGMENT_REGISTER.md`, `USER_PERSONAS.md`, `USER_NEEDS_MATRIX.md` | [EVD-001-011](../../evidence/001-understand/MNR-002.03/EVIDENCE_RECORD.md) | CONDITIONAL HYPOTHESIS DOCUMENTATION PREPARED; NOT VALIDATED | Based on owner-supplied brief and repository documents only; no external research, interviews, market data, or demand validation |
 
 ## Use and status rules
 

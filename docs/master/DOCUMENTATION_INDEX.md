@@ -28,6 +28,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Phase Handover Protocol](PHASE_HANDOVER_PROTOCOL.md) — entry/exit and handover criteria.
 - [Phase 001 Handbook V3.0 verification](../phase-001-understand/HANDBOOK_VERIFICATION.md) — owner-supplied copy inspected; authority and approval pending.
 - [Phase 001 research register](../phase-001-understand/RESEARCH_REGISTER.md), [source register](../phase-001-understand/SOURCE_REGISTER.md), and [experiment register](../phase-001-understand/EXPERIMENT_REGISTER.md) — tracking infrastructure; execution remains gated.
+- [Phase 001 target-user analysis](../phase-001-understand/TARGET_USER_ANALYSIS.md), [segments](../phase-001-understand/USER_SEGMENT_REGISTER.md), [personas](../phase-001-understand/USER_PERSONAS.md), [needs](../phase-001-understand/USER_NEEDS_MATRIX.md), and [participant criteria](../phase-001-understand/USER_RESEARCH_PARTICIPANT_CRITERIA.md) — hypotheses prepared; no user research is claimed.
 - [Phase 001 task evidence](../../evidence/001-understand/README.md) — actual task records and limitations.
 
 ## Codex and collaboration

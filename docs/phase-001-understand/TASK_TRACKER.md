@@ -12,8 +12,8 @@
 | MNR-001.06 | Research and Evidence Infrastructure (title from current owner prompt; mapping unverified) | INFRASTRUCTURE PREPARED; Gate B review and Git traceability pending | EVD-001-008; no research/experiments performed; MNR-001.05 remains incomplete; no MNR-002.01 handover or Phase 001 entry authorized |
 | MNR-002.01 | Personal repetitive task identification | BLOCKED | Phase 001 entry authorization and owner-controlled personal task evidence; MNR-001.05 remains incomplete; see [MNR-001.06 handover notes](../../evidence/001-understand/MNR-001.06/HANDOVER_NOTES.md) |
 | MNR-002.02 | Manual task baseline measurement | BLOCKED | Entry authorization; actual timed observations required |
-| MNR-002.03 | User research and interviews | BLOCKED | Entry authorization; consent and privacy plan required |
-| MNR-002.04 | Competitor research | BLOCKED | Entry authorization; sourced, dated research required |
+| MNR-002.03 | Target User Identification (latest owner prompt; conflicts with earlier tracker label “User research and interviews”) | CONDITIONAL HYPOTHESIS DOCUMENTATION PREPARED; OWNER ACCEPTED AT GATE B; NOT VALIDATED | EVD-001-011; HRC-008 records task-title conflict; no interviews, external research, demand validation, or participant contact; Phase 001 remains PLANNED/NO-GO |
+| MNR-002.04 | Competitor research (earlier tracker label; current MNR-002.03 brief says “User Research Preparation”) | BLOCKED; TASK MAPPING CONFLICT OPEN | HRC-008; do not infer original task sequence or begin the next task |
 | MNR-002.05 | Competitor comparison matrix | BLOCKED | Depends on verified research and source criteria |
 | MNR-002.06 | Market gap and differentiation | BLOCKED | Depends on verified user/competitor evidence |
 | MNR-003.01 | Technical feasibility planning | BLOCKED | Entry authorization, handbook requirements and acceptance criteria |
@@ -34,3 +34,7 @@ The subdivisions are organizational labels supplied in prompts, not proof that t
 2026-12-11 update: the owner authorized MNR-001.05 documentation work. Existing problem records were updated with current repository findings and explicit unknowns; no personal task evidence was supplied. Documentation preparation is reviewable, but the MNR-001.05 definition-of-done condition requiring an identified genuine personal problem is not met. No inherited blocker or Phase 001 entry gate is closed.
 
 2026-12-11 update: the owner authorized MNR-001.06 infrastructure documentation after providing the task prompt. Existing SET-010 central infrastructure was reused; Phase 001 tracking registers and focused templates were added. Human review and Git traceability remain pending. This work does not conduct research, close MNR-001.05/Phase 000 blockers, or authorize MNR-002.01.
+
+2026-12-11 update: the owner supplied a reusable Master Execution Authorization covering safe documentation for subsequently assigned tasks. Conditional MNR-002.03 target-user hypotheses, role-based persona frameworks, needs mapping, and participant criteria were prepared from supplied task/project documents. No external research, interviews, contact, or market validation occurred. HRC-008 records the conflict between the current task title and the prior tracker title. Phase 001 remains PLANNED/NO-GO; the task is not research-validated or fully complete.
+
+2026-12-11 review update: the owner accepted the conditional MNR-002.03 documentation at Gate B. This accepts only the prepared documentation within its stated scope; audience hypotheses remain unvalidated, HRC-008 and prior-task dependencies remain open, and no Git staging or commit is authorized.

@@ -19,6 +19,8 @@
 - [Handbook requirements register](REQUIREMENTS_REGISTER.md) and [traceability matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — source-preserved FR/NFR IDs, proposed criteria and unimplemented status.
 - [Requirements conflicts](REQUIREMENTS_CONFLICT_REGISTER.md), [assumptions](ASSUMPTIONS_REGISTER.md), and [proposed MVP scope](MVP_SCOPE_BASELINE.md) — open decisions and proposal classifications.
 - [MNR-001.06 evidence](../../evidence/001-understand/MNR-001.06/) — evidence-infrastructure inspection, validation and review record.
+- [MNR-002.03 target-user analysis](TARGET_USER_ANALYSIS.md), [segment register](USER_SEGMENT_REGISTER.md), [hypothetical personas](USER_PERSONAS.md), [needs matrix](USER_NEEDS_MATRIX.md), and [participant criteria](USER_RESEARCH_PARTICIPANT_CRITERIA.md) — conditional hypotheses only; no user research is claimed.
+- [MNR-002.03 evidence](../../evidence/001-understand/MNR-002.03/) — task-title conflict and local validation are recorded; participant contact was not performed.
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.
 
 ## Authority and limits
