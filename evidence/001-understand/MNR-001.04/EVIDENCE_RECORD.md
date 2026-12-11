@@ -12,3 +12,7 @@
 | Git | Local commit `c180528b32ceed173386804f34f7ffb20e6750a9` on `dev`. Push returned exit 1 for missing HTTPS credentials; subsequent `git ls-remote` could not connect, so remote publication is unverified. |
 
 This evidence does not establish the proposed product's feasibility, user demand, legal name clearance, competition eligibility or task completion.
+
+## Draft 0.2 reconciliation — 2026-12-10
+
+The later owner attachment `6041f56f-51ec-4064-b6d5-271c14d47529/Pasted text.txt` requested more explicit charter coverage. The existing `PROJECT_CHARTER.md` was revised in place to specify named logical modules, budget components, security controls, proposed release/stretch criteria, competition classification and change control. Draft 0.1's conditional acceptance remains historical; draft 0.2 has **no owner review decision yet**. Local charter links resolved and `git diff --check` passed; no application tests, staging, commit or push were performed for this revision.

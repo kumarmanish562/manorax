@@ -27,6 +27,8 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Risk Register](RISK_REGISTER.md) — open Phase 000 and future design risks.
 - [Phase Handover Protocol](PHASE_HANDOVER_PROTOCOL.md) — entry/exit and handover criteria.
 - [Phase 001 Handbook V3.0 verification](../phase-001-understand/HANDBOOK_VERIFICATION.md) — owner-supplied copy inspected; authority and approval pending.
+- [Phase 001 research register](../phase-001-understand/RESEARCH_REGISTER.md), [source register](../phase-001-understand/SOURCE_REGISTER.md), and [experiment register](../phase-001-understand/EXPERIMENT_REGISTER.md) — tracking infrastructure; execution remains gated.
+- [Phase 001 task evidence](../../evidence/001-understand/README.md) — actual task records and limitations.
 
 ## Codex and collaboration
 

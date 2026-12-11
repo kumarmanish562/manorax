@@ -50,3 +50,7 @@ Current documentation publication (2026-12-10): actual model identifier and reas
 MNR-001.02 / EVD-001-005 (2026-12-10): actual model and reasoning effort NOT_EXPOSED. Available capability was sufficient for source text inspection and conditional requirements documentation; no model switch/resource comparison was performed. PDF visual renderer was unavailable and not installed. See [evidence record](001-understand/MNR-001.02/EVIDENCE_RECORD.md).
 
 MNR-001.03 / EVD-001-006 (2026-12-10): actual model and reasoning effort NOT_EXPOSED. Available capability was sufficient for bounded official public-source review and compliance documentation; no model switch/resource comparison was performed. No authentication, registration or external write was performed. See [evidence record](001-understand/MNR-001.03/EVIDENCE_RECORD.md).
+
+MNR-001.05 / EVD-001-007 (2026-12-11): actual model identifier and reasoning effort NOT_EXPOSED. Available capability was sufficient for bounded repository inspection and documentation updates. No model switch or resource comparison was performed. Personal task evidence remains unavailable; see [evidence record](001-understand/MNR-001.05/EVIDENCE_RECORD.md).
+
+MNR-001.06 / EVD-001-008 (2026-12-11): actual model identifier and reasoning effort NOT_EXPOSED. Available capability was sufficient for local evidence-system reconciliation and documentation/template work. No model switch or resource comparison was performed. Research/experiments were not run; see [evidence record](001-understand/MNR-001.06/EVIDENCE_RECORD.md).

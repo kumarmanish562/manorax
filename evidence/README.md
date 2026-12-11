@@ -5,6 +5,7 @@ Status: SET-010 evidence infrastructure was verified within its documented local
 ## Navigation
 
 - [Evidence Index](EVIDENCE_INDEX.md) — registered evidence bundles and actual artifact locations.
+- [Phase 001 evidence](001-understand/README.md) — task-level Understand evidence and current limitations.
 - [Phase 000 Evidence Index](000-setup/PHASE_EVIDENCE_INDEX.md) — task evidence summaries and limitations.
 - [SET-015 assessment evidence](000-setup/SET-015/EVIDENCE_REGISTER.md).
 - [Existing Evidence Inventory](000-setup/SET-010/EXISTING_EVIDENCE_INVENTORY.md) — artifact-level provenance and status review.
