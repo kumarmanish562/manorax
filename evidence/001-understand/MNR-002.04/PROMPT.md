@@ -11,7 +11,7 @@
 
 ## Boundaries
 
-Prepared conditional research-planning documents only. No participant contact, recruitment, interviews, survey distribution, external research, data collection, Git staging, commit, or push was authorized or performed. The repository tracker still has an earlier MNR-002.04 “Competitor research” label; HRC-008 and HRC-009 are preserved as open. Phase 001 remains PLANNED/NO-GO.
+Prepared conditional research-planning documents only. No participant contact, recruitment, interviews, survey distribution, external research, or data collection occurred. The owner subsequently authorized committing and pushing the documentation; commit `e59b722971ef8f0e77f7dff81d3eefbb36c16dab` records the reviewed 23-file scope. HRC-008 and HRC-009 remain open, and Phase 001 remains PLANNED/NO-GO.
 
 ## Newly supplied task brief
 
