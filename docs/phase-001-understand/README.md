@@ -12,6 +12,7 @@
 - [Preliminary problem definition](../../docs/PROBLEM_STATEMENT.md) — conditional, hypothesis-led draft; founder-specific input and formal phase authorization remain pending.
 - [Problem-definition records](problem-definition/) — founder intake, pain points, hypotheses, and research questions; no user research is claimed.
 - [Research register](RESEARCH_REGISTER.md), [source register](SOURCE_REGISTER.md), and [experiment register](EXPERIMENT_REGISTER.md) — tracking infrastructure only; no new research or experiment results are claimed.
+- [Personal workflow register](PERSONAL_WORKFLOW_REGISTER.md), [provisional workflow record](SELECTED_WORKFLOW.md), and [manual procedure template](MANUAL_WORKFLOW_PROCEDURE.md) — conditional MNR-002.01 preparation; no personal workflow is confirmed, and W-01 is only a proposed technical demonstration.
 - [MNR-001.05 evidence](../../evidence/001-understand/MNR-001.05/) — documentation preparation, read-only findings, and validation status; founder-specific problem remains unestablished.
 - [MNR-001.02 competition compliance](competition/README.md) — conditional candidate-source baseline, eligibility, timeline, lifecycle, rubric and requirements mapping.
 - [Current competition verification refresh](competition/COMPETITION_VERIFICATION_REFRESH_2026-12-10.md) — GeeksforGeeks candidate page rechecked; exact event/rules remain unverified.
@@ -19,6 +20,8 @@
 - [Handbook requirements register](REQUIREMENTS_REGISTER.md) and [traceability matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — source-preserved FR/NFR IDs, proposed criteria and unimplemented status.
 - [Requirements conflicts](REQUIREMENTS_CONFLICT_REGISTER.md), [assumptions](ASSUMPTIONS_REGISTER.md), and [proposed MVP scope](MVP_SCOPE_BASELINE.md) — open decisions and proposal classifications.
 - [MNR-001.06 evidence](../../evidence/001-understand/MNR-001.06/) — evidence-infrastructure inspection, validation and review record.
+- [MNR-002.01 conditional preparation evidence](../../evidence/001-understand/MNR-002.01/) — repository inspection and local documentation validation; personal workflow remains unconfirmed.
+- [MNR-002.02 conditional measurement protocol](BASELINE_MEASUREMENT_PROTOCOL.md), [baseline report](BASELINE_MEASUREMENT.md), and [evidence](../../evidence/001-understand/MNR-002.02/) — methodology prepared; actual workflow and trials remain pending.
 - [MNR-002.03 target-user analysis](TARGET_USER_ANALYSIS.md), [segment register](USER_SEGMENT_REGISTER.md), [hypothetical personas](USER_PERSONAS.md), [needs matrix](USER_NEEDS_MATRIX.md), and [participant criteria](USER_RESEARCH_PARTICIPANT_CRITERIA.md) — conditional hypotheses only; no user research is claimed.
 - [MNR-002.03 evidence](../../evidence/001-understand/MNR-002.03/) — task-title conflict and local validation are recorded; participant contact was not performed.
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.

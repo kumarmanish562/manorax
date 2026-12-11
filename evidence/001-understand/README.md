@@ -9,6 +9,9 @@
 - [MNR-001.03 conditional problem-definition draft](../../docs/PROBLEM_STATEMENT.md)
 - [MNR-001.05 documentation evidence](MNR-001.05/)
 - [MNR-001.06 evidence-infrastructure evidence](MNR-001.06/)
+- [MNR-002.01 conditional preparation evidence](MNR-002.01/)
+- [Personal workflow register](../../docs/phase-001-understand/PERSONAL_WORKFLOW_REGISTER.md), [provisional workflow](../../docs/phase-001-understand/SELECTED_WORKFLOW.md), and [manual procedure](../../docs/phase-001-understand/MANUAL_WORKFLOW_PROCEDURE.md)
+- [MNR-002.02 conditional measurement evidence](MNR-002.02/), [baseline report](../../docs/phase-001-understand/BASELINE_MEASUREMENT.md), and [measurement protocol](../../docs/phase-001-understand/BASELINE_MEASUREMENT_PROTOCOL.md)
 - [MNR-002.03 conditional target-user evidence](MNR-002.03/), [analysis](../../docs/phase-001-understand/TARGET_USER_ANALYSIS.md), [segments](../../docs/phase-001-understand/USER_SEGMENT_REGISTER.md), [personas](../../docs/phase-001-understand/USER_PERSONAS.md), [needs matrix](../../docs/phase-001-understand/USER_NEEDS_MATRIX.md), and [participant criteria](../../docs/phase-001-understand/USER_RESEARCH_PARTICIPANT_CRITERIA.md)
 - [Research register](../../docs/phase-001-understand/RESEARCH_REGISTER.md), [source register](../../docs/phase-001-understand/SOURCE_REGISTER.md), and [experiment register](../../docs/phase-001-understand/EXPERIMENT_REGISTER.md)
 - [MNR-001.02 handbook and requirements verification](MNR-001.02/INSPECTION_REPORT.md)
@@ -16,5 +19,9 @@
 - [Competition compliance documents](../../docs/phase-001-understand/competition/README.md)
 
 EVD-001-001 and EVD-001-004 record the handover audit and its continuation; EVD-001-002 records the conditional competition source review; EVD-001-003 records conditional problem-definition preparation; EVD-001-007 records MNR-001.05 documentation preparation; EVD-001-008 records MNR-001.06 infrastructure preparation. Records remain subject to owner review as stated in each artifact. No founder experience, user research, measurement, or historical Phase 000 evidence was fabricated or rewritten.
+
+EVD-001-009 records conditional MNR-002.01 preparation. The candidate register, provisional W-01 demonstration record, and procedure template do not confirm personal use or authorize execution. Phase 001 remains PLANNED/NO-GO.
+
+EVD-001-010 records conditional MNR-002.02 preparation. The CSV is header-only; no workflow, trial, measurement, or statistic is established. Phase 001 remains PLANNED/NO-GO.
 
 EVD-001-011 records MNR-002.03 hypothesis preparation from supplied project documents. No external research, interview, participant contact, or demand validation is claimed. HRC-008 preserves the task-title conflict.
