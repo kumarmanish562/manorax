@@ -24,6 +24,10 @@
 - [MNR-002.02 conditional measurement protocol](BASELINE_MEASUREMENT_PROTOCOL.md), [baseline report](BASELINE_MEASUREMENT.md), and [evidence](../../evidence/001-understand/MNR-002.02/) — methodology prepared; actual workflow and trials remain pending.
 - [MNR-002.03 target-user analysis](TARGET_USER_ANALYSIS.md), [segment register](USER_SEGMENT_REGISTER.md), [hypothetical personas](USER_PERSONAS.md), [needs matrix](USER_NEEDS_MATRIX.md), and [participant criteria](USER_RESEARCH_PARTICIPANT_CRITERIA.md) — conditional hypotheses only; no user research is claimed.
 - [MNR-002.03 evidence](../../evidence/001-understand/MNR-002.03/) — task-title conflict and local validation are recorded; participant contact was not performed.
+- [MNR-002.04 conditional research plan](USER_RESEARCH_PLAN.md), [interview guide](USER_INTERVIEW_GUIDE.md), [screening template](USER_RESEARCH_SCREENING_TEMPLATE.md), and [data-handling plan](USER_RESEARCH_DATA_HANDLING.md) — drafts for owner review only; no participant activity is authorized or claimed.
+- [MNR-002.04 optional survey](USER_SURVEY_QUESTIONNAIRE.md), [consent template](PARTICIPANT_CONSENT.md), [blank participant register](PARTICIPANT_REGISTER.md), and [analysis template](USER_RESEARCH_ANALYSIS_TEMPLATE.md) — unapproved preparation artifacts; no participant data or findings are recorded.
+- [Blank interview record template](USER_INTERVIEW_RECORD_TEMPLATE.md) — use only in an approved restricted location; do not store completed participant records in Git.
+- [MNR-002.04 evidence](../../evidence/001-understand/MNR-002.04/) — planning documentation and task-mapping conflict are recorded; Phase 001 remains PLANNED/NO-GO.
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.
 
 ## Authority and limits

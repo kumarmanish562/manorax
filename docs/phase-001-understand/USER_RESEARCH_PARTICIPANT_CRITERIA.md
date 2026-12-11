@@ -1,10 +1,10 @@
 # User Research Participant Criteria
 
-**Status:** Conditional preparation for a later approved study. No recruitment or participant contact is authorized or has occurred.
+**Status:** Conditional preparation for a later owner-approved study. No recruitment, participant contact, screening, or interview has occurred.
 
 ## Purpose and boundary
 
-These proposed criteria may help MNR-002.04 identify people able to describe actual recurring browser tasks and constraints. This is not an interview guide, consent form, recruitment message, or authorization to collect personal information.
+These proposed criteria may help MNR-002.04 identify people able to describe actual recurring browser tasks and constraints. This document is not a consent form, recruitment message, or authorization to collect information. Draft planning instruments are linked from [the conditional research plan](USER_RESEARCH_PLAN.md); they remain unapproved and must not be distributed or used.
 
 ## Proposed inclusion criteria
 
@@ -31,6 +31,6 @@ The task brief suggests an initial 3–5 consenting participants. This is a plan
 
 Before recruitment, MNR-002.04 must approve study purpose, approach, consent, recording, data minimization, anonymized identifiers, retention/deletion, access, withdrawal, and applicable institutional/legal safeguards. No participant contact, interview, recording, or response collection occurred in MNR-002.03.
 
-## Proposed screening topics (not a finalized interview guide)
+## Proposed screening topics
 
-Later screening may establish whether a person has a repeated browser task, when it was last performed, approximate recurrence (self-reported or measured), steps/decisions, failure/recovery, workaround, output verification, and data/action boundaries. Final questions and procedures belong in MNR-002.04 after protocol review.
+The draft [screening template](USER_RESEARCH_SCREENING_TEMPLATE.md) limits screening to whether a person has a repeated browser task, its approximate recurrence, whether they can describe it safely, and willingness to receive a future invitation. The draft [interview guide](USER_INTERVIEW_GUIDE.md) and [data-handling plan](USER_RESEARCH_DATA_HANDLING.md) are for review only. Final questions and procedures require owner approval before any use.
