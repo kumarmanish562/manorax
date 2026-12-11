@@ -4,19 +4,19 @@
 
 | Field | Value |
 |---|---|
-| Status | Conditional draft for owner review; Phase 001 remains PLANNED and not authorized |
-| Task reference | MNR-001.03 as supplied in the owner prompt; original Handbook V3.0 provenance is unverified |
-| Evidence basis | Owner-supplied project objective and repository records; no user research or personal workflow evidence |
-| Last updated | 2026-12-07 |
+| Status | Conditional hypothesis-led draft; founder-specific problem remains incomplete; Phase 001 remains PLANNED/NO-GO |
+| Task reference | MNR-001.05 as supplied in the current owner prompt; conflicting MNR mappings remain unresolved and original Handbook provenance is unverified |
+| Evidence basis | Owner-supplied project objective, repository records, and read-only inspection recorded in EVD-001-007; no personal workflow detail or user research supplied |
+| Last updated | 2026-12-11 |
 | Owner review | Pending |
 
-This document is a provisional problem framing, not a validated market need, approved product requirement, architecture, or claim about the performance of existing automation products. The original Handbook V3.0 and approved Phase 000 handover remain unavailable.
+This document is a provisional problem framing, not a validated market need, approved product requirement, architecture, or claim about the performance of existing automation products. An owner-supplied Handbook V3.0 copy was inspected in a prior task, but its authoritative provenance/completeness and an approved Phase 000 handover remain unverified/unavailable.
 
 ## Executive summary
 
 MANORAX investigates whether people with recurring browser-based work can reduce repeated manual effort while retaining control and verifying that the intended result actually occurred. A related hypothesis is that workflows tied to website structure can require maintenance when that structure changes. The owner-supplied objective proposes local-first recording, structured workflows, deterministic execution, bounded failure handling, controlled repair proposals, and outcome verification. These are planned product capabilities, not evidence that the problem is common or that the proposed approach solves it.
 
-No genuine founder task, manual workflow, frequency, timing, error, workaround, prior automation attempt, or personal motivation was found in the inspected repository. Founder-specific findings are therefore **PENDING OWNER INPUT**. The illustrative workflow and all pain/cause claims below are hypotheses for later validation.
+No genuine founder task, manual workflow, frequency, timing, error, workaround, prior automation attempt, interface-related failure, expected result, or personal motivation was found in the inspected repository or supplied in the owner's latest messages. Founder-specific findings therefore remain **UNKNOWN / OWNER INPUT REQUIRED**. The owner's statement that the task is complete and authorization to improve the documentation do not provide personal-problem evidence. The illustrative workflow and all pain/cause claims below are hypotheses for later validation.
 
 ## Project context
 
@@ -24,7 +24,7 @@ The repository records a proposed local-first browser automation objective: reco
 
 ## Founder problem record
 
-**Current finding: PENDING OWNER INPUT.** The owner has not supplied a specific personal repetitive browser task in the repository materials inspected for this draft. The task brief explicitly cautions against assuming report downloads, educational-resource collection, or another example is personal experience. No such experience is attributed to the owner here. See [Founder Problem Record](phase-001-understand/problem-definition/FOUNDER_PROBLEM_RECORD.md) for the structured intake fields.
+**Current finding: NOT ESTABLISHED — OWNER INPUT REQUIRED.** The owner has not supplied a specific personal repetitive browser task in the repository materials inspected or in the latest messages. The task brief explicitly cautions against assuming report downloads, educational-resource collection, or another example is personal experience. No such experience is attributed to the owner here. See [Founder Problem Record](phase-001-understand/problem-definition/FOUNDER_PROBLEM_RECORD.md) for the structured intake fields.
 
 ## Primary problem definition
 
@@ -116,7 +116,7 @@ Candidate measures for later approved baseline/feasibility work: manual task dur
 | Project objective and proposed user segments | OWNER_REPORTED | Supplied instructions/brief; not independent research |
 | Repository content and absence of founder task in inspected records | OBSERVED (repository inspection) | Limited to inspected workspace files; does not establish what the owner has experienced elsewhere |
 | Recurrence, effort, error opportunities, selector fragility, need for local control, and differentiation | HYPOTHESIS / UNVERIFIED | Requires owner input and later evidence |
-| Personal workflow, its frequency, time, workaround, and outcome | PENDING OWNER INPUT | Not recorded or inferred |
+| Personal workflow, its frequency, time, workaround, observed failures, and outcome | UNKNOWN / OWNER INPUT REQUIRED | Not supplied; not recorded or inferred |
 | Competitive capabilities and comparative limitations | NOT_RESEARCHED | No product comparison conducted |
 | Success metrics | PROPOSED | No baseline or observed result |
 
@@ -125,7 +125,7 @@ Candidate measures for later approved baseline/feasibility work: manual task dur
 - Phase 000 remains formally blocked; Phase 001 entry is NO-GO pending approved handover/owner acceptance.
 - MNR-001.01 and MNR-001.02 are prepared for review, not owner-approved; exact competition rules remain unresolved.
 - The original Handbook V3.0 is unavailable (SET-005); requirements, task provenance, architecture and acceptance criteria cannot be reconciled.
-- The owner has not supplied the personal problem/task details needed for founder discovery; a minimal intake is in the founder record.
+- The owner has not supplied the personal problem/task details needed for founder discovery; the intake explicitly marks each missing field unknown. Documentation authorization does not substitute for this evidence.
 - Detailed task selection and timing remain future work; no timing or interview research was performed.
 - SET-002/003/004/012/015 and inherited dependencies remain open as recorded; this document closes none of them.
 - MNR-002.* and MNR-003.* labels appear only as owner-supplied organizational mappings in the current task brief; repository backlog provenance remains unresolved.
@@ -133,7 +133,7 @@ Candidate measures for later approved baseline/feasibility work: manual task dur
 
 ## Owner review status
 
-**PENDING.** Review the conditional framing, provide a genuine personal browser task only if you choose to share one, and identify any corrections to the proposed problem boundaries or target segments. Formal task completion and Phase 001 entry require the applicable source, handover, and owner-approval gates; this draft does not satisfy or waive them.
+**PENDING.** Review the conditional framing, provide a genuine personal browser task only if you choose to share one, and identify any corrections to the proposed problem boundaries or target segments. The owner authorized documentation implementation on 2026-12-11; this is not review or acceptance of the problem definition. Formal task completion and Phase 001 entry require the applicable source, handover, evidence, and owner-review gates; this draft does not satisfy or waive them.
 
 ### Related records
 
