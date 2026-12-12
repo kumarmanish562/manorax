@@ -16,4 +16,4 @@
 | Validation | See [VALIDATION_REPORT.md](VALIDATION_REPORT.md). Documentation/traceability checks only; no product behavior validated. |
 | Findings | 0/24 preceding tasks fully verified; 6 partial, 14 documented only, 4 evidence missing; 0/12 experiments and 0/70 safety cases run. NO-GO — DEPENDENCY BLOCKED. |
 | Limitations | DEP-001/002/003/004/013 and other blockers open; no personal/user baseline evidence or implementation; live GitHub ref read unavailable; task mapping remains unverified. |
-| Git reference | To be reported after the owner-authorized commit and normal push attempt. No unrelated files are in scope. |
+| Git reference | Commit `7f57e08bb6b3af4c5319f44f1c36093b3dccef91`, pushed normally to `origin/dev`; read-only remote ref check matched. No unrelated files were included. |
