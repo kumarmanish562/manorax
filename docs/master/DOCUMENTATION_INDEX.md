@@ -39,6 +39,8 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Phase 001 MNR-002.07 comparison matrix](../phase-001-understand/COMPETITOR_COMPARISON_MATRIX.md), [scoring methodology](../phase-001-understand/COMPETITOR_SCORING_METHODOLOGY.md), [feature evidence matrix](../phase-001-understand/COMPETITOR_EVIDENCE_MATRIX.md), and [positioning hypotheses](../phase-001-understand/COMPETITIVE_POSITIONING.md) — partial source-based comparison; no numeric ratings or validated market gap claimed.
 - [Phase 001 MNR-002.08 market-gap analysis](../phase-001-understand/MARKET_GAP_ANALYSIS.md) — conditional hypothesis synthesis only; no validated market gap or demand.
 - [MNR-002 handover draft](../phase-001-understand/MNR_002_HANDOVER.md) — not a formal phase exit/next-phase authorization.
+- [MNR-003.01 conditional feasibility plan](../phase-001-understand/TECHNICAL_FEASIBILITY_PLAN.md) and [study](../phase-001-understand/FEASIBILITY_STUDY.md) — no experiment authorized or run; formal Phase 001 remains NO-GO.
+- [MNR-003.02 readiness handover](../phase-001-understand/MNR_003_02_HANDOVER.md) — prepared for later review; next task remains blocked and unstarted.
 - [Phase 001 task evidence](../../evidence/001-understand/README.md) — actual task records and limitations.
 
 ## Codex and collaboration

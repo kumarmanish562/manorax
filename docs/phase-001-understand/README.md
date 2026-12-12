@@ -29,6 +29,7 @@
 - [Blank interview record template](USER_INTERVIEW_RECORD_TEMPLATE.md) — use only in an approved restricted location; do not store completed participant records in Git.
 - [MNR-002.04 evidence](../../evidence/001-understand/MNR-002.04/) — planning documentation and task-mapping conflict are recorded; Phase 001 remains PLANNED/NO-GO.
 - [MNR-002.08 conditional market-gap synthesis](MARKET_GAP_ANALYSIS.md), [opportunity register](OPPORTUNITY_REGISTER.md), [positioning](PRODUCT_POSITIONING.md), [value proposition](VALUE_PROPOSITION.md), [differentiation matrix](DIFFERENTIATION_MATRIX.md), [feasibility inputs](FEASIBILITY_RESEARCH_INPUTS.md), and [MNR-002 handover draft](MNR_002_HANDOVER.md) — no validated user need, market gap, numeric rating or technical feasibility; [EVD-001-016](../../evidence/001-understand/MNR-002.08/EVIDENCE_RECORD.md); Gate B pending.
+- [MNR-003.01 feasibility study](FEASIBILITY_STUDY.md), [technical plan](TECHNICAL_FEASIBILITY_PLAN.md), [experiment plan](TECHNICAL_EXPERIMENT_PLAN.md), [prototype scope](PROTOTYPE_SCOPE.md), [acceptance criteria](PROTOTYPE_ACCEPTANCE_CRITERIA.md), [risk register](TECHNICAL_RISK_REGISTER.md), [technical sources](TECHNICAL_SOURCE_REGISTER.md), and [MNR-003.02 readiness handover](MNR_003_02_HANDOVER.md) — conditional planning only; no experiment or prototype run; [EVD-001-017](../../evidence/001-understand/MNR-003.01/EVIDENCE_RECORD.md); Gate B pending.
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.
 
 ## Authority and limits
