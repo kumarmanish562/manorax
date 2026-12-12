@@ -11,7 +11,26 @@
 | EXP-005 | Does a proposed workflow produce the expected CSV content and structure? | MNR-003.07 (owner-supplied subdivision; unverified) | BLOCKED / NOT_RUN | Approved synthetic fixture, expected data and deterministic output assertions |
 | EXP-006 | Do approved security and negative cases fail safely? | MNR-003.08 (owner-supplied subdivision; unverified) | BLOCKED / NOT_RUN | Approved threat cases and safe local boundary; no real accounts or sensitive data |
 
-## Execution and integrity rules
+## MNR-003.01 task-prompt experiment sequence (proposed aliases)
+
+The newly supplied MNR-003.01 prompt proposes EXP-001–EXP-012 for a different sequence than the six stable local proposal IDs above. No experiment has run, so the new sequence is recorded in [TECHNICAL_EXPERIMENT_PLAN.md](TECHNICAL_EXPERIMENT_PLAN.md) under temporary labels `P-EXP-001`–`P-EXP-012`. HRC-011 records this identifier conflict. Do not relabel or execute either sequence until Gate B owner review reconciles the crosswalk. All prompt-sequence results remain `NOT EXECUTED`.
+
+| Temporary plan label | Prompt-proposed ID | Experiment | Related task |
+|---|---|---|---|
+| P-EXP-001 | EXP-001 | Controlled local fixture | MNR-003.02 |
+| P-EXP-002 | EXP-002 | Browser interaction recording | MNR-003.03 |
+| P-EXP-003 | EXP-003 | Structured workflow generation | MNR-003.04 |
+| P-EXP-004 | EXP-004 | Deterministic browser replay | MNR-003.05 |
+| P-EXP-005 | EXP-005 | Controlled selector failure | MNR-003.06 |
+| P-EXP-006 | EXP-006 | Repair candidate generation | MNR-003.06 |
+| P-EXP-007 | EXP-007 | Human approval enforcement | MNR-003.06 |
+| P-EXP-008 | EXP-008 | Actual CSV outcome verification | MNR-003.07 |
+| P-EXP-009 | EXP-009 | Unsupported action rejection | MNR-003.08 |
+| P-EXP-010 | EXP-010 | Wrong-output rejection | MNR-003.08 |
+| P-EXP-011 | EXP-011 | Verified revision persistence | MNR-003.09 |
+| P-EXP-012 | EXP-012 | Execution without mandatory paid AI | MNR-003.09 |
+
+## Execution and integrity rules (existing register identifiers)
 
 - Allocate the next `EXP-NNN` only when an experiment is explicitly authorized; keep this register's proposal identifiers stable.
 - Before execution, write the hypothesis, environment, procedure, sample/denominator, expected result and stopping conditions. Record actual versions and exact commands/results afterwards.
