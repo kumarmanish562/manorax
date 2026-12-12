@@ -26,6 +26,8 @@
 | PSRC-020 | Owner-supplied MNR-003.03 Browser Recorder Prototype task brief | Attachment inspected 2026-12-12 | Proposed recorder scope, event/privacy requirements, conditional documentation path, acceptance tests and Gate B/C/D process | Owner-supplied task brief; original Handbook mapping unverified; companion Master Approval Messages attachment path was unavailable |
 | PSRC-021 | Owner-supplied MNR-003.04 Structured Workflow Generation task brief | Attachment inspected 2026-12-12 | Proposed workflow contract/mapping, synthetic-only testing condition, acceptance criteria and conditional documentation path | Owner-supplied task brief; original Handbook mapping unverified |
 | PSRC-022 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.04) | Attachment inspected 2026-12-12 | Reusable execution authorization for safe/unblocked work and separate Git gates | Does not override mandatory phase restrictions or resolve DEP-001/002 |
+| PSRC-023 | Owner-supplied MNR-003.05 Playwright Execution Prototype task brief | Attachment inspected 2026-12-12 | Proposed executor actions, isolation/runtime policy, downloads, tests, conditional documentation path and Gate B/C/D rules | Owner-supplied task brief; original Handbook mapping unverified |
+| PSRC-024 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.05) | Attachment inspected 2026-12-12 | Reusable safe/unblocked task authorization and separate Git approval boundaries | Does not override mandatory phase restrictions or resolve DEP-001/002 |
 
 ## Register rules
 

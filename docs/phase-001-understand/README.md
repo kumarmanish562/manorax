@@ -33,6 +33,7 @@
 - [MNR-003.02 local demo specification](LOCAL_DEMO_ENVIRONMENT.md) and [test plan](LOCAL_DEMO_TEST_PLAN.md) — conditional preparation only; fixture code and tests are blocked by Phase 001 PLANNED/NO-GO; [EVD-001-018](../../evidence/001-understand/MNR-003.02/EVIDENCE_RECORD.md); Gate B pending.
 - [MNR-003.03 recorder specification](BROWSER_RECORDER_SPECIFICATION.md), [raw event contract](BROWSER_RECORDER_EVENT_CONTRACT.md), and [test plan](BROWSER_RECORDER_TEST_PLAN.md) — conditional documentation only; extension implementation and browser validation are blocked; [EVD-001-019](../../evidence/001-understand/MNR-003.03/EVIDENCE_RECORD.md).
 - [MNR-003.04 workflow-generation plan](STRUCTURED_WORKFLOW_GENERATION.md), [schema specification](WORKFLOW_SCHEMA_SPECIFICATION.md), and [test plan](WORKFLOW_GENERATION_TEST_PLAN.md) — conditional documentation only; generator implementation is blocked and HRC-012 preserves the unresolved input-contract mismatch; [EVD-001-020](../../evidence/001-understand/MNR-003.04/EVIDENCE_RECORD.md).
+- [MNR-003.05 Playwright engine specification](PLAYWRIGHT_EXECUTION_PROTOTYPE.md) and [test plan](PLAYWRIGHT_EXECUTION_TEST_PLAN.md) — conditional documentation only; executor implementation is blocked and HRC-012/013 remain open; [EVD-001-021](../../evidence/001-understand/MNR-003.05/EVIDENCE_RECORD.md).
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.
 
 ## Authority and limits
