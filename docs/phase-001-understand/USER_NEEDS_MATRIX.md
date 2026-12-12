@@ -1,6 +1,6 @@
 # Proposed User Needs Matrix
 
-**Status:** Needs are hypotheses mapped to proposed capabilities; not validated requirements.
+**Status:** Needs are hypotheses mapped to proposed capabilities; not validated requirements. No participant responses were supplied for MNR-002.05, so none of these rows is supported by user-research evidence.
 
 | Need ID | Proposed need (hypothesis) | Candidate segments | Proposed capability / scope relation | Validation question | Evidence status |
 |---|---|---|---|---|---|
