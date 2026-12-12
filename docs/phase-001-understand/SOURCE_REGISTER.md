@@ -24,6 +24,8 @@
 | PSRC-018 | Owner-supplied MNR-003.02 Controlled Local Demo Environment brief | Attachment inspected 2026-12-12 | Conditional fixture specification scope, supplied synthetic rows, task acceptance details and fallback if formal phase restrictions prohibit code | Owner-supplied task brief; mapping to original handbook task remains unverified |
 | PSRC-019 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.02) | Attachment inspected 2026-12-12 | Authorization context and approval boundaries | Does not override formal Phase 001 NO-GO or authorize Git operations |
 | PSRC-020 | Owner-supplied MNR-003.03 Browser Recorder Prototype task brief | Attachment inspected 2026-12-12 | Proposed recorder scope, event/privacy requirements, conditional documentation path, acceptance tests and Gate B/C/D process | Owner-supplied task brief; original Handbook mapping unverified; companion Master Approval Messages attachment path was unavailable |
+| PSRC-021 | Owner-supplied MNR-003.04 Structured Workflow Generation task brief | Attachment inspected 2026-12-12 | Proposed workflow contract/mapping, synthetic-only testing condition, acceptance criteria and conditional documentation path | Owner-supplied task brief; original Handbook mapping unverified |
+| PSRC-022 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.04) | Attachment inspected 2026-12-12 | Reusable execution authorization for safe/unblocked work and separate Git gates | Does not override mandatory phase restrictions or resolve DEP-001/002 |
 
 ## Register rules
 

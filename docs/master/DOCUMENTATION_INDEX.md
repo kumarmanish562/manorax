@@ -43,6 +43,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [MNR-003.02 readiness handover](../phase-001-understand/MNR_003_02_HANDOVER.md) — prepared for later review; next task remains blocked and unstarted.
 - [MNR-003.02 local demo environment specification](../phase-001-understand/LOCAL_DEMO_ENVIRONMENT.md) and [test plan](../phase-001-understand/LOCAL_DEMO_TEST_PLAN.md) — conditional documentation; executable fixture implementation is blocked by Phase 001 NO-GO.
 - [MNR-003.03 browser recorder specification](../phase-001-understand/BROWSER_RECORDER_SPECIFICATION.md), [event contract](../phase-001-understand/BROWSER_RECORDER_EVENT_CONTRACT.md), and [test plan](../phase-001-understand/BROWSER_RECORDER_TEST_PLAN.md) — conditional documentation; implementation and browser validation are blocked by Phase 001 NO-GO and absent fixture.
+- [MNR-003.04 structured workflow generation plan](../phase-001-understand/STRUCTURED_WORKFLOW_GENERATION.md), [schema specification](../phase-001-understand/WORKFLOW_SCHEMA_SPECIFICATION.md), and [test plan](../phase-001-understand/WORKFLOW_GENERATION_TEST_PLAN.md) — conditional documentation; implementation is blocked by Phase 001 NO-GO, absent Recorder input and HRC-012.
 - [Phase 001 task evidence](../../evidence/001-understand/README.md) — actual task records and limitations.
 
 ## Codex and collaboration

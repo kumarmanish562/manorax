@@ -64,3 +64,5 @@ MNR-003.01 / EVD-001-017 (2026-12-12): actual model identifier and reasoning eff
 MNR-003.02 / EVD-001-018 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/phase-gate inspection, specification drafting and local documentation checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.02/EVIDENCE_RECORD.md`.
 
 MNR-003.03 / EVD-001-019 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/gate inspection, privacy-limited event contract design, documentation and local checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.03/EVIDENCE_RECORD.md`.
+
+MNR-003.04 / EVD-001-020 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/gate inspection, transformation/schema design, documentation and local checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.04/EVIDENCE_RECORD.md`.
