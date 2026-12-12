@@ -36,6 +36,7 @@
 - [MNR-003.05 Playwright engine specification](PLAYWRIGHT_EXECUTION_PROTOTYPE.md) and [test plan](PLAYWRIGHT_EXECUTION_TEST_PLAN.md) — conditional documentation only; executor implementation is blocked and HRC-012/013 remain open; [EVD-001-021](../../evidence/001-understand/MNR-003.05/EVIDENCE_RECORD.md).
 - [MNR-003.06 controlled repair specification](CONTROLLED_REPAIR_PROTOTYPE.md) and [test plan](CONTROLLED_REPAIR_TEST_PLAN.md) — conditional documentation only; no baseline/failure exists, and HRC-011–015 remain open; [EVD-001-022](../../evidence/001-understand/MNR-003.06/EVIDENCE_RECORD.md).
 - [MNR-003.07 CSV verification plan](CSV_OUTCOME_VERIFICATION.md), [contract](CSV_VERIFICATION_CONTRACT.md), and [test plan](CSV_OUTCOME_VERIFICATION_TEST_PLAN.md) — conditional documentation only; actual artifacts/oracle and executor evidence are absent; [EVD-001-023](../../evidence/001-understand/MNR-003.07/EVIDENCE_RECORD.md).
+- [MNR-003.08 negative testing plan](NEGATIVE_TESTING_PLAN.md), [security matrix](SECURITY_TEST_MATRIX.md), [safety report](SAFETY_VALIDATION_REPORT.md), [defect register](DEFECT_REGISTER.md), and [regression report](REGRESSION_TEST_REPORT.md) — all 70 cases NOT RUN; conditional preparation only; [EVD-001-024](../../evidence/001-understand/MNR-003.08/EVIDENCE_RECORD.md).
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.
 
 ## Authority and limits

@@ -32,6 +32,8 @@
 | PSRC-026 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.06) | Attachment inspected 2026-12-12 | Safe/unblocked task authorization and separate implementation/application-level approval and Git gates | Does not override formal phase restrictions or authorize a specific repair proposal |
 | PSRC-027 | Owner-supplied MNR-003.07 CSV Outcome Verification task brief | Attachment inspected 2026-12-12 | Proposed artifact identity, strict CSV/oracle comparison, result lifecycle, integration boundaries, conditional documentation path and test cases | Owner-supplied task brief; original Handbook mapping unverified |
 | PSRC-028 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.07) | Attachment inspected 2026-12-12 | Safe/unblocked work authorization and separate Git gates | Does not override mandatory phase restrictions or resolve dependencies |
+| PSRC-029 | Owner-supplied MNR-003.08 Negative Testing and Safety Validation task brief | Attachment inspected 2026-12-12 | 70 NTV cases, TH-001–010, severity/regression/E2E criteria, conditional preparation path and approval gates | Owner-supplied task brief; original Handbook mapping unverified |
+| PSRC-030 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.08) | Attachment inspected 2026-12-12 | Safe/unblocked task authorization and separate Git gates | Does not override Phase 001 restrictions or authorize external/destructive tests |
 
 ## Register rules
 
