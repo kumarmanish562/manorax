@@ -1,6 +1,6 @@
 # MNR-003.02 Readiness Handover
 
-**Status: PREPARED FOR REVIEW; NOT AUTHORIZED TO START.** This is a task-level readiness note, not a phase handover or permission to build the local fixture.
+**Status: CONDITIONAL FIXTURE SPECIFICATION PREPARED — IMPLEMENTATION BLOCKED.** MNR-003.02 has been assigned and conditional documentation is authorized. Formal Phase 001 remains PLANNED/NO-GO; this is not permission to create or run the fixture or a phase handover.
 
 ## Proposed next task
 
@@ -14,6 +14,8 @@ MNR-003.02 — Controlled Local Demo Environment, as named in the supplied MNR-0
 - [Acceptance and stop conditions](PROTOTYPE_ACCEPTANCE_CRITERIA.md)
 - [Risk register](TECHNICAL_RISK_REGISTER.md)
 - [Official technical sources](TECHNICAL_SOURCE_REGISTER.md)
+- [MNR-003.02 local fixture specification](LOCAL_DEMO_ENVIRONMENT.md)
+- [MNR-003.02 test plan](LOCAL_DEMO_TEST_PLAN.md)
 
 ## Readiness blockers
 
@@ -22,6 +24,8 @@ MNR-003.02 — Controlled Local Demo Environment, as named in the supplied MNR-0
 3. Playwright, Pydantic and pytest are absent from the inspected Python environment. No dependency installation is authorized by MNR-003.01.
 4. Bare task-prompt EXP IDs conflict with existing stable proposed EXP IDs (HRC-011); owner Gate B review should reconcile them before experiment records are created.
 5. The original Handbook/backlog mapping and conditional MNR-002 handover are not accepted as formal Phase 001 inputs.
+
+At current MNR-003.02 review, the repository also contains no `prototypes/` directory or fixture implementation. Port 8765 had no listener at the read-only check; this does not authorize starting a server. The fixture specification and test cases are permitted conditional preparation, not a working environment.
 
 ## Entry conditions for a future separately assigned task
 

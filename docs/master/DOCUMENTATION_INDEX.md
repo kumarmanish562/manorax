@@ -41,6 +41,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [MNR-002 handover draft](../phase-001-understand/MNR_002_HANDOVER.md) — not a formal phase exit/next-phase authorization.
 - [MNR-003.01 conditional feasibility plan](../phase-001-understand/TECHNICAL_FEASIBILITY_PLAN.md) and [study](../phase-001-understand/FEASIBILITY_STUDY.md) — no experiment authorized or run; formal Phase 001 remains NO-GO.
 - [MNR-003.02 readiness handover](../phase-001-understand/MNR_003_02_HANDOVER.md) — prepared for later review; next task remains blocked and unstarted.
+- [MNR-003.02 local demo environment specification](../phase-001-understand/LOCAL_DEMO_ENVIRONMENT.md) and [test plan](../phase-001-understand/LOCAL_DEMO_TEST_PLAN.md) — conditional documentation; executable fixture implementation is blocked by Phase 001 NO-GO.
 - [Phase 001 task evidence](../../evidence/001-understand/README.md) — actual task records and limitations.
 
 ## Codex and collaboration

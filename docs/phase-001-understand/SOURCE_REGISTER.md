@@ -21,6 +21,8 @@
 | PSRC-015 | Owner-supplied Master Approval Messages (re-supplied with MNR-002.08) | Owner-provided attachment; inspected 2026-12-12 | Routine implementation authorization and human review/Git approval workflow | Does not constitute Gate B acceptance or Git commit/push authorization for this task |
 | PSRC-016 | Owner-supplied MNR-003.01 Technical Feasibility Planning brief | Owner-provided attachment; inspected 2026-12-12 | Proposed experimental scope, fixture/workflow, 12 prompt experiment IDs, candidate stack, acceptance thresholds and Gate B process | Planning instructions and proposals only; does not establish approved architecture, experiment execution or formal Phase 001 entry |
 | PSRC-017 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.01) | Owner-provided attachment; inspected 2026-12-12 | Routine task authorization rules and separate Git/phase gates | Does not itself authorize Git operations or bypass DEP-001/002 |
+| PSRC-018 | Owner-supplied MNR-003.02 Controlled Local Demo Environment brief | Attachment inspected 2026-12-12 | Conditional fixture specification scope, supplied synthetic rows, task acceptance details and fallback if formal phase restrictions prohibit code | Owner-supplied task brief; mapping to original handbook task remains unverified |
+| PSRC-019 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.02) | Attachment inspected 2026-12-12 | Authorization context and approval boundaries | Does not override formal Phase 001 NO-GO or authorize Git operations |
 
 ## Register rules
 
