@@ -13,6 +13,8 @@
 | PSRC-007 | Owner-supplied Master Approval Messages | Owner-provided attachment; inspected 2026-12-12 | Reusable execution authorization and human review/commit/push gates | Instruction source only; does not resolve DEP-001/002, HRC-008/HRC-009, or authorize participant contact |
 | PSRC-008 | Owner-supplied MNR-002.05 Actual User Research Analysis brief | Owner-provided attachment; inspected 2026-12-12 | Analysis scope, required outputs, illustrative participant slots, evidence categories, and owner-provided response workflow | Instruction source only; no participant responses accompanied this task; illustrative slots are not participants; original Handbook/backlog mapping remains unverified |
 | PSRC-009 | Owner-supplied Master Approval Messages (re-supplied with MNR-002.05) | Owner-provided attachment; inspected 2026-12-12 | Reusable authorization and review gate reference | Instruction source only; prior task-specific approvals do not establish participant data, close DEP-001/002, or authorize phase progression |
+| PSRC-010 | Owner-supplied MNR-002.06 Competitor Research brief | Owner-provided attachment; inspected 2026-12-12 | Scope, seven-product shortlist, source standards, status vocabulary, required artifacts and approval gates | Instruction source only; does not resolve original Handbook/backlog mapping or authorize phase progression |
+| PSRC-011 | Owner-supplied Master Approval Messages (re-supplied with MNR-002.06) | Owner-provided attachment; inspected 2026-12-12 | Reusable authorization and review gate reference | Instruction source only; does not replace task-specific gates for commit/push or resolve DEP-001/002 |
 
 ## Register rules
 
