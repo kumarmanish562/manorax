@@ -17,6 +17,8 @@
 | PSRC-011 | Owner-supplied Master Approval Messages (re-supplied with MNR-002.06) | Owner-provided attachment; inspected 2026-12-12 | Reusable authorization and review gate reference | Instruction source only; does not replace task-specific gates for commit/push or resolve DEP-001/002 |
 | PSRC-012 | Owner-supplied MNR-002.07 Competitor Comparison Matrix brief | Owner-provided attachment; inspected 2026-12-12 | Required competitors, proposed dimensions/weights, status codes, scoring rules, source requirements, outputs, validation and human gates | Task instruction only; proposed evaluation weights, original Handbook/backlog mapping and phase entry remain unverified |
 | PSRC-013 | Owner-supplied Master Approval Messages (re-supplied with MNR-002.07) | Owner-provided attachment; inspected 2026-12-12 | Reusable execution authorization and Gate B/C/D descriptions | Instruction source only; does not waive phase blockers or task-specific commit/push approvals |
+| PSRC-014 | Owner-supplied MNR-002.08 Market Gap Analysis brief | Owner-provided attachment; inspected 2026-12-12 | Scope, nine candidate opportunities, proposed evaluation weights, expected artifacts, feasibility questions, and Gate B requirements | Task instruction and hypotheses only; does not establish user demand, approved requirements, original Handbook mapping or phase progression |
+| PSRC-015 | Owner-supplied Master Approval Messages (re-supplied with MNR-002.08) | Owner-provided attachment; inspected 2026-12-12 | Routine implementation authorization and human review/Git approval workflow | Does not constitute Gate B acceptance or Git commit/push authorization for this task |
 
 ## Register rules
 

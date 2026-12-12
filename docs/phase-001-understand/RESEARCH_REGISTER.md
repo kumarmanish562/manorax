@@ -1,6 +1,6 @@
 # Phase 001 Research Register
 
-**Status: Infrastructure prepared; research not started.** Phase 001 remains PLANNED/NO-GO. Rows below track owner-supplied research questions and task proposals; they are not findings, approvals, or evidence that an activity occurred. MNR subdivision provenance remains unresolved in `REQUIREMENTS_CONFLICT_REGISTER.md` and the master backlog register.
+**Status: Research infrastructure prepared; individual activity statuses are recorded per row.** Phase 001 remains PLANNED/NO-GO. Rows below track owner-supplied research questions and task proposals; they are not findings, approvals, or evidence that an activity occurred. MNR subdivision provenance remains unresolved in `REQUIREMENTS_CONFLICT_REGISTER.md` and the master backlog register.
 
 | Research ID | Question / activity | Method and template | Evidence | Status | Gate / limitation |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | RES-006 | Synthesize supported observations into a traceable finding | [MNR-002.05 report](USER_RESEARCH.md), [analysis status](USER_RESEARCH_ANALYSIS.md), and [findings register](USER_RESEARCH_FINDINGS.md) using the analysis template | [EVD-001-013](../../evidence/001-understand/MNR-002.05/EVIDENCE_RECORD.md) | ANALYSIS NOT STARTED; PENDING OWNER RESPONSE DATA | No anonymized responses supplied; no finding, statistic, or hypothesis evaluation available; DEP-001/002 and Phase 001 entry remain open |
 | RES-007 | Prepare preliminary target-user segment, persona, and needs hypotheses from supplied project scope | Conditional document analysis; `TARGET_USER_ANALYSIS.md`, `USER_SEGMENT_REGISTER.md`, `USER_PERSONAS.md`, `USER_NEEDS_MATRIX.md` | [EVD-001-011](../../evidence/001-understand/MNR-002.03/EVIDENCE_RECORD.md) | CONDITIONAL HYPOTHESIS DOCUMENTATION PREPARED; NOT VALIDATED | Based on owner-supplied brief and repository documents only; no external research, interviews, market data, or demand validation |
 | RES-008 | Compare documented capabilities of selected automation products across standardized weighted criteria | Public-source synthesis; `COMPETITOR_COMPARISON_MATRIX.md`, `COMPETITOR_SCORING_METHODOLOGY.md`, `COMPETITOR_EVIDENCE_MATRIX.md`, CSV | [EVD-001-015](../../evidence/001-understand/MNR-002.07/EVIDENCE_RECORD.md) | PARTIAL SOURCE-BASED COMPARISON; HUMAN REVIEW PENDING | No numeric ratings: no independent comparative trials; source-document coverage is not behavior/quality score; user problem/baseline and DEP-001/002 remain unresolved |
+| RES-009 | Synthesize whether existing evidence supports a Manorax opportunity and define evidence needed next | Conditional synthesis; `MARKET_GAP_ANALYSIS.md`, `OPPORTUNITY_REGISTER.md`, `DIFFERENTIATION_MATRIX.md`, `FEASIBILITY_RESEARCH_INPUTS.md` | [EVD-001-016](../../evidence/001-understand/MNR-002.08/EVIDENCE_RECORD.md) | HYPOTHESIS SYNTHESIS PREPARED; NO VALIDATED GAP; GATE B PENDING | No personal/user/baseline evidence or feasibility results; no ratings; DEP-001/002/013 and Phase 001 NO-GO remain open |
 
 ## Use and status rules
 
