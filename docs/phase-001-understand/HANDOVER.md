@@ -106,7 +106,7 @@ MNR-003.11's evidence record is EVD-001-027. MNR-003.12 is EVD-001-028. Central 
 
 ## 16. Git traceability
 
-At handover inspection: branch `dev`, HEAD `ab63c80fe0df21b45083903e4dd86d410ec5b4ce`; worktree clean before MNR-003.12 changes. The MNR-003.11 audit commits are `7f57e08bb6b3af4c5319f44f1c36093b3dccef91` and `ab63c80fe0df21b45083903e4dd86d410ec5b4ce`, pushed to `origin/dev` with a matching remote readback. See [Git traceability audit](GIT_TRACEABILITY_AUDIT.md). Repository visibility/account ownership is not inferred. MNR-003.12 changes are uncommitted and unstaged; the task brief prohibits Git writes.
+At handover inspection: branch `dev`, HEAD `ab63c80fe0df21b45083903e4dd86d410ec5b4ce`; worktree clean before MNR-003.12 changes. The MNR-003.11 audit commits are `7f57e08bb6b3af4c5319f44f1c36093b3dccef91` and `ab63c80fe0df21b45083903e4dd86d410ec5b4ce`, pushed to `origin/dev` with a matching remote readback. After this handover was prepared, the owner separately authorized commit/push: MNR-003.12 commit `86e10a5a43e44f909378b5fc7f280b9709b97047` was pushed to `origin/dev` and read back equal to local HEAD. See [Git traceability audit](GIT_TRACEABILITY_AUDIT.md). Repository visibility/account ownership is not inferred. Gate B review remains pending.
 
 ## 17. Audit and closure recommendation
 

@@ -19,7 +19,7 @@
 | Closure recommendation | NO-GO — DEPENDENCY BLOCKED (evidence incomplete also) |
 | Formal owner decision | Phase closure/progression decision not provided |
 | Authorization scope | Current MNR-003.12 documentation only; no Phase 002 execution authorization |
-| Git references | MNR-003.11 commits `7f57e08…`, `ab63c80…` pushed to `origin/dev`; current MNR-003.12 files uncommitted/unstaged |
+| Git references | MNR-003.11 commits `7f57e08…`, `ab63c80…` and MNR-003.12 commit `86e10a5a43e44f909378b5fc7f280b9709b97047` pushed to `origin/dev`; remote readback matched local HEAD |
 
 ## Decision
 

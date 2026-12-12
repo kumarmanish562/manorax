@@ -21,7 +21,7 @@ This is an inventory for a possible future Plan phase, not a Phase 002 work plan
 | Available developer capacity | No verified capacity record found | UNKNOWN / owner input needed | Owner confirms capacity before any estimates/schedule |
 | Competition calendar/rules | `competition/` and SET-012 records | Unverified exact event edition, dates, rules (DEP-003) | Obtain official packet and verify dates/time zones/deliverables |
 | Evidence and Codex conventions | `docs/master/CODEX_EVIDENCE_POLICY.md`; `evidence/` | Available, with historic gaps | Record actual settings, work and validations contemporaneously |
-| Repository conventions | `AGENTS.md`, `CONTRIBUTING.md`, engineering/documentation standards | Available, subject to source reconciliation | Follow scope and approval gates; no Git write until separately authorized |
+| Repository conventions | `AGENTS.md`, `CONTRIBUTING.md`, engineering/documentation standards | Available, subject to source reconciliation | Follow scope and approval gates; the MNR-003.12 handover commit/push was separately owner-authorized; future Git work still requires its own authorization |
 | Phase audit / corrective actions | MNR-003.11 reports; audit findings/action registers | Audit accepted; mandatory findings remain open | Resolve blockers; re-audit before formal closure |
 | Formal Phase 002 authorization | `PHASE_TRANSITION_RECORD.md` | NOT GRANTED | Separate explicit owner decision after criteria satisfied |
 

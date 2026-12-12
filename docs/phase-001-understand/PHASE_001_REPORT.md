@@ -52,7 +52,7 @@ Phase 000 remains **BLOCKED**. `PHASE_000_BLOCKER_REGISTER.md` retains BLK-01 th
 
 MNR-003.11 (EVD-001-027) was accepted at Gate B and published in commits `7f57e08bb6b3af4c5319f44f1c36093b3dccef91` and `ab63c80fe0df21b45083903e4dd86d410ec5b4ce` on `origin/dev`. Its audit record classifies the preceding 24 tasks and recommends NO-GO. This handover task currently uses the Codex runtime model family GPT-6; reasoning effort is not exposed. No past session/settings are reconstructed.
 
-At handover inspection, local branch `dev` and HEAD are `ab63c80fe0df21b45083903e4dd86d410ec5b4ce`; earlier MNR task commit references are listed in the CSV/records. The last MNR-003.11 publication check verified `origin/dev` equal to that SHA. This is repository ref evidence only and does not prove repository visibility or account identity. Current MNR-003.12 changes are uncommitted and unstaged. This task brief prohibits staging, committing and pushing.
+At handover inspection, local branch `dev` and HEAD were `ab63c80fe0df21b45083903e4dd86d410ec5b4ce`; the last MNR-003.11 publication check verified `origin/dev` equal to that SHA. Following a separate owner instruction to commit and push, MNR-003.12 was committed as `86e10a5a43e44f909378b5fc7f280b9709b97047` and pushed to `origin/dev`; remote readback matched local HEAD. This is repository ref evidence only and does not prove repository visibility or account identity. Gate B review of the handover remains pending.
 
 ## Closure and transition recommendation
 

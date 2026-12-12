@@ -6,4 +6,4 @@
 
 **Restrictions:** do not begin Phase 002, implement production features, change approved requirements, fabricate evidence, or stage/commit/push. Preserve mandatory dependencies and leave formal phase closure/progression authorization pending. A handover may be prepared conditionally while the phase remains NO-GO.
 
-**Authority limit:** task IDs/titles are owner-supplied labels. Original Handbook/backlog provenance and some acceptance mappings remain unverified (DEP-001/013; HRC-001, HRC-008–017). Generic approval examples attached with the task are not treated as approval for Phase 002 progression or Git writes.
+**Authority limit:** task IDs/titles are owner-supplied labels. Original Handbook/backlog provenance and some acceptance mappings remain unverified (DEP-001/013; HRC-001, HRC-008–017). Generic approval examples attached with the task were not treated as approval for Phase 002 progression or Git writes. A later explicit owner instruction authorized commit/push for this handover only; Phase 002 remains unauthorized.
