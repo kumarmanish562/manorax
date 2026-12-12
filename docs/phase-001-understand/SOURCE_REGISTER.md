@@ -9,6 +9,8 @@
 | PSRC-003 | `problem-definition/RESEARCH_QUESTIONS.md` | Repository research-planning record | Inspected 2026-12-11 | Research question inventory and proposed methods | Questions are proposals; no corresponding studies are claimed as run |
 | PSRC-004 | `docs/phase-001-understand/HANDBOOK_VERIFICATION.md` | Repository verification report referencing an owner-supplied PDF inspected in an earlier task | Inspected 2026-12-11; source report dated 2026-12-10 | Source review status and requirements provenance limits | This task inspected the repository report, not the external PDF; authority/completeness and owner approval remain pending |
 | PSRC-005 | `docs/phase-001-understand/competition/SOURCE_REGISTER.md` | Existing repository competition-source record | Inspected 2026-12-11 | Competition source provenance and open rulebook gap | Candidate public program evidence only; exact owner event/edition rules remain unverified |
+| PSRC-006 | Owner-supplied MNR-002.04 User Research Preparation task brief | Owner-provided attachment; inspected 2026-12-12 | Scope, expected planning artifacts, proposed hypotheses/sample/session, approval gates, and handover title | Instruction source only; original Handbook/backlog authority remains unverified; no participant activity or study permission inferred |
+| PSRC-007 | Owner-supplied Master Approval Messages | Owner-provided attachment; inspected 2026-12-12 | Reusable execution authorization and human review/commit/push gates | Instruction source only; does not resolve DEP-001/002, HRC-008/HRC-009, or authorize participant contact |
 
 ## Register rules
 

@@ -13,6 +13,8 @@
 - [Personal workflow register](../../docs/phase-001-understand/PERSONAL_WORKFLOW_REGISTER.md), [provisional workflow](../../docs/phase-001-understand/SELECTED_WORKFLOW.md), and [manual procedure](../../docs/phase-001-understand/MANUAL_WORKFLOW_PROCEDURE.md)
 - [MNR-002.02 conditional measurement evidence](MNR-002.02/), [baseline report](../../docs/phase-001-understand/BASELINE_MEASUREMENT.md), and [measurement protocol](../../docs/phase-001-understand/BASELINE_MEASUREMENT_PROTOCOL.md)
 - [MNR-002.03 conditional target-user evidence](MNR-002.03/), [analysis](../../docs/phase-001-understand/TARGET_USER_ANALYSIS.md), [segments](../../docs/phase-001-understand/USER_SEGMENT_REGISTER.md), [personas](../../docs/phase-001-understand/USER_PERSONAS.md), [needs matrix](../../docs/phase-001-understand/USER_NEEDS_MATRIX.md), and [participant criteria](../../docs/phase-001-understand/USER_RESEARCH_PARTICIPANT_CRITERIA.md)
+- [MNR-002.04 research preparation evidence](MNR-002.04/), [plan](../../docs/phase-001-understand/USER_RESEARCH_PLAN.md), [interview guide](../../docs/phase-001-understand/USER_INTERVIEW_GUIDE.md), [survey](../../docs/phase-001-understand/USER_SURVEY_QUESTIONNAIRE.md), [consent](../../docs/phase-001-understand/PARTICIPANT_CONSENT.md), [participant register](../../docs/phase-001-understand/PARTICIPANT_REGISTER.md), and [analysis template](../../docs/phase-001-understand/USER_RESEARCH_ANALYSIS_TEMPLATE.md)
+- [Blank interview record template](../../docs/phase-001-understand/USER_INTERVIEW_RECORD_TEMPLATE.md) — completed records must remain in approved restricted storage, outside Git.
 - [Research register](../../docs/phase-001-understand/RESEARCH_REGISTER.md), [source register](../../docs/phase-001-understand/SOURCE_REGISTER.md), and [experiment register](../../docs/phase-001-understand/EXPERIMENT_REGISTER.md)
 - [MNR-001.02 handbook and requirements verification](MNR-001.02/INSPECTION_REPORT.md)
 - [MNR-001.03 competition source verification](MNR-001.03/SOURCE_VERIFICATION_REPORT.md) — latest owner prompt mapping; earlier MNR-001.03 problem-definition evidence remains preserved.
@@ -25,3 +27,5 @@ EVD-001-009 records conditional MNR-002.01 preparation. The candidate register, 
 EVD-001-010 records conditional MNR-002.02 preparation. The CSV is header-only; no workflow, trial, measurement, or statistic is established. Phase 001 remains PLANNED/NO-GO.
 
 EVD-001-011 records MNR-002.03 hypothesis preparation from supplied project documents. No external research, interview, participant contact, or demand validation is claimed. HRC-008 preserves the task-title conflict.
+
+EVD-001-012 records conditional MNR-002.04 planning documents based on the latest owner task label. The interview guide and handling plan are unapproved drafts; no recruitment, screening, participant contact, interview, or data collection occurred. HRC-008 preserves the MNR-002.04 title conflict; HRC-009 preserves the conflicting MNR-002.05 handover title.
