@@ -37,3 +37,7 @@ The newly supplied MNR-003.01 prompt proposes EXP-001–EXP-012 for a different 
 - Preserve failed, partial, ambiguous and not-run outcomes. Do not retrofit expected results after observing an outcome.
 - Link the record to the task, related requirement (if approved), evidence ID and genuine commit SHA or `NONE`.
 - `evidence/templates/TECHNICAL_EXPERIMENT.md` is blank guidance, not an experiment record. MNR-001.06 itself ran no technical experiment.
+
+## MNR-003.09 reconciliation
+
+The task-prompt sequence P-EXP-001–012 was reconciled against repository artifacts in [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md). All are NOT RUN; P-EXP-011 and P-EXP-012 are blocked by absent implementations and current formal phase restrictions. This does not resolve HRC-011 or authorize experiments. The preconditions for P-EXP-011 are documented in [VERIFIED_REVISION_EXPERIMENT.md](VERIFIED_REVISION_EXPERIMENT.md); P-EXP-012 remains specified only in [the technical experiment plan](TECHNICAL_EXPERIMENT_PLAN.md). Existing proposal EXP-001–006 IDs remain unchanged.

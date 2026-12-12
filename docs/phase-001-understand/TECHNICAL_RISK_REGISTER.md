@@ -20,5 +20,8 @@
 | TR-014 | Scope expands to production architecture during feasibility work. | Medium / High | Isolated prototype path, no production app integration, explicit exclusions and change approval. | Planning boundary documented. |
 | TR-015 | Task-supplied EXP identifiers collide with repository proposal IDs. | High / Medium | Preserve current register IDs; record HRC-011; use temporary task-specific labels until owner Gate B resolves crosswalk. | OPEN. |
 | TR-016 | Short or unknown competition timeline makes feasibility plan infeasible. | Unknown / High | Verify applicable official deadline and re-estimate after prerequisites. 34-hour figure is only prompt estimate. | Unknown; SET-012 open. |
+| TR-017 | Specifications may be mistaken for demonstrated technical capability, leading to premature architecture or phase decisions. | Medium / High | Keep evidence classes distinct; require traceable executed experiments, actual results, and human review before feasibility claims or phase progression. | OPEN; MNR-003.09 found no implementation or experiment evidence; P-EXP-001–012 NOT RUN. |
 
 Risk ratings are not a security assessment or quantitative FMEA. Any critical safety failure during a future experiment is an immediate stop condition.
+
+MNR-003.09 review (2026-12-12): TR-001–TR-016 remain open/unverified; no control was validated and no likelihood/impact score was recalculated. TR-017 records the evidence/claim gap. This update is not a security conclusion.

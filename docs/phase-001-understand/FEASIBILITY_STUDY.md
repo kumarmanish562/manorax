@@ -34,3 +34,7 @@ The OS identity mismatch and denied WSL status block a support determination for
 ## Further evidence required
 
 Resolve the verified source baseline and formal phase gate; establish an approved supported environment; create an isolated fixture only in an authorized next task; specify a fixed synthetic oracle; then run the pre-registered positive and negative experiments with actual software versions and evidence. Record failed and not-run outcomes as well as passes.
+
+## MNR-003.09 consolidation
+
+The MNR-003.09 review found no execution evidence in the reviewed MNR-003.02–003.08 artifacts. The prompt-sequence experiments P-EXP-001–012 remain NOT RUN, including revision persistence and runtime independence; MNR-003.08's 70 cases remain 0/70 run. See [technical feasibility evaluation](TECHNICAL_FEASIBILITY_EVALUATION.md), [experiment results](EXPERIMENT_RESULTS.md), and [component readiness matrix](COMPONENT_READINESS_MATRIX.md). The recommendation remains conditional/inconclusive; no architecture or phase authorization is established.
