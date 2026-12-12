@@ -28,6 +28,8 @@
 | PSRC-022 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.04) | Attachment inspected 2026-12-12 | Reusable execution authorization for safe/unblocked work and separate Git gates | Does not override mandatory phase restrictions or resolve DEP-001/002 |
 | PSRC-023 | Owner-supplied MNR-003.05 Playwright Execution Prototype task brief | Attachment inspected 2026-12-12 | Proposed executor actions, isolation/runtime policy, downloads, tests, conditional documentation path and Gate B/C/D rules | Owner-supplied task brief; original Handbook mapping unverified |
 | PSRC-024 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.05) | Attachment inspected 2026-12-12 | Reusable safe/unblocked task authorization and separate Git approval boundaries | Does not override mandatory phase restrictions or resolve DEP-001/002 |
+| PSRC-025 | Owner-supplied MNR-003.06 Selector Mutation and Controlled Repair task brief | Attachment inspected 2026-12-12 | Proposed failure eligibility, candidate scoring thresholds, proposal/approval/patch lifecycle, test cases, conditional documentation path and Gate B/C/D | Owner-supplied task brief; original Handbook mapping unverified |
+| PSRC-026 | Owner-supplied Master Approval Messages (re-supplied with MNR-003.06) | Attachment inspected 2026-12-12 | Safe/unblocked task authorization and separate implementation/application-level approval and Git gates | Does not override formal phase restrictions or authorize a specific repair proposal |
 
 ## Register rules
 
