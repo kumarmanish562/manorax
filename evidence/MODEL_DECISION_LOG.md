@@ -76,3 +76,5 @@ MNR-003.07 / EVD-001-023 (2026-12-12): actual model identifier and reasoning eff
 MNR-003.08 / EVD-001-024 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/test inventory, threat mapping, conditional safety planning and local documentation checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.08/EVIDENCE_RECORD.md`.
 
 MNR-003.10 / EVD-001-026 (2026-12-12): model family GPT-6 disclosed by the runtime; reasoning-effort setting not exposed, owner confirmed it was not visible to them. Careful evidence classification, feature tradeoffs and requirements analysis were required; no effort control or model switch was exposed or performed. See `001-understand/MNR-003.10/EVIDENCE_RECORD.md`.
+
+MNR-003.11 / EVD-001-027 (2026-12-13): model family GPT-6 exposed by runtime; reasoning-effort setting NOT_EXPOSED. Evidence reconciliation and closure-governance analysis required; no effort control or model switch was exposed or performed. See `001-understand/MNR-003.11/EVIDENCE_RECORD.md`.
