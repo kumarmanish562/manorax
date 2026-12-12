@@ -42,6 +42,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [MNR-003.01 conditional feasibility plan](../phase-001-understand/TECHNICAL_FEASIBILITY_PLAN.md) and [study](../phase-001-understand/FEASIBILITY_STUDY.md) — no experiment authorized or run; formal Phase 001 remains NO-GO.
 - [MNR-003.02 readiness handover](../phase-001-understand/MNR_003_02_HANDOVER.md) — prepared for later review; next task remains blocked and unstarted.
 - [MNR-003.02 local demo environment specification](../phase-001-understand/LOCAL_DEMO_ENVIRONMENT.md) and [test plan](../phase-001-understand/LOCAL_DEMO_TEST_PLAN.md) — conditional documentation; executable fixture implementation is blocked by Phase 001 NO-GO.
+- [MNR-003.03 browser recorder specification](../phase-001-understand/BROWSER_RECORDER_SPECIFICATION.md), [event contract](../phase-001-understand/BROWSER_RECORDER_EVENT_CONTRACT.md), and [test plan](../phase-001-understand/BROWSER_RECORDER_TEST_PLAN.md) — conditional documentation; implementation and browser validation are blocked by Phase 001 NO-GO and absent fixture.
 - [Phase 001 task evidence](../../evidence/001-understand/README.md) — actual task records and limitations.
 
 ## Codex and collaboration
