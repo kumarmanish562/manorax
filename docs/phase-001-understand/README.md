@@ -35,6 +35,7 @@
 - [MNR-003.04 workflow-generation plan](STRUCTURED_WORKFLOW_GENERATION.md), [schema specification](WORKFLOW_SCHEMA_SPECIFICATION.md), and [test plan](WORKFLOW_GENERATION_TEST_PLAN.md) — conditional documentation only; generator implementation is blocked and HRC-012 preserves the unresolved input-contract mismatch; [EVD-001-020](../../evidence/001-understand/MNR-003.04/EVIDENCE_RECORD.md).
 - [MNR-003.05 Playwright engine specification](PLAYWRIGHT_EXECUTION_PROTOTYPE.md) and [test plan](PLAYWRIGHT_EXECUTION_TEST_PLAN.md) — conditional documentation only; executor implementation is blocked and HRC-012/013 remain open; [EVD-001-021](../../evidence/001-understand/MNR-003.05/EVIDENCE_RECORD.md).
 - [MNR-003.06 controlled repair specification](CONTROLLED_REPAIR_PROTOTYPE.md) and [test plan](CONTROLLED_REPAIR_TEST_PLAN.md) — conditional documentation only; no baseline/failure exists, and HRC-011–015 remain open; [EVD-001-022](../../evidence/001-understand/MNR-003.06/EVIDENCE_RECORD.md).
+- [MNR-003.07 CSV verification plan](CSV_OUTCOME_VERIFICATION.md), [contract](CSV_VERIFICATION_CONTRACT.md), and [test plan](CSV_OUTCOME_VERIFICATION_TEST_PLAN.md) — conditional documentation only; actual artifacts/oracle and executor evidence are absent; [EVD-001-023](../../evidence/001-understand/MNR-003.07/EVIDENCE_RECORD.md).
 - [Phase evidence](../../evidence/001-understand/README.md) — phase-level evidence index and task session records.
 
 ## Authority and limits
