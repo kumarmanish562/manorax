@@ -27,3 +27,23 @@
 ## Search limitations
 
 Search indexes can omit pages and results. Several official registry systems are dynamic, require interactive search, or were inaccessible in this tool. No CAPTCHA, login, rate limit, or access restriction was bypassed. No screenshots were taken. This log records observed source outputs, not a comprehensive clearance search.
+
+## Dated continuation - 2026-12-13 (client date, Asia/Calcutta)
+
+Research mode: public web search/open and read-only GitHub repository search. No account creation, domain purchase, filing, third-party contact, or authenticated registry interaction occurred. Exact mark queries were not submitted.
+
+| Check | Source/query | Observation | Result classification |
+|---|---|---|---|
+| Exact-name storefront | Opened `https://manorax.com/` | Current first-party page presents men's clothing collections, promotions, checkout and a physical shop location. | Exact-name commercial use reconfirmed; no trademark or domain ownership conclusion. |
+| Similar software | Opened `https://www.monarx.com/about` and current official site | Monarx describes cybersecurity technology for website/server hosting, including detection, protection and remediation. | Close-spelling software lead reconfirmed; legal similarity not assessed. |
+| GitHub repository namespace | Read-only repository searches for `manorax`, `user:manorax`, `org:manorax`, and documented alternative strings | Exact search returned the existing `kumarmanish562/manorax` repository. `user:manorax` and `org:manorax` searches returned no public repositories. | Existing repository confirmed. Search results do not establish account/org namespace availability. Alternative handles remain NOT VERIFIED. |
+| `.com` and alternative domains | Opened ICANN Lookup; attempted direct RDAP URLs for `manorax.com`, `.dev`, `.app`, `.io`, `.ai`, and `.in` | `.com` serves the active storefront. Interactive lookup could not be submitted and direct RDAP endpoints were inaccessible in this tool. | `.com` active use confirmed. Registry metadata and candidate availability remain UNKNOWN / LOOKUP_BLOCKED. |
+| Indian trademark portal | Opened official IP India public search and guidance | Public search displayed OTP and CAPTCHA requirements. No query or OTP was submitted. | Official result set NOT RUN; owner-driven query required. |
+| WIPO trademark database | Opened Global Brand Database | Tool received an anti-bot challenge page; no mark search/result records were accessed. | NOT RUN; no bypass attempted. |
+| EUIPO/TMview and USPTO | Opened official TMview and USPTO search pages | TMview was inaccessible; USPTO page returned no readable query result. | NOT RUN; no trademark result conclusion. |
+| Goods/services class orientation | WIPO Nice Classification 13th edition, version 2026, Classes 9 and 42 | Class 9 lists downloadable computer software; Class 42 includes software design/development and SaaS/PaaS. | Source for search planning only; not a final filing-class recommendation. |
+| Chrome Web Store | Direct public search URL and indexed search attempt for `MANORAX` | Direct store query was inaccessible; search did not provide a usable listing result. | NOT VERIFIED; no absence inferred. |
+
+Sources: [MANORAX storefront](https://manorax.com/); [Monarx official about page](https://www.monarx.com/about); [GitHub repository search](https://github.com/search?q=manorax&type=repositories); [ICANN Lookup](https://lookup.icann.org/en); [IP India Public Search](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/); [IP India search guidance](https://www.ipindia.gov.in/trade-marks-before-you-apply-search-existing-trademarks); [WIPO search guidance](https://www.wipo.int/en/web/madrid-system/how_to/search/index); [WIPO Global Brand Database](https://branddb.wipo.int/); [EUIPO availability/TMview](https://www.euipo.europa.eu/en/trade-marks/before-applying/availability); [USPTO Trademark Search](https://tmsearch.uspto.gov/); [WIPO Nice Class 9](https://nclpub.wipo.int/esen/?class_number=9&lang=en&menulang=en&mode=flat&pagination=no&version=20260101); [WIPO Nice Class 42](https://nclpub.wipo.int/esen/?class_number=42&lang=en&menulang=en&mode=flat&pagination=no&version=20260101); [Chrome Web Store search](https://chromewebstore.google.com/search/MANORAX).
+
+Limitations: tool access failure is not evidence of an empty register, available domain, or available namespace. No screenshots, search exports, official trademark results, registrar results, marketplace product IDs, or legal opinion were obtained. Model identifier and reasoning effort were NOT_EXPOSED. The owner's target markets and intended commercial goods/services were not specified.
