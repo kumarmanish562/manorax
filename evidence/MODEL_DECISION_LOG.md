@@ -54,3 +54,29 @@ MNR-001.03 / EVD-001-006 (2026-12-10): actual model and reasoning effort NOT_EXP
 MNR-001.05 / EVD-001-007 (2026-12-11): actual model identifier and reasoning effort NOT_EXPOSED. Available capability was sufficient for bounded repository inspection and documentation updates. No model switch or resource comparison was performed. Personal task evidence remains unavailable; see [evidence record](001-understand/MNR-001.05/EVIDENCE_RECORD.md).
 
 MNR-001.06 / EVD-001-008 (2026-12-11): actual model identifier and reasoning effort NOT_EXPOSED. Available capability was sufficient for local evidence-system reconciliation and documentation/template work. No model switch or resource comparison was performed. Research/experiments were not run; see [evidence record](001-understand/MNR-001.06/EVIDENCE_RECORD.md).
+
+MNR-002.07 / EVD-001-015 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. The available capability was sufficient for bounded source research, criterion synthesis, traceable matrix/CSV preparation and local checks. No model switch or resource comparison was performed; no model recommendation is claimed as actual usage. See `001-understand/MNR-002.07/EVIDENCE_RECORD.md`.
+
+MNR-002.08 / EVD-001-016 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. The available capability was sufficient for repository evidence synthesis, conditional opportunity analysis, documentation drafting and local checks. No model switch or resource comparison was performed; no prompt recommendation is claimed as actual usage. See `001-understand/MNR-002.08/EVIDENCE_RECORD.md`.
+
+MNR-003.01 / EVD-001-017 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for bounded official-doc review, repository/environment inspection, experiment planning and local documentation validation. No model switch or resource comparison was performed; the prompt's High recommendation is not recorded as actual usage. See `001-understand/MNR-003.01/EVIDENCE_RECORD.md`.
+
+MNR-003.02 / EVD-001-018 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/phase-gate inspection, specification drafting and local documentation checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.02/EVIDENCE_RECORD.md`.
+
+MNR-003.03 / EVD-001-019 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/gate inspection, privacy-limited event contract design, documentation and local checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.03/EVIDENCE_RECORD.md`.
+
+MNR-003.04 / EVD-001-020 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/gate inspection, transformation/schema design, documentation and local checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.04/EVIDENCE_RECORD.md`.
+
+MNR-003.05 / EVD-001-021 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repo/gate/runtime inspection, bounded execution-policy design, documentation and local checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.05/EVIDENCE_RECORD.md`.
+
+MNR-003.06 / EVD-001-022 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/phase inspection, bounded repair-policy design, documentation and local checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.06/EVIDENCE_RECORD.md`.
+
+MNR-003.07 / EVD-001-023 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/gate inspection, provenance and CSV verification contract design, documentation and local checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.07/EVIDENCE_RECORD.md`.
+
+MNR-003.08 / EVD-001-024 (2026-12-12): actual model identifier and reasoning effort NOT_EXPOSED by the interface. Available capabilities were sufficient for repository/test inventory, threat mapping, conditional safety planning and local documentation checks. No model switch or resource comparison was performed. See `001-understand/MNR-003.08/EVIDENCE_RECORD.md`.
+
+MNR-003.10 / EVD-001-026 (2026-12-12): model family GPT-6 disclosed by the runtime; reasoning-effort setting not exposed, owner confirmed it was not visible to them. Careful evidence classification, feature tradeoffs and requirements analysis were required; no effort control or model switch was exposed or performed. See `001-understand/MNR-003.10/EVIDENCE_RECORD.md`.
+
+MNR-003.11 / EVD-001-027 (2026-12-13): model family GPT-6 exposed by runtime; reasoning-effort setting NOT_EXPOSED. Evidence reconciliation and closure-governance analysis required; no effort control or model switch was exposed or performed. See `001-understand/MNR-003.11/EVIDENCE_RECORD.md`.
+
+MNR-003.12 / EVD-001-028 (2026-12-13): model family GPT-6 exposed by runtime; reasoning-effort setting NOT_EXPOSED. Repository-wide evidence consolidation and formal transition analysis required; no effort control or model switch was exposed or performed. See `001-understand/MNR-003.12/EVIDENCE_RECORD.md`.

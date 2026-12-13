@@ -1,0 +1,19 @@
+# MNR-003.11 — Audit Findings Register
+
+Severity follows the task brief. Findings describe evidence/governance gaps; absent results are not treated as failed product behavior.
+
+| ID | Severity | Affected area / evidence | Expected vs observed | Impact | Required action | Owner / status |
+|---|---|---|---|---|---|---|
+| AF-001 | Critical | DEP-001, BLK-01; source register | Authoritative original Handbook/backlog required; not available in repo and source/approval not verified | Cannot establish governing requirements/acceptance baseline | Supply and verify authoritative complete source; reconcile mappings | Owner / OPEN |
+| AF-002 | Critical | DEP-002, BLK-13; phase protocol | Accepted formal Phase 000 handover/Phase 001 entry required; not evidenced | Phase 001 entry/exit and downstream work unauthorized | Complete prerequisites and record owner-approved handover/entry decision | Owner / OPEN |
+| AF-003 | High | DEP-003, BLK-02; competition records | Applicable official contest edition/rules required; unresolved | Compliance, eligibility, schedule and judging alignment unknown | Verify official packet/portal and owner eligibility | Owner / OPEN |
+| AF-004 | High | DEP-004, BLK-04; MNR-003.01/ environment records | Supported execution environment required; checks incomplete/inconsistent | No reproducible supported experiment environment | Resolve host/runtime prerequisites and capture actual compatibility evidence | Owner / OPEN |
+| AF-005 | High | DEP-013; HRC-001, 008–017 | Stable original task mapping required; prompt labels conflict and MNR-002/003 mapping unverified | Task/evidence/acceptance traceability ambiguous | Owner confirms authoritative source/task crosswalk; preserve history | Owner / OPEN |
+| AF-006 | High | DEP-014, MNR-001.05, MNR-002.01/.02/.05 | Genuine personal problem/workflow, measurements and participant findings expected | User problem and baseline cannot be validated | Supply genuine owner observations; separately authorize/perform consented study and record actual trial data | Owner / PENDING INPUT |
+| AF-007 | High | MNR-003.02–.09; P-EXP; 0/70 NTV | Executable components and validation results expected for feasibility/safety conclusions; none found | Feasibility/safety remain undetermined; no product claim supported | Resolve gates/environment, implement only after approval, execute scoped experiments and safety tests with reproducible results | Owner / BLOCKED |
+| AF-008 | High | MNR-002.06–.08, MNR-003.10 | Independent competitor evidence, validated opportunity and evidence-backed MVP expected; only documents/hypotheses exist | Differentiation, demand and priorities unvalidated | Conduct authorized independent research/trials and score only against accepted criteria | Owner / OPEN |
+| AF-009 | Medium | EVD records, Codex/model logs | Complete session/settings/evidence chain expected where exposed; retrospective chain incomplete | Limits claims about historical model/capability usage | Preserve existing gaps; capture future sessions contemporaneously; no reconstruction | Owner / OPEN |
+| AF-010 | Medium | Git read audit, BLK-12 | Live remote ref read requested for current traceability; network read failed | Current remote equality/visibility unknown | Retry read-only ref check when network available; do not infer visibility/identity | Owner / OPEN |
+| AF-011 | Medium | MVP/requirements matrix | Approved baseline and validation links required before scope decision; candidate scope remains conditional | MVP cannot be treated as approved implementation scope | Reconcile requirements/owner decisions after AF-001/002; preserve proposals | Owner / OPEN |
+
+No software defect was confirmed because no application implementation/test result was available; defect status is **NOT ASSESSED**, not zero defects. Corrective mapping is in [action register](CORRECTIVE_ACTION_REGISTER.md).

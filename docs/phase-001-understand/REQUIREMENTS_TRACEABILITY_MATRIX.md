@@ -32,3 +32,24 @@ Source and authority: owner-supplied Handbook V3.0 PDF, 21 pages, SHA-256 `F01D0
 - Competition/submission obligations: pp.2–3, 18–20 derive partly from prior owner-provided rules; handbook itself says official stage names, attendance/date/deadline and eligibility require confirmation. SET-012 remains open.
 
 Exact source-test IDs, where present, must be added only after their printed identifier and criterion are transcribed from the source. This matrix intentionally does not invent test IDs. Requirements retain owner-review status; no implementation or verification is claimed.
+
+## MNR-003.11 evidence audit update (2026-12-13)
+
+This audit does not promote any requirement to approved status. The owner-supplied original Handbook PDF was referenced in prior evidence, but the original complete Handbook/backlog is unavailable in the authorized repository evidence and its provenance/approval remain unresolved (DEP-001). The FR/NFR rows above are source-transcribed proposal rows and remain conditional. Interim `BASE-*` identifiers are administrative trace labels, not original MNR or Handbook IDs.
+
+| Requirement area | Actual evidence available at audit | Evidence level | Audit result |
+|---|---|---:|---|
+| Local-first architecture | Proposed architecture and experiment plans; no runnable application | E1 | Specified only; no runtime evidence |
+| Browser recording | Recorder/event specifications and test plan; no recording artifact or implementation | E1 | Not demonstrated |
+| Structured workflow generation | Proposed schema/mapping and test plan; no generator or generated workflow | E1 | Not demonstrated; HRC-012/013 open |
+| Deterministic execution | Executor plan; no fixture, project dependency or browser replay evidence | E1 | Not demonstrated |
+| Controlled repair and human approval | Policy/specification and test plan; no failure, candidate, approval enforcement or patch | E1 | Not demonstrated; HRC-014/015 open |
+| Outcome verification | CSV contract/test plan; no produced output, trusted oracle or verifier run | E1 | Not demonstrated |
+| Revision persistence | Protocol only; no accepted revision or persistence evidence | E1 | Not demonstrated; blocked |
+| Privacy and sensitive-data exclusion | Proposed event/privacy constraints; no recorder or privacy test | E1 | No control validated |
+| Safety | 70 planned cases, none executed | E1 plan / E0 result | 0/70 run; no safety conclusion |
+| Optional runtime AI | Protocol only; no runnable workflow, dependency trace or egress observation | E1 | Not demonstrated |
+| User need, personal workflow and baseline | No genuine owner workflow, participant responses, or manual trial observations found in reviewed records | E0 | Evidence missing; personal claims remain pending |
+| Competition compliance | Candidate sources and conditional mapping; exact applicable event/rules not verified | E2 documentary source artifact | Compliance not verified; no marks assigned |
+
+Evidence records and the detailed disposition are in [the deliverable audit matrix](DELIVERABLE_AUDIT_MATRIX.md), [audit report](PHASE_001_AUDIT_REPORT.md), and `../../evidence/001-understand/MNR-003.11/`.
