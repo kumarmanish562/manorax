@@ -1,5 +1,9 @@
 # Phase 000 Blocker Register
 
+## SET-002 / BLK-08 dated continuation - 2026-12-13
+
+Public research reconfirmed current exact-name apparel storefront use at `manorax.com` and a close-spelling software/security brand, Monarx. GitHub, alternative domain, official trademark and Chrome Web Store verification remain incomplete. The qualitative naming risk remains elevated; ADR-0001 is unchanged and MANORAX remains provisional. BLK-08 remains OPEN. See the dated continuation in `BRAND_CLEARANCE_REPORT.md` and `evidence/000-setup/SET-002/SEARCH_LOG.md`. No legal clearance is claimed.
+
 Owners are the project owner unless noted. Severity reflects potential phase/next-step impact, not a legal or security finding. No blocker is closed by this register.
 
 | ID | Task | Source / actual state | Impact / severity | Required resolution / approval | Status; phase effect |

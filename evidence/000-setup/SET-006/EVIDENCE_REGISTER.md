@@ -13,6 +13,31 @@
 
 No screenshots, downloaded installers, container logs, or Playwright logs were captured. See `docs/phase-000-setup/SET006_STATUS.md` for remaining work.
 
+## DEP-004 Gate A evidence refresh — 2026-12-13
+
+| Evidence | Actual result | Limits |
+|---|---|---|
+| Runtime/tool inventory | Current versions and command availability recorded in `docs/phase-000-setup/TOOL_VERSION_REGISTER.md`. | CIM denied; Windows edition and hardware details unknown. |
+| Node and SQLite assertions | Both passed; Node v24.21.0; SQLite 3.50.4. | Runtime checks only; no app implementation. |
+| Python dependency resolution | Owner-approved temporary Python 3.14.7 venv; metadata-only pip dry-run succeeded with exit 0 after sandbox network denial and authorized retry. Direct versions: FastAPI 0.168.0, Uvicorn 0.56.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, pytest 9.2.0, Playwright 1.66.0, HTTPX 0.29.0. | No packages installed; no package imports, functional API/ORM tests, Pytest run, or browser launch. The task-created venv/report were removed after recording the output. |
+| Playwright smoke script | Exited 1 at missing `playwright` import. | Browser launch was not reached; no browser binaries downloaded. |
+| Docker/WSL | CLI/Compose versions read; Docker Engine connection failed; WSL status/list access denied. | No image pulled or container run. |
+| Antigravity UI | MANORAX workspace with AGENTS.md and Codex side panel rendered. | No Codex action, credentials, account data, model, or effort inspected. |
+| PowerShell verification script | Direct invocation blocked by execution policy. | No bypass or policy change. |
+
+Commands, results, compatibility references, and unrun checks are recorded in `docs/phase-000-setup/VALIDATION_REPORT.md` and `SMOKE_TESTS.md`. No screenshots or private account details were stored. SET-006 remains IN_PROGRESS; DEP-004 and BLK-04 remain open.
+
+## DEP-004 Gate B approved isolated checks — 2026-12-13
+
+| Evidence | Actual result | Limits |
+|---|---|---|
+| Disposable package installation | All 26 dry-run candidates installed into temporary Python 3.14.7 venv; `pip check` passed. | No global/repository install; resolver versions are not approved production pins. Temporary venv removed. |
+| Imports and API/ORM | Direct packages imported; FastAPI TestClient/Pydantic request and in-memory SQLAlchemy SQLite checks passed. | Minimal synthetic smoke only; no application code. Starlette emitted HTTPX deprecation warning recommending `httpx2`. |
+| Pytest | One disposable arithmetic smoke test passed. | Not project tests; temporary test file removed. |
+| Playwright | Chromium 160.0.8195.19 downloaded with approval; local-only DOM smoke printed `PLAYWRIGHT_OK`. | No external site/profile; browser cache remains in user's local cache. |
+
+Detailed statuses are in `docs/phase-000-setup/SMOKE_TESTS.md` and `VALIDATION_REPORT.md`. No screenshot or browser profile data captured. SET-006 and DEP-004 remain IN_PROGRESS; BLK-04 remains open.
+
 
 ## SET-006 refresh ? 2026-12-04
 

@@ -30,6 +30,37 @@ Observed during read-only inspection on 2026-12-03 (client date). Targets are pr
 - PATH: command resolution was used for listed tools; PATH contents were not dumped to avoid unnecessary environment exposure.
 - Codex model, reasoning effort, sandbox and approval settings: NOT_EXPOSED by shell/session metadata.
 
+## DEP-004 Gate A refresh — 2026-12-13
+
+Fresh observations supplement the 2026-12-04 snapshot; historical entries are retained.
+
+| Tool / environment | Current observation | Classification / limitation |
+|---|---|---|
+| Windows | 64-bit; runtime API `10.0.26300.0`; WSL output included build `10.0.26300.10251` | Microsoft maps build 26300 to Windows 11 26H2. CIM denied; exact edition and hardware resources remain NOT_VERIFIED. |
+| PowerShell / WinGet | PowerShell 5.1.26100.10248; PowerShell 7 and WinGet not found on PATH | Existing verification script blocked by execution policy; policy was not changed. |
+| Git | 2.56.1.windows.2 | Version command succeeded. |
+| Node / npm / npx | v24.21.0 / 11.19.0 / 11.19.0 | Version commands succeeded; Node assertion passed. Vite compatibility is runtime-level only; no frontend project/build exists. |
+| Python / pip | 3.14.7 / 26.2.1 | Python 3.13 launcher lookup exit 103. Python 3.14 is a candidate after successful package metadata resolution; no project runtime baseline approved. |
+| Chrome | 158.0.8127.108 | Executable metadata read; Developer Mode and extension loading not checked. |
+| Docker CLI / Compose | 29.9.3 / 5.7.0 | Version commands succeeded. |
+| Docker Engine | Could not connect to `//./pipe/docker_engine` | `docker version` exit 1; no container run. |
+| WSL | WSL 3.0.5.0 reported | `wsl --status` and `wsl --list --verbose` returned access denied; distribution/backend readiness unknown. |
+| GitHub CLI | 2.106.1 | Available; optional. |
+| Codex CLI | 0.174.0 | Version command exit 0; CLI warned it could not create PATH aliases because the home directory was not found. |
+| Antigravity / Codex UI | MANORAX workspace opened; AGENTS.md visible; Codex side panel rendered | UI presence only. Codex operation, authentication, model selection, terminal permissions, and sandbox configuration were not tested. |
+
+### Python dependency metadata resolution
+
+With owner Gate B approval, a temporary Python 3.14.7 venv was created and `pip install --dry-run --report ... fastapi uvicorn pydantic sqlalchemy pytest playwright httpx` completed with exit 0 after the sandbox blocked the first network attempt. PyPI resolved these requested direct packages:
+
+`fastapi==0.168.0`, `uvicorn==0.56.0`, `pydantic==2.14.4`, `SQLAlchemy==2.1.10`, `pytest==9.2.0`, `playwright==1.66.0`, `httpx==0.29.0`.
+
+Transitive dependency metadata resolved without a reported conflict. The command used `--dry-run`; packages were not installed and application imports or functional compatibility were not tested. These are observed resolver results, not approved production pins. The temporary venv and report were removed after recording the result; no project files or global packages were changed.
+
+### DEP-004 Gate B isolated verification — 2026-12-13
+
+Owner-approved exact candidate set was installed into a disposable Python 3.14.7 venv, with Playwright-managed Chromium downloaded to the local Playwright cache. `pip check` passed. Imports passed for all seven direct packages. An in-memory FastAPI TestClient/Pydantic request and SQLAlchemy SQLite query passed (`API_ORM_OK`); one isolated Pytest test passed; `scripts/smoke_playwright.py` passed against its local inline HTML (`PLAYWRIGHT_OK`). Starlette emitted a deprecation warning that its TestClient use of HTTPX is deprecated and recommends `httpx2`; this is a compatibility warning requiring review. The temporary venv was removed after the checks. The Playwright browser cache remains locally installed. These are environment smoke results, not production pins or application acceptance.
+
 
 ## SET-006 refresh ? 2026-12-04
 

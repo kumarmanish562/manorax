@@ -1,6 +1,6 @@
 # SET-006 Smoke Test Results
 
-Only commands actually run are reported as results. No dependency/browser/image downloads were requested or performed.
+Only commands actually run are reported as results. The Gate A snapshot below predates the later owner-approved Gate B dependency install and Playwright Chromium download; Docker images were not downloaded.
 
 | Test | Result | Evidence / limitation |
 | --- | --- | --- |
@@ -18,6 +18,39 @@ Only commands actually run are reported as results. No dependency/browser/image 
 Python dependency import observation command: `python -c "import importlib.util as u; print({n: bool(u.find_spec(n)) for n in ['fastapi','sqlalchemy','pydantic','pytest','playwright']})"`.
 
 `scripts/smoke_playwright.py` is prepared but NOT_RUN because Playwright and Chromium are not installed; obtaining them requires approval.
+
+## DEP-004 Gate A refresh — 2026-12-13
+
+| Test | Result | Evidence / limitation |
+|---|---|---|
+| ENV-T01 Node runtime | PASS | Node v24.21.0; assertion printed `NODE_OK 42`, exit 0. |
+| ENV-T02 Python venv | PASS | Owner-approved temporary venv created with Python 3.14.7, exit 0; used for resolver dry-run. |
+| ENV-T03 SQLite | PASS | Python in-memory query `select 6*7` returned 42; SQLite 3.50.4, exit 0. |
+| ENV-T04 application dependency imports | BLOCKED / NOT INSTALLED | Active global Python lacks FastAPI, Pydantic, SQLAlchemy, pytest, Playwright, and HTTPX. Resolver dry-run does not install packages. |
+| ENV-T05 pip check | PASS, limited | `python -m pip check` reported no broken requirements, exit 0, in active global environment. This is not project dependency validation. |
+| DEP-004 resolver dry-run | PASS, metadata only | Temporary Python 3.14.7 venv; `pip install --dry-run --report ... fastapi uvicorn pydantic sqlalchemy pytest playwright httpx` resolved dependencies, exit 0. No packages installed; versions remain unapproved and unpinned. |
+| ENV-T06 Playwright browser launch | NOT RUN | Playwright not installed; browser binaries were not downloaded. |
+| ENV-T07 Playwright DOM interaction | BLOCKED / NOT RUN | Existing script exited 1 at import with `ModuleNotFoundError: No module named 'playwright'`; launch was not reached. |
+| ENV-T08 Docker container | NOT RUN | Engine unavailable at default named pipe; no image pulled or container run. |
+| ENV-T09 Codex | PARTIAL | CLI version works and Antigravity Codex panel rendered; actual Codex operation/settings not verified. |
+| ENV-T10 Chrome extension | NOT VERIFIED | Chrome executable found; Developer Mode and unpacked extension not inspected/loaded. |
+| ENV-T11–T14 API/Pydantic/SQLAlchemy/Pytest | NOT RUN | Packages only resolved as metadata; no installation or functional tests. |
+| ENV-T15–T19 TypeScript/Vite/Vitest | NOT RUN | No frontend directory or package manifest; tools not found as commands. |
+
+`& .\\scripts\\verify-environment.ps1` was blocked by PowerShell execution policy. Policy was not bypassed or changed. Initial pip dry-run failed with `WinError 10013` network denial; after owner-authorized network escalation, the same dry-run completed successfully. No browser download, Docker execution, or system change occurred.
+
+## DEP-004 Gate B — approved isolated smoke checks — 2026-12-13
+
+| Test | Result | Evidence / limitation |
+|---|---|---|
+| Candidate package installation | PASS | All 26 resolver candidates installed in a disposable Python 3.14.7 venv; no global or repository installation. |
+| `pip check` | PASS | `No broken requirements found`. |
+| Imports | PASS | FastAPI 0.168.0, Uvicorn 0.56.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Pytest 9.2.0, Playwright 1.66.0, HTTPX 0.29.0 imported. |
+| API/Pydantic/ORM | PASS | FastAPI TestClient posted a Pydantic model and in-memory SQLAlchemy SQLite returned 42; printed `API_ORM_OK`. Starlette emitted a TestClient/HTTPX deprecation warning recommending `httpx2`. |
+| Pytest | PASS | One isolated temporary test passed (`1 passed in 0.16s`). |
+| Playwright Chromium / DOM | PASS | Approved Playwright Chromium 160.0.8195.19 (headless shell included) downloaded; existing local-only script printed `PLAYWRIGHT_OK`. No personal browser profile or external site used. |
+
+The disposable venv and test file were removed after execution. Playwright-managed Chromium remains in the user's local cache. These are smoke checks on Python 3.14.7, not a full application or production compatibility assessment. Docker, WSL, extension loading, and frontend build checks remain blocked or not run as described above.
 
 
 ## SET-006 refresh ? 2026-12-04

@@ -68,3 +68,29 @@ Continue development under the owner-approved provisional name. Before final com
 - Model identifier and reasoning effort: NOT_EXPOSED in session metadata.
 - No domain purchased, trademark filed, repository created, or name changed.
 - SET-002 remains incomplete pending open tasks above.
+
+## Dated research continuation - 2026-12-13
+
+This continuation supplements the 2026-12-03 screening without replacing historical findings or changing [ADR-0001](../decisions/ADR-0001-PROVISIONAL-NAME.md).
+
+### Fresh public observations
+
+| Area | Observation | Classification and limit |
+|---|---|---|
+| Exact-name commercial use | The live `manorax.com` storefront currently presents men's clothing collections, promotions, checkout and a physical shop location. | Exact-name commercial use reconfirmed from the first-party site. This does not establish trademark rights, domain ownership, or legal conflict. |
+| Similar software name | Monarx's current first-party site describes cybersecurity software for web-hosting/server environments, including threat detection, protection, remediation and APIs. | Close-spelling software lead remains relevant for discoverability and qualified similarity review. No legal similarity opinion is made. |
+| GitHub repository | Public repository search returned the existing `kumarmanish562/manorax` repository. Exact `user:manorax` and `org:manorax` repository searches returned no repositories. | Existing repository confirmed. Empty repository search results do not establish that a username or organization name is available. |
+| Domains | `manorax.com` is in active storefront use. Direct RDAP URLs and the interactive ICANN lookup could not be queried through the available research tools. | `.dev`, `.app`, `.io`, `.ai`, `.in`, and other alternatives remain UNKNOWN / LOOKUP_BLOCKED. No availability is inferred. |
+| Official trademark searches | IP India's public search page presented OTP and CAPTCHA controls. WIPO's Global Brand Database presented an anti-bot challenge; TMview was inaccessible and USPTO returned no readable query results. No mark query was submitted. | No official exact/similar mark result set obtained. No access control was bypassed. |
+| Search-class orientation | WIPO's Nice Classification 2026 identifies downloadable computer software under Class 9 and software design/development and SaaS among Class 42 services. | Useful starting points only; not a final goods/services or filing-class recommendation. |
+| Marketplace | Direct Chrome Web Store search was inaccessible in the research tool. | Exact and similar listings remain NOT VERIFIED; no absence is inferred. |
+
+The first-party sources support the observed storefront and Monarx product descriptions ([MANORAX](https://manorax.com/), [Monarx](https://www.monarx.com/about)). IP India exposes official search guidance, but its public search currently requires OTP/CAPTCHA ([IP India search](https://tmrsearch.ipindia.gov.in/tmrpublicsearch/)). WIPO recommends searching its Global Brand Database and relevant national or regional registers ([WIPO search guidance](https://www.wipo.int/en/web/madrid-system/how_to/search/index)); the current Nice Classification distinguishes software goods and services ([Class 9](https://nclpub.wipo.int/esen/?class_number=9&lang=en&menulang=en&mode=flat&pagination=no&version=20260101), [Class 42](https://nclpub.wipo.int/esen/?class_number=42&lang=en&menulang=en&mode=flat&pagination=no&version=20260101)). ICANN describes its lookup as a live RDAP-based registration-data tool, but the interactive lookup was not executable in this pass ([ICANN Lookup](https://lookup.icann.org/en)).
+
+### Updated assessment and required follow-up
+
+Overall naming risk remains **elevated** for commercial branding and discoverability because exact-name apparel use and a close-spelling software brand are confirmed. The commercial, geographic and goods/services relationships still require research and qualified review. MANORAX remains the approved **provisional development name**; no legal clearance, trademark ownership, unrestricted commercial use, or final branding approval is established.
+
+Owner input is still required on intended launch markets and actual goods/services. Complete direct registry and marketplace searches in those markets, save genuine result records, and obtain qualified trademark advice before a final commercial naming decision. Do not purchase domains, file marks, contact third parties, rename the repository, or redesign assets under this research continuation.
+
+Execution metadata: client date 2026-12-13; actual model identifier and reasoning effort were NOT_EXPOSED. Sources, queries, observed results and access limitations are recorded in the dated continuation of `evidence/000-setup/SET-002/SEARCH_LOG.md`. No screenshots or exports were captured.

@@ -51,3 +51,15 @@ Actual model: gpt-6.1-sol; effort NOT_EXPOSED. Existing model used for bounded i
 No software, packages, browser binaries or images installed/downloaded; no PATH, system, Git identity or repository configuration changed. The existing approval-dependent installation plan remains pending: PowerShell 7/WinGet, side-by-side Python 3.13, isolated smoke dependencies/browser, Docker/WSL configuration. Vendor versions/support not freshly verified. Handbook targets remain provisional; SET-002/003/004 remain open and SET-005 BLOCKED.
 
 SET-007 handover: Git is available; identity/authentication/editor integration require separate verification. No commit or push performed; environment completion not established.
+
+## DEP-004 refresh — 2026-12-13
+
+Current checks confirm Node 24.21.0/npm 11.19.0 and Python 3.14.7/pip 26.2.1 are available; Node assertion, in-memory SQLite, global `pip check`, and temporary Python 3.14.7 venv creation passed. A Gate B-authorized metadata-only pip dry-run resolved FastAPI 0.168.0, Uvicorn 0.56.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, pytest 9.2.0, Playwright 1.66.0, HTTPX 0.29.0 and dependencies on Python 3.14.7 without installing them. These versions are provisional and unapproved.
+
+The Playwright smoke script stopped at the missing import; Chromium launch/DOM, API/ORM/Pytest, frontend/Vitest, extension loading, and container execution remain NOT_RUN. Docker Engine is unreachable; WSL status/list and CIM access remain denied. Antigravity workspace and Codex panel were visible, but Codex operation/settings remain unverified. PowerShell script execution remains blocked; no policy was changed.
+
+**SET-006 / DEP-004 status remains IN_PROGRESS; BLK-04 remains OPEN.** No package, browser binary, Docker image, or system setting was installed/changed. See [current validation report](VALIDATION_REPORT.md), [tool version register](TOOL_VERSION_REGISTER.md), and [smoke results](SMOKE_TESTS.md). Phase 000/001 status is unchanged.
+
+### DEP-004 Gate B follow-up — 2026-12-13
+
+Owner-approved candidate packages were installed only in a disposable venv, and approved Playwright Chromium was downloaded to the user's local cache. `pip check`, imports, a minimal FastAPI/Pydantic/SQLAlchemy check, one Pytest test, and the local Playwright DOM smoke passed. The venv was removed; the browser cache remains. A Starlette TestClient deprecation warning recommends `httpx2`. These bounded smoke checks do not clear environment-wide gates or validate an application. Docker Engine, WSL/CIM access, Python 3.13, PowerShell policy, browser extension readiness, hardware details, and unavailable Handbook V3.0 remain outstanding. SET-006 / DEP-004 remain IN_PROGRESS, BLK-04 remains OPEN; no handover or phase advancement is authorized by these results.

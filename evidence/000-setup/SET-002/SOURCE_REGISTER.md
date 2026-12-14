@@ -23,3 +23,24 @@ Sources accessed or attempted on 2026-12-03. Secondary sources are identified as
 | EUIPO TMview | https://www.tmdn.org/tmview/ | Official multi-office trademark search portal | Shell only; no usable results obtained. |
 | USPTO Trademark Search | https://tmsearch.uspto.gov/ | Official U.S. trademark search | Help page accessible; exact MANORAX search results not reliably obtained. |
 | Chrome Web Store | https://chromewebstore.google.com/ | Official extension store | Search was not completed directly; no listing conclusion. |
+
+## Sources accessed or attempted - 2026-12-13
+
+| Source | URL | Source type | Use / access result |
+|---|---|---|---|
+| MANORAX storefront | https://manorax.com/ | First-party commercial site | Opened live page showing apparel collections, checkout and physical shop information; exact-name commercial use reconfirmed. |
+| Monarx about page | https://www.monarx.com/about | First-party software company page | Opened; describes cybersecurity software and hosting-provider focus. Similarity is a lead only. |
+| GitHub repository search | https://github.com/search?q=manorax&type=repositories | Public platform search | Read-only GitHub connector returned existing `kumarmanish562/manorax`; exact user/org repository searches returned no repos, which does not prove handle availability. |
+| ICANN Lookup | https://lookup.icann.org/en | Official domain registration data lookup | Page identified; interactive lookup was not executed. |
+| RDAP direct checks | `https://rdap.org/domain/manorax.{com,dev,app,io,ai,in}` | Domain registry lookup | Direct URLs inaccessible through the research tool; no authoritative domain record obtained. |
+| IP India public search | https://tmrsearch.ipindia.gov.in/tmrpublicsearch/ | Official Indian trademark portal | OTP/CAPTCHA controls shown; no query submitted. |
+| IP India trademark search guidance | https://www.ipindia.gov.in/trade-marks-before-you-apply-search-existing-trademarks | Official government guidance | Confirms official existing-mark search entry point; not a search result. |
+| WIPO Global Brand Database | https://branddb.wipo.int/ | Official international trademark database | Current page presented an anti-bot challenge; no result set accessed. |
+| WIPO search-before-filing guidance | https://www.wipo.int/en/web/madrid-system/how_to/search/index | Official guidance | Recommends Global Brand Database plus relevant national/regional registers and qualified advice where needed. |
+| EUIPO availability/TMview | https://www.euipo.europa.eu/en/trade-marks/before-applying/availability | Official EUIPO guidance | Search result confirms TMview is a search tool; direct TMview page was inaccessible in this pass. |
+| USPTO Trademark Search | https://tmsearch.uspto.gov/ | Official U.S. trademark search | Page opened without readable query results; no exact mark search completed. |
+| WIPO Nice Classification 2026, Class 9 | https://nclpub.wipo.int/esen/?class_number=9&lang=en&menulang=en&mode=flat&pagination=no&version=20260101 | Official classification | Downloadable computer software appears in Class 9; search-scope orientation only. |
+| WIPO Nice Classification 2026, Class 42 | https://nclpub.wipo.int/esen/?class_number=42&lang=en&menulang=en&mode=flat&pagination=no&version=20260101 | Official classification | Software design/development and SaaS/PaaS appear in Class 42; search-scope orientation only. |
+| Chrome Web Store search | https://chromewebstore.google.com/search/MANORAX | Official marketplace | Search URL inaccessible; no listing result established. |
+
+These entries document the 2026-12-13 research continuation only. No source establishes legal clearance, domain availability, account-name availability, or absence of marketplace listings.

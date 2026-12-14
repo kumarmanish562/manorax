@@ -48,7 +48,7 @@
 
 ## Documentation and source controls (SET-009 supplement)
 
-- Use `docs/master/MASTER_SOURCE_REGISTER.md` and `docs/master/DOCUMENTATION_INDEX.md` to locate source material and policy. The original Manorax Complete Development Handbook V3.0 is unavailable; never invent its content, architecture, acceptance criteria, or original MNR tasks.
+- Use `docs/master/MASTER_SOURCE_REGISTER.md` and `docs/master/DOCUMENTATION_INDEX.md` to locate source material and policy. The original Manorax s Complete Development Handbook V3.0 is unavailable; never invent its content, architecture, acceptance criteria, or original MNR tasks.
 - The source hierarchy in the source register is explicitly proposed pending owner confirmation. When sources conflict, cite both, explain impact, preserve the conflict, and request owner clarification before changing an approved requirement.
 - Treat `docs/master/REQUIREMENTS_BASELINE.md` BASE identifiers as interim administrative labels sourced from owner-supplied instructions; do not present them as original MNR or Handbook IDs. Preserve the MNR-001 reference and do not infer later MNR identifiers.
 - Treat `docs/master/TECHNOLOGY_STACK.md` as a proposed stack/status record. Do not infer approval, installation, compatibility, or implementation from listing a technology.
