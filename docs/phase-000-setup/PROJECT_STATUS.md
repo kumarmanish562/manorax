@@ -5,20 +5,20 @@
 - Overall phase status: BLOCKED from formal completion
 - Product name: MANORAX (provisional under ADR-0001)
 - Active task: SET-015 - Phase 000 Completion Assessment and Handover (current assessment refresh).
-- Last updated: 2026-12-05
+- Last updated: 2026-12-14
 
 ## Task status
 
 | Task | Status |
 | --- | --- |
-| SET-001 — Finalize identity | PARTIALLY_VERIFIED; guidelines and verification record prepared; version metadata, license approval, visual assets, and handbook review remain open |
+| SET-001 — Finalize identity | PARTIALLY_VERIFIED; handbook source and scoped MIT intent confirmed; version integration, visual-asset rights, brand checks and other approvals remain open |
 | SET-002 — Verify brand availability | Preliminary public-source screening completed; owner decision accepted; official registry/platform verification and final commercial review remain pending |
 | SET-003 — Organize ChatGPT project | Documentation verified/prepared; interface-level project/conversation/source verification OWNER_VERIFICATION_REQUIRED |
-| SET-004 — Add project instructions | Repository requirements and contract PARTIALLY_VERIFIED; ChatGPT settings OWNER_VERIFICATION_REQUIRED; handbook reconciliation pending |
-| SET-005 — Upload master handbook | Blocked; original Handbook V3.0 unavailable. Interim source records prepared, handbook-dependent extraction not done. |
+| SET-004 — Add project instructions | Repository requirements and contract PARTIALLY_VERIFIED; ChatGPT settings OWNER_VERIFICATION_REQUIRED; remaining requirements conflicts need reconciliation |
+| SET-005 — Upload master handbook | VERIFIED for source identity, integrity, content review and owner-confirmed authority/completeness; external PDF remains outside repo |
 | SET-006 — Install development tools | In progress; partial smoke checks pass on Python 3.14; Docker Engine unavailable, Python 3.13 absent, verifier reports mandatory readiness failures; approvals and remaining checks pending |
 | SET-007 — Configure Git and GitHub | PARTIALLY_VERIFIED; local Git setup and read-only remote `main` ref verified; account authentication/ownership and editor integration pending |
-| SET-008 — Create public repository | PARTIALLY_VERIFIED; existing local/remote repository and `main` SHA observed; owner, visibility, metadata, security settings and publication authorization unresolved |
+| SET-008 — Create public repository | PARTIALLY_VERIFIED; live branch refs observed 2026-12-14; owner identity, metadata, security settings and publication authorization unresolved; scoped MIT decision recorded |
 | SET-009 — Initialize documentation | PARTIALLY_VERIFIED; policy/source/phase documentation prepared; handbook-dependent requirements and owner approvals remain open |
 | SET-010 — Create evidence structure | VERIFIED for infrastructure; historical evidence gaps remain open |
 | SET-011 — Create GitHub Project | BLOCKED; local setup artifacts and public inventory prepared, Projects access and approval pending |
@@ -26,6 +26,10 @@
 | SET-013 — Create brand assets | PARTIALLY_VERIFIED; owner selected Concept A and authorized local variants/icons, now prepared and verified. Rights review and publication/integration remain open |
 | SET-014 — Review initial files | PARTIALLY_VERIFIED; local review and five corrections verified, authenticated GitHub and environment gaps remain |
 | SET-015 — Complete setup handover | VERIFIED (assessment scope); Phase 000 remains BLOCKED; Phase 001 CONDITIONAL_PREPARATION_ONLY |
+
+## Owner decision continuation — 2026-12-14
+
+The owner confirmed Handbook V3.0 as complete and authoritative after the actual PDF's SHA-256 matched the inspected copy; approved MNR-001–MNR-030 and the fractional organizational crosswalk; selected Python 3.14.7 as a candidate; approved MIT for original owner-authored software contributions; and retained MANORAX provisionally while requesting assessment of a permissible commercial-clearance deferral. See [owner decision record](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md). The Handbook and license-intent gates are resolved within their stated scope; no deferral, installation, phase acceptance, or progression is granted. Phase 000 remains BLOCKED.
 
 ## Accepted decision
 

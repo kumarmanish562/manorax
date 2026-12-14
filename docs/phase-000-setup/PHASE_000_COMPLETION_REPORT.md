@@ -28,4 +28,9 @@ After this assessment snapshot, the owner selected Concept A - Elbow M and autho
 
 ## SET-015 current continuation — 2026-12-05
 
-The current continuation uses model `gpt-6.1-sol`; reasoning effort was `NOT_EXPOSED`. Current local `dev` HEAD and cached `origin/dev` are `33e29ba66b0fc56dde368189e8e18b895d4faf76`. The prior dated public dev readback agrees; a fresh remote request was unavailable. The main-ref conflict is retained. The supplied continuation prompt is preserved as `PROMPT_002.md`; `PROMPT_001.md` remains unchanged. Current local verification results and limitations are in the dated JSON capture and SET-015 records. No commit, push, tag, phase acceptance, milestone closure, or Phase 001 start occurred in this continuation.
+
+## Owner decision continuation — 2026-12-14
+
+The owner confirmed Handbook V3.0 as authoritative and complete after the actual external PDF's SHA-256 matched the existing inspected copy. The owner approved MNR-001–MNR-030 as project work-unit labels and fractional labels as organizational subdivisions; approved MIT for original owner-authored software contributions; selected Python 3.14.7 as a candidate only; and reaffirmed MANORAX as provisional while requesting assessment of permissible commercial-clearance deferral. See the [decision record](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md).
+
+The Handbook source authority, mapping approval, and scoped license-intent decisions are recorded. Other Phase 000 blockers remain; no deferral, persistent installation, Phase 000 baseline acceptance, Phase 001/002 authorization, or Git publication is granted. Phase 000 remains BLOCKED; Phase 001 remains unstarted; Phase 002 remains unauthorized.

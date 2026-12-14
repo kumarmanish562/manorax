@@ -6,7 +6,7 @@ Status is carried from the current source registers and MNR-003.11 audit; this d
 
 | ID | Current status | Closure evidence / action | Transition impact |
 |---|---|---|---|
-| DEP-001 | BLOCKED | Supply and verify complete authoritative Handbook V3.0/backlog; reconcile content, identifiers and approval | Critical; blocks requirements and phase entry/closure |
+| DEP-001 | RESOLVED — owner-confirmed source | Handbook V3.0 copy hash matched and authority/completeness confirmed; continue using it for reconciliation. Requirements conflicts remain tracked under DEP-011/HRC. | Source identity gate resolved; does not alone authorize phase entry |
 | DEP-002 | OPEN | Resolve Phase 000 mandatory blockers; owner acceptance/formal prior handover and explicit Phase 001 authorization | Critical; no formal phase entry/closure |
 | DEP-003 | OPEN | Verify exact official event/edition, eligibility, date/time zone, rubric, deliverables and submission procedure | Compliance and schedule unknown |
 | DEP-004 | IN_PROGRESS | Confirm supported execution target/dependencies and perform authorized compatibility checks | Technical experiments not reproducible yet |
@@ -14,11 +14,11 @@ Status is carried from the current source registers and MNR-003.11 audit; this d
 | DEP-006 | OWNER_VERIFICATION_REQUIRED | Owner provides sanitized evidence of actual ChatGPT Project/settings and source access | Collaboration setup unverified |
 | DEP-007 | BLOCKED | Authorized authenticated GitHub Projects evidence/change | Phase 000 project management incomplete |
 | DEP-008 | OPEN | Complete naming namespace/domain/trademark/store/commercial checks | Provisional name cannot be cleared |
-| DEP-009 | OWNER_APPROVAL_REQUIRED | Owner records explicit license decision | No owner license intent inferred |
+| DEP-009 | OWNER_APPROVED — scoped | MIT approved for original owner-authored software contributions; see license decision | Third-party/asset rights and publication authorization remain separate |
 | DEP-010 | OPEN | Resolve artwork rights/distribution and remaining contrast items; separate publication/integration decision | Production brand use constrained |
 | DEP-011 | PARTIALLY_VERIFIED | Reconcile identity/source hierarchy/handbook-dependent docs | Source/requirements consistency incomplete |
 | DEP-012 | OPEN | Preserve historical prompt/session/model/provenance gaps; capture future evidence contemporaneously | Limits retrospective evidence claims |
-| DEP-013 | UNVERIFIED | Owner confirms authoritative MNR task crosswalk or supplies source; preserve prompt history | Task-level provenance ambiguous |
+| DEP-013 | OWNER-APPROVED (administrative crosswalk) | MNR-001–MNR-030 accepted as work-unit labels; fractional labels retained as subdivisions; preserve remaining HRC conflicts | No one-to-one equivalence or historical relabeling |
 | DEP-014 | OPEN — input pending | Owner supplies genuine founder problem/workflow account; consent/authorization for later observation as applicable | Problem and workflow validation absent |
 
 ## Task evidence and workstream gaps

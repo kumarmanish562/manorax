@@ -34,3 +34,7 @@ These proposed subordinate identifiers supplement, and do not replace, the maste
 - Official branding and commercial use remain subject to review.
 - SET-002 remains incomplete until its verification work has genuine evidence.
 - Revisit this decision before final commercial branding.
+
+## Owner confirmation — 2026-12-14
+
+The owner reaffirmed retaining MANORAX as the provisional development name and directed that the permissibility of a commercial-clearance deferral be assessed. This is not approval of a deferral and does not establish trademark clearance, ownership, or unrestricted commercial use. Existing SET-002 checks remain open; see [owner decision confirmation](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md).

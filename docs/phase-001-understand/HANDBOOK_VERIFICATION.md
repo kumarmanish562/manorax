@@ -12,11 +12,15 @@
 | SHA-256 | `F01D0B201562021E1BC041E99BA0116CC9D843C967C77557148C4395AE912CED` |
 | Readability | `pypdf` extracted text from all 21 pages; 69,307 extracted characters |
 | PDF metadata | Title: MANORAX – Complete Development Handbook; author: Manorax project; Creator: Writer; Producer: LibreOffice 25.2.3.2; CreationDate `D:20261203064117Z` |
-| Authority | Owner-supplied copy; owner confirmation of authoritative completeness/provenance still required |
+| Authority | Owner confirmed this complete PDF as the authoritative Handbook V3.0 on 2026-12-14; see [owner decision confirmation](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md) |
 | Visual inspection | NOT_RUN; no PDF renderer was available and none was installed |
 | Prompt | Attachment `41251cac-c70f-4e14-ad64-fc07436803c9/Pasted text.txt` |
 
 The SHA-256 identifies these bytes; it does not establish authorship, authority, or completeness. The printed contents list and extracted text identify nineteen numbered chapters. The PDF was not copied, altered, or added to Git.
+
+## Owner confirmation — 2026-12-14
+
+The actual PDF at the recorded external path was re-hashed on 2026-12-14. Its SHA-256 matched the value above exactly. The owner explicitly confirmed that this PDF is complete and authoritative for MANORAX. The owner decision closes the previously missing authority/completeness confirmation for this copy. The file remains outside the repository; visual rendering was not performed. The separately published competition rulebook and remaining requirements-conflict dispositions are not covered by this confirmation.
 
 ## Chapter review
 

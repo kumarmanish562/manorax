@@ -9,6 +9,10 @@
 - Model identifier / reasoning effort: unavailable in session metadata; not recorded
 - Commit: none
 
+## Owner-supplied source follow-up — 2026-12-14
+
+The 2026-12-03 repository-only search below remains historically accurate for its scope/date. A complete Handbook V3.0 PDF was subsequently supplied outside the repository, inspected as recorded in `docs/phase-001-understand/HANDBOOK_VERIFICATION.md`, and owner-confirmed authoritative/complete on 2026-12-14. The actual file's freshly computed SHA-256 matched that record. The former source-unavailable status is superseded for current status; the file remains external and the supplied competition rulebook is separate. See [owner decision confirmation](../OWNER_DECISION_CONFIRMATION_2026-12-14.md).
+
 ## Search results
 
 Repository inventory included `README.md`, `LICENSE`, `AGENTS.md`, existing project/phase documentation, ADR-0001, and evidence records. No handbook PDF, DOCX, Markdown, text, or archive was present. The user-supplied SET-005 record independently reports that the source was searched for among accessible files/attachments and not found. This log does not claim access to other private attachment stores beyond the supplied content and repository.

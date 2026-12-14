@@ -1,10 +1,10 @@
 # SET-006 Development Environment Setup
 
-**Status:** Inspection in progress; no software installed or system configuration changed.
+**Status:** Inspection in progress; Python 3.14.7 selected by owner as candidate target; no persistent environment or system configuration changed by this continuation.
 
 ## Provisional tool targets
 
-The versions below come from the supplied SET-006 plan and remain provisional until Handbook V3.0 is available. Antigravity is the requested primary IDE; do not install VS Code or another IDE, and do not duplicate a functional Codex integration.
+The versions below come from the supplied SET-006 plan. The owner has confirmed Handbook V3.0 authority and selected Python 3.14.7 as a candidate; final compatibility validation remains required. Antigravity is the requested primary IDE; do not install VS Code or another IDE, and do not duplicate a functional Codex integration.
 
 | Tool | Target / status |
 | --- | --- |
@@ -13,7 +13,7 @@ The versions below come from the supplied SET-006 plan and remain provisional un
 | WinGet | Current stable; command not found |
 | Git | Current stable 2.x |
 | Node.js / npm | Node 24.x LTS and compatible npm |
-| Python / pip | Python 3.13.x and compatible pip |
+| Python / pip | Python 3.14.7 selected as candidate; compatibility validation pending |
 | Chrome | Current stable |
 | Docker / Compose | Current supported stable |
 | WSL | WSL 2 |
@@ -27,13 +27,13 @@ This run was read-only. Before installing/updating software, changing PATH, enab
 
 ## Pending installation/configuration plan
 
-No commands below have been run. The handbook is still unavailable, so versions are provisional. WinGet is not currently available, therefore exact package metadata/version cannot yet be queried. If approved, first install/repair Microsoft App Installer (WinGet) from the Microsoft Store, then inspect each exact package with `winget show --id <ID> --exact` and confirm the resolved version before installing.
+No commands below have been run as a persistent-environment installation. Handbook V3.0 is owner-confirmed; Python 3.14.7 is the candidate target. Prior disposable-environment smoke results are recorded in `SMOKE_TESTS.md`; those tested package versions are not an approved persistent dependency lock. WinGet is not currently available, therefore exact package metadata/version cannot yet be queried. If the owner approves the exact install batch, inspect each exact package/version before installation.
 
 | Item | Current finding | Proposed source/action | Permission boundary |
 | --- | --- | --- | --- |
 | PowerShell 7 | PowerShell 5.1 present; `pwsh` absent | Official [PowerShell install guide](https://learn.microsoft.com/powershell/); after WinGet is available, inspect `Microsoft.PowerShell`, then `winget install --id Microsoft.PowerShell --exact`. | Owner approval before install; check elevation requirement shown by installer. |
 | WinGet | Command absent | Microsoft Store → App Installer (official package); verify `winget --version` afterward. | Owner approval; Store/installer may require user confirmation. |
-| Python 3.13 | Python 3.14.7 present; `py -3.13` reports no suitable runtime | Official [Python Windows downloads](https://www.python.org/downloads/windows/) or inspect exact `Python.Python.3.13` package before `winget install --id Python.Python.3.13 --exact`. | Owner approval; do not remove 3.14 or change PATH without separate approval. |
+| Persistent Python environment | Python 3.14.7 candidate present; no persistent project venv | After a separate exact install approval, create a project-local venv with the selected interpreter and install only an approved, version-pinned dependency set. | Candidate decision recorded; exact persistent package/install approval still required; no global install or PATH change. |
 | Docker Engine | Docker CLI/Compose installed; daemon named pipe unavailable | Open existing Docker Desktop through its UI, review its startup/WSL backend status, then rerun `docker version`. Do not reinstall. | Owner action/approval for GUI start or system/backend changes; WSL/CIM access is currently restricted. |
 | Playwright smoke dependencies | Package imports absent | After approval, in an isolated temporary venv run `python -m pip install fastapi sqlalchemy pydantic pytest playwright`, `python -m pip check`, then `python -m playwright install chromium`; run `scripts/smoke_playwright.py`. | Separate approval for package and browser downloads. No global install. |
 | Docker hello-world | Not run | After engine is verified and image pull approved: `docker run --rm hello-world`. | Approval required before image download/container execution. |
@@ -79,6 +79,6 @@ Direct ps1 execution was policy-blocked although the wrapper returned 0; recorde
 
 Actual model: gpt-6.1-sol; effort NOT_EXPOSED. Existing model used for bounded inspection/troubleshooting; no model switch. Runtime exposes workspace-write for MANORAX, restricted network and automatic escalation review. Auth readiness and IDE configuration NOT_VERIFIED. No secret files or browser profiles inspected. Docker emitted config access warnings; config content was not read.
 
-No software, packages, browser binaries or images installed/downloaded; no PATH, system, Git identity or repository configuration changed. The existing approval-dependent installation plan remains pending: PowerShell 7/WinGet, side-by-side Python 3.13, isolated smoke dependencies/browser, Docker/WSL configuration. Vendor versions/support not freshly verified. Handbook targets remain provisional; SET-002/003/004 remain open and SET-005 BLOCKED.
+No software, packages, browser binaries or images were installed/downloaded by the 2026-12-14 owner-decision activity; no PATH, system, Git identity or repository configuration was changed. An approval-dependent persistent Python environment remains pending, using Python 3.14.7 as the owner-selected candidate and a separately approved, pinned dependency set. Other proposed items (PowerShell 7/WinGet, Docker/WSL configuration) remain subject to exact necessity and owner approval. Handbook V3.0 is now owner-confirmed authoritative; SET-003/004 settings and SET-006 runtime gates remain open.
 
 SET-007 handover: Git is available; identity/authentication/editor integration require separate verification. No commit or push performed; environment completion not established.

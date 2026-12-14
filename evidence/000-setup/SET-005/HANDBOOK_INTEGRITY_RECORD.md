@@ -1,5 +1,14 @@
 # Handbook Integrity Record — EVD-000-005
 
+## Current status — 2026-12-14
+
+- Status: VERIFIED for source identity, integrity, content review and owner-confirmed authority/completeness.
+- External source: `C:\Users\qmani\Downloads\MANORAX_Complete_Development_Handbook_v3.pdf` (not copied into the repository).
+- Format/size/page count: PDF / 791,418 bytes / 21 pages.
+- SHA-256: `F01D0B201562021E1BC041E99BA0116CC9D843C967C77557148C4395AE912CED`; freshly computed and matched the existing verification record on 2026-12-14.
+- Owner confirmation: the project owner confirmed this copy is complete and authoritative on 2026-12-14; see [decision confirmation](../OWNER_DECISION_CONFIRMATION_2026-12-14.md).
+- Limitations: visual rendering was NOT_RUN; the source remains outside the repository. This update supersedes the dated 2026-12-03 discovery result below without rewriting it.
+
 - Required source: Manorax Complete Development Handbook V3.0
 - Status: BLOCKED — source file not present in the authorized workspace inventory
 - Original filename/location: NOT_AVAILABLE

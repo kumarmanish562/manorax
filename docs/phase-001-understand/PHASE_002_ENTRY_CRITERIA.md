@@ -4,8 +4,8 @@ The P2E labels below come from the owner-supplied MNR-003.12 brief. They are pro
 
 | ID | Entry condition | Actual status | Evidence / closure requirement |
 |---|---|---|---|
-| P2E-001 | Mandatory Phase 000 dependencies resolved | NOT MET | Phase 000 blocked; DEP-001/002 and BLKs remain open |
-| P2E-002 | Handbook and requirements verified/approved | NOT MET | DEP-001 blocked; no approved detailed P0 baseline |
+| P2E-001 | Mandatory Phase 000 dependencies resolved | NOT MET | Phase 000 remains blocked; DEP-002, DEP-003, DEP-004 and other blockers remain open |
+| P2E-002 | Handbook and requirements verified/approved | NOT MET | Handbook source and MNR mapping owner-approved 2026-12-14; detailed requirements/P0 baseline and remaining conflict dispositions are not approved |
 | P2E-003 | Applicable competition requirements reconciled | NOT MET | DEP-003 open; exact edition/rules unverified |
 | P2E-004 | Required research evidence available | NOT MET | Personal workflow, baseline, participant findings absent |
 | P2E-005 | Mandatory feasibility experiments evaluated | NOT MET | P-EXP-001–012 not run; 0/12 |
@@ -18,6 +18,6 @@ The P2E labels below come from the owner-supplied MNR-003.12 brief. They are pro
 | P2E-012 | Required Git traceability established | PARTIAL | MNR-003.11 commits verified/pushed; broader account/remote visibility not inferred |
 | P2E-013 | Phase 001 audit reviewed | SATISFIED FOR AUDIT ONLY | MNR-003.11 accepted at Gate B; audit recommendation remains NO-GO |
 | P2E-014 | Handover package validated | SATISFIED FOR LOCAL DOCUMENTATION VALIDATION; GATE B PENDING | Local checks passed for this package; human MNR-003.12 Gate B review remains pending |
-| P2E-015 | Formal owner authorization for progression | NOT MET | No Phase 001 closure or Phase 002 start authorization exists |
+| P2E-015 | Formal owner authorization for Phase 002 entry/progression | NOT MET | Owner authorized conditional planning preparation on 2026-12-14 only; Phase 001 closure and formal Phase 002 entry authorization remain absent |
 
-**Decision:** mandatory entry conditions are not met. Phase 002 is **NO-GO / NOT AUTHORIZED**. A separate formal owner progression decision is required only after mandatory blockers have actually been resolved.
+**Formal entry decision:** mandatory entry conditions are not met. Formal Phase 002 entry is **NO-GO / NOT AUTHORIZED**. Separately, the owner authorized conditional planning preparation on 2026-12-14; this does not waive entry criteria or authorize implementation. A separate formal progression decision is required after mandatory blockers have actually been resolved.

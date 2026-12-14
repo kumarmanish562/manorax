@@ -12,9 +12,9 @@ Phase 000: **BLOCKED**. Assessment: [SET-015 verified for assessment scope](SET0
 
 ## Sources and actual readiness
 
-Original Handbook V3.0 and original MNR backlog are unavailable; BASE-01–15 is an interim administrative baseline, not original MNR criteria. MNR-001 remains only as cited in existing owner instructions. GitHub Project, actual ChatGPT settings, contest edition rules, license approval, production brand approval, and full environment functionality are unresolved. See [master source register](../master/MASTER_SOURCE_REGISTER.md), [blockers](PHASE_000_BLOCKER_REGISTER.md), [evidence index](../../evidence/000-setup/PHASE_EVIDENCE_INDEX.md).
+The owner-confirmed Handbook V3.0 is available as an external PDF with matching SHA-256 documented in [Handbook verification](../phase-001-understand/HANDBOOK_VERIFICATION.md). The owner approved MNR-001–MNR-030 as work-unit labels and fractional labels as organizational subdivisions; crosswalk limitations are in [DEP-013 mapping reconciliation](../../evidence/001-understand/DEP-013/MAPPING_RECONCILIATION_DRAFT.md). BASE-01–15 remain interim administrative labels, not original Handbook identifiers. The full Phase 000 implementation plan is not present, so no SET-to-MNR item-level mapping is inferred. GitHub Project, actual ChatGPT settings, contest edition rules, production brand approval, and full environment functionality remain unresolved. Scoped MIT approval is recorded, but publication is not authorized. See [master source register](../master/MASTER_SOURCE_REGISTER.md), [blockers](PHASE_000_BLOCKER_REGISTER.md), and [owner decision record](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md).
 
-Recorded environment: Node 24.21.0, npm 11.19.0, Python 3.14.7, Git 2.56.1, SQLite 3.50.4. Application dependencies are absent; Docker Engine, WSL access, Playwright launch and actual Antigravity integration are not verified. Use existing repository governance in `AGENTS.md` and `docs/master/`, subject to source/handbook reconciliation.
+Recorded environment: Node 24.21.0, npm 11.19.0, Python 3.14.7 (owner-selected candidate), Git 2.56.1, SQLite 3.50.4. Disposable-environment package/API/Pytest/Playwright smoke results are documented, but the venv was removed and those dependencies are absent from the currently inspected global Python. No persistent project environment exists. Docker Engine, WSL access and actual Antigravity integration remain unverified. Use existing repository governance in `AGENTS.md` and `docs/master/`; final compatibility and requirements reconciliation remain outstanding.
 
 ## Proposed Phase 001 scope (not original MNR tasks)
 
@@ -22,7 +22,7 @@ If separately authorized after gates are satisfied, Phase 001 may investigate: r
 
 ## Starting conditions and evidence
 
-Before formal start: supply and verify the original Handbook V3.0 and backlog; resolve mandatory Phase 000 blockers; reconcile interim requirements and source authority; verify environment and repository access; confirm applicable competition rules; secure owner acceptance and explicit phase authorization. Record sources, dates, methods, consent, limitations, and evidence for every later research claim. Do not publish personal/interview data.
+Before formal start: resolve remaining mandatory Phase 000 blockers; reconcile requirements/conflicts using the owner-confirmed Handbook; verify required environment and repository access; confirm applicable competition rules; secure owner acceptance and explicit phase authorization. Record sources, dates, methods, consent, limitations, and evidence for every later research claim. Do not publish personal/interview data.
 
 Recommended effort: Medium for research synthesis; High only for genuinely complex analysis. This is guidance, not an actual model setting. Actual Phase 001 model/effort must be logged when exposed. No owner acceptance or authorization is recorded in this handover.
 

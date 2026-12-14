@@ -60,6 +60,10 @@ The Playwright smoke script stopped at the missing import; Chromium launch/DOM, 
 
 **SET-006 / DEP-004 status remains IN_PROGRESS; BLK-04 remains OPEN.** No package, browser binary, Docker image, or system setting was installed/changed. See [current validation report](VALIDATION_REPORT.md), [tool version register](TOOL_VERSION_REGISTER.md), and [smoke results](SMOKE_TESTS.md). Phase 000/001 status is unchanged.
 
+## Owner decision continuation — 2026-12-14
+
+The owner selected Python 3.14.7 as the candidate development target, subject to final compatibility validation. This does not authorize creating a persistent environment or installing packages/browser binaries. The recorded disposable-environment packages, tests, and Chromium/DOM smoke are preserved in [SMOKE_TESTS.md](SMOKE_TESTS.md); the temporary venv was removed. Python 3.14.7 is present globally, but the imports are absent from the currently inspected global interpreter. Prepare a version-pinned persistent environment proposal and request separate exact installation approval. DEP-004 remains IN_PROGRESS and BLK-04 remains OPEN.
+
 ### DEP-004 Gate B follow-up — 2026-12-13
 
 Owner-approved candidate packages were installed only in a disposable venv, and approved Playwright Chromium was downloaded to the user's local cache. `pip check`, imports, a minimal FastAPI/Pydantic/SQLAlchemy check, one Pytest test, and the local Playwright DOM smoke passed. The venv was removed; the browser cache remains. A Starlette TestClient deprecation warning recommends `httpx2`. These bounded smoke checks do not clear environment-wide gates or validate an application. Docker Engine, WSL/CIM access, Python 3.13, PowerShell policy, browser extension readiness, hardware details, and unavailable Handbook V3.0 remain outstanding. SET-006 / DEP-004 remain IN_PROGRESS, BLK-04 remains OPEN; no handover or phase advancement is authorized by these results.

@@ -13,6 +13,10 @@
 
 No screenshots, downloaded installers, container logs, or Playwright logs were captured. See `docs/phase-000-setup/SET006_STATUS.md` for remaining work.
 
+## Owner decision continuation — 2026-12-14
+
+The owner selected Python 3.14.7 as a candidate, subject to compatibility validation. This does not authorize a persistent environment install. Preserve the existing disposable-environment and Chromium/DOM smoke results in `docs/phase-000-setup/SMOKE_TESTS.md`; no test was rerun for this decision record. See [owner decision confirmation](../OWNER_DECISION_CONFIRMATION_2026-12-14.md).
+
 ## DEP-004 Gate A evidence refresh — 2026-12-13
 
 | Evidence | Actual result | Limits |
