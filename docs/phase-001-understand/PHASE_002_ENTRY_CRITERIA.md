@@ -18,6 +18,6 @@ The P2E labels below come from the owner-supplied MNR-003.12 brief. They are pro
 | P2E-012 | Required Git traceability established | PARTIAL | MNR-003.11 commits verified/pushed; broader account/remote visibility not inferred |
 | P2E-013 | Phase 001 audit reviewed | SATISFIED FOR AUDIT ONLY | MNR-003.11 accepted at Gate B; audit recommendation remains NO-GO |
 | P2E-014 | Handover package validated | SATISFIED FOR LOCAL DOCUMENTATION VALIDATION; GATE B PENDING | Local checks passed for this package; human MNR-003.12 Gate B review remains pending |
-| P2E-015 | Formal owner authorization for progression | NOT MET | No Phase 001 closure or Phase 002 start authorization exists |
+| P2E-015 | Formal owner authorization for Phase 002 entry/progression | NOT MET | Owner authorized conditional planning preparation on 2026-12-14 only; Phase 001 closure and formal Phase 002 entry authorization remain absent |
 
-**Decision:** mandatory entry conditions are not met. Phase 002 is **NO-GO / NOT AUTHORIZED**. A separate formal owner progression decision is required only after mandatory blockers have actually been resolved.
+**Formal entry decision:** mandatory entry conditions are not met. Formal Phase 002 entry is **NO-GO / NOT AUTHORIZED**. Separately, the owner authorized conditional planning preparation on 2026-12-14; this does not waive entry criteria or authorize implementation. A separate formal progression decision is required after mandatory blockers have actually been resolved.

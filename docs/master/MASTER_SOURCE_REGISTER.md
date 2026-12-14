@@ -18,7 +18,7 @@ Administrative source IDs below are proposed traceability labels, not original h
 | SRC-012 | SET-010 task instructions and current evidence records | Owner-supplied task source and current repository artifacts | Evidence governance scope; historical gaps remain open and no SET-011 work is authorized here. |
 | SRC-013 | SET-011 task brief and public GitHub inventory | Owner-supplied scope and observed public API results | Prompt and observations in `evidence/000-setup/SET-011/`. Projects authentication and actual configuration remain unverified. |
 | SRC-014 | Build with Codex public program | Official candidate program | [GeeksforGeeks program page](https://www.geeksforgeeks.org/build-with-codex) and [SET-012 source register](../../evidence/000-setup/SET-012/SOURCE_REGISTER.md). Edition match and separate contest rules are unresolved. |
-| SRC-015 | SET-014 scope and repository observations | Owner task and observed local/public results | [EVD-000-014](../../evidence/000-setup/SET-014/EVIDENCE_REGISTER.md) records the file and Git audits. Authenticated GitHub settings and missing Handbook remain unresolved. |
+| SRC-015 | SET-014 scope and repository observations | Owner task and observed local/public results | [EVD-000-014](../../evidence/000-setup/SET-014/EVIDENCE_REGISTER.md) records the file and Git audits. The Handbook source is owner-confirmed; authenticated GitHub settings and source-access configuration remain unresolved. |
 | SRC-016 | SET-015 completion assessment | Owner-supplied brief and workspace observations | `docs/phase-000-setup/PHASE_000_COMPLETION_REPORT.md`; assessment only, not a replacement for original handbook or owner acceptance. |
 
 ## Source hierarchy — proposed for owner confirmation
@@ -42,7 +42,7 @@ The exact precedence and conflict procedure require owner confirmation. Until co
 - Verify actual shared ChatGPT Project source accessibility under SET-003/SET-005.
 - Obtain owner confirmation of the proposed source hierarchy and conflict-handling procedure.
 - Handbook architecture placeholder: `docs/master/HANDBOOK_ARCHITECTURE_REFERENCE.md` (blocked).
-- Handbook requirements traceability placeholder: `docs/master/REQUIREMENTS_TRACEABILITY_MATRIX.md` (blocked).
+- Handbook requirements traceability: `docs/master/REQUIREMENTS_TRACEABILITY_MATRIX.md` (currently interim BASE rows; source-derived traceability is to be drafted during conditional Phase 002 planning and remains subject to owner review).
 
 
 SET-012 refresh (2026-12-04): SRC-014 remains a candidate program source. Current access is CRS-014 in [competition source register](../../evidence/000-setup/SET-012/SOURCE_REGISTER.md). Exact owner-event equivalence/applicable rulebook remains unavailable. Current owner brief is preserved as PROMPT_002; it does not replace official terms.

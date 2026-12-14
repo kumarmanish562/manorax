@@ -1,6 +1,6 @@
 # Handbook Requirements Traceability Matrix
 
-**Status: PARTIALLY_PREPARED; handbook traceability BLOCKED.** The original Complete Development Handbook V3.0 is unavailable, so no handbook requirements, acceptance criteria, or original MNR mappings can be extracted. The interim trace rows below derive from owner-supplied `MASTER_PROJECT_INSTRUCTIONS.md`; they are not original handbook or MNR requirements.
+**Status: PARTIALLY_PREPARED; source-confirmed requirements traceability is pending.** The owner confirmed the external Complete Development Handbook V3.0 complete and authoritative on 2026-12-14. This matrix still contains only interim BASE rows derived from `MASTER_PROJECT_INSTRUCTIONS.md`; those rows are not original Handbook requirements. The source-derived requirements register and approved MNR work-unit crosswalk are recorded separately; a full requirements-to-acceptance trace is to be prepared during conditional Phase 002 planning and remains subject to owner review.
 
 The interim `BASE-*` requirements in `REQUIREMENTS_BASELINE.md` derive from owner-supplied project instructions only. They are not handbook requirements and are not mapped to unverified original MNR tasks.
 
@@ -22,6 +22,6 @@ The interim `BASE-*` requirements in `REQUIREMENTS_BASELINE.md` derive from owne
 | BASE-14 | Competition deliverables (public repository, Codex evidence pack, live URL or runnable release) | 000–009 | Not mapped | `MASTER_PROJECT_INSTRUCTIONS.md` §3 | Owner-supplied; official rules NOT_VERIFIED; implementation state mixed and recorded in task status | Verify official requirements under SET-012; no release claimed |
 | BASE-15 | Follow phases 000–009 and entry/exit/handover rules | 000–009 | SET-001–015 supplement referenced MNR-001 | `MASTER_PROJECT_INSTRUCTIONS.md` §§4, 10 | Policy documented; phase completion not implied | Handbook and phase-specific approvals remain dependencies |
 
-When the original is supplied, create one row per requirement and preserve source terminology and IDs. Record classification, acceptance criteria, dependencies, phase, MNR linkage, and exact page/section. Track discrepancies against owner-approved instructions separately for review. BASE IDs are temporary administrative trace labels and must not be treated as Handbook or MNR identifiers.
+For Phase 002 planning, create one row per selected source requirement and preserve source terminology and IDs. Record classification, acceptance criteria, dependencies, phase, MNR linkage, and exact page/section. Track discrepancies against owner-approved instructions separately for review. BASE IDs are temporary administrative trace labels and must not be treated as Handbook or MNR identifiers. The source's proposals remain subject to separate owner approval.
 
 Phase associations are administrative planning suggestions from the documented lifecycle, not approved handbook task mappings. Row content and source sections were reviewed on 2026-12-04. A documented requirement does not establish implemented behavior.

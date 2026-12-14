@@ -1,6 +1,6 @@
 # Handbook Requirements Register — Conditional
 
-**Source:** owner-supplied Complete Development Handbook V3.0 PDF, SHA-256 `F01D0B201562021E1BC041E99BA0116CC9D843C967C77557148C4395AE912CED`. Page references refer to the 21-page supplied copy. The source describes its architecture, requirements and acceptance targets as proposed. Owner confirmation of authority and approval remains pending. These are not implementation results.
+**Source:** owner-supplied Complete Development Handbook V3.0 PDF, SHA-256 `F01D0B201562021E1BC041E99BA0116CC9D843C967C77557148C4395AE912CED`. Page references refer to the 21-page supplied copy. The owner confirmed the copy complete and authoritative on 2026-12-14. The source describes its architecture, requirements and acceptance targets as proposed; project approval of individual requirements remains pending. These are not implementation results.
 
 ## Functional requirements
 

@@ -11,14 +11,15 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Project Status Register](PROJECT_STATUS.md) — current Phase 000 task status summary.
 - [ADR index and template](../decisions/README.md) — decision-record structure.
 - [ADR-0001](../decisions/ADR-0001-PROVISIONAL-NAME.md) — accepted provisional project name decision.
-- [License Decision](../decisions/LICENSE_DECISION.md) — MIT approval remains pending.
+- [License Decision](../decisions/LICENSE_DECISION.md) — owner approved MIT intent for original owner-authored software contributions only; third-party/assets and publication remain separate.
 
 ## Requirements, plan, and engineering
 
 - [Interim Requirements Baseline](REQUIREMENTS_BASELINE.md) — owner-instruction-derived interim requirements.
-- [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — handbook traceability blocked.
-- [MNR Backlog Register](MNR_BACKLOG_REGISTER.md) — original backlog unknown beyond referenced MNR-001.
+- [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — BASE rows are interim; Handbook-derived traceability remains to be completed during conditional planning.
+- [MNR Backlog Register](MNR_BACKLOG_REGISTER.md) — owner-confirmed Handbook work units MNR-001–MNR-030 and approved topic-level administrative crosswalk; per-unit criteria remain source-bounded.
 - [Development Roadmap](DEVELOPMENT_ROADMAP.md) — owner-supplied ten-phase sequence; detailed plans pending.
+- [Phase 002 Plan](../phase-002-plan/README.md) and [Part A, Sections 2–5](../phase-002-plan/) — conditional planning drafts; formal Phase 002 entry remains unmet.
 - [Competition Compliance Matrix](COMPETITION_COMPLIANCE_MATRIX.md) — owner baseline, candidate program findings and official requirements pending.
 - [GitHub Issue Register](GITHUB_ISSUE_REGISTER.md) — public issue inventory and unpublished setup drafts.
 - [Technology Stack](TECHNOLOGY_STACK.md) — proposed stack and observed-status distinction.
@@ -26,7 +27,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Documentation Standards](DOCUMENTATION_STANDARDS.md) — writing, provenance, link, and evidence rules.
 - [Risk Register](RISK_REGISTER.md) — open Phase 000 and future design risks.
 - [Phase Handover Protocol](PHASE_HANDOVER_PROTOCOL.md) — entry/exit and handover criteria.
-- [Phase 001 Handbook V3.0 verification](../phase-001-understand/HANDBOOK_VERIFICATION.md) — owner-supplied copy inspected; authority and approval pending.
+- [Phase 001 Handbook V3.0 verification](../phase-001-understand/HANDBOOK_VERIFICATION.md) — external copy inspected and owner-confirmed authoritative/complete; source conflicts and access limitations remain recorded.
 - [Phase 001 research register](../phase-001-understand/RESEARCH_REGISTER.md), [source register](../phase-001-understand/SOURCE_REGISTER.md), and [experiment register](../phase-001-understand/EXPERIMENT_REGISTER.md) — tracking infrastructure; execution remains gated.
 - [Phase 001 workflow register](../phase-001-understand/PERSONAL_WORKFLOW_REGISTER.md), [provisional workflow record](../phase-001-understand/SELECTED_WORKFLOW.md), and [manual procedure template](../phase-001-understand/MANUAL_WORKFLOW_PROCEDURE.md) — conditional preparation; no personal workflow is confirmed.
 - [Phase 001 baseline protocol](../phase-001-understand/BASELINE_MEASUREMENT_PROTOCOL.md) and [pending baseline report](../phase-001-understand/BASELINE_MEASUREMENT.md) — methodology prepared; no trials or measurements recorded.
@@ -53,7 +54,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [MNR-003.10 conditional MVP recommendation](../phase-001-understand/MVP_RECOMMENDATION.md), [feature register](../phase-001-understand/MVP_FEATURE_REGISTER.md), [structured candidate dataset](../../evidence/001-understand/MNR-003.10/mvp-prioritization.csv), [prioritization method](../phase-001-understand/MVP_PRIORITIZATION_MATRIX.md), [scope proposal](../phase-001-understand/MVP_SCOPE_PROPOSAL.md), [acceptance criteria](../phase-001-understand/MVP_ACCEPTANCE_CRITERIA.md), [evidence matrix](../phase-001-understand/MVP_EVIDENCE_MATRIX.md), [optional/deferred features](../phase-001-understand/DEFERRED_FEATURES.md), [risk register](../phase-001-understand/MVP_RISK_REGISTER.md), and [scope-change status](../phase-001-understand/SCOPE_CHANGE_PROPOSALS.md) — no ratings/effort estimates assigned; scope not approved.
 - [MNR-003.11 phase review](../phase-001-understand/PHASE_001_REVIEW.md), [audit report](../phase-001-understand/PHASE_001_AUDIT_REPORT.md), [deliverable matrix](../phase-001-understand/DELIVERABLE_AUDIT_MATRIX.md), [findings](../phase-001-understand/AUDIT_FINDINGS_REGISTER.md), and [closure recommendation](../phase-001-understand/PHASE_001_CLOSURE_RECOMMENDATION.md) — audit accepted at Gate B; commit/push authorized; open mandatory findings remain; Phase 001 remains PLANNED/NO-GO.
 - [MNR-003.11 audit evidence package](../../evidence/001-understand/MNR-003.11/) — task inventory and evidence CSVs, inspection/validation reports, and EVD-001-027.
-- [MNR-003.12 conditional Phase 001 handover](../phase-001-understand/HANDOVER.md), [consolidated report](../phase-001-understand/PHASE_001_REPORT.md), [deliverable register](../phase-001-understand/PHASE_001_DELIVERABLE_REGISTER.md), [completion checklist](../phase-001-understand/PHASE_001_COMPLETION_CHECKLIST.md), [Phase 002 entry criteria](../phase-001-understand/PHASE_002_ENTRY_CRITERIA.md), [input register](../phase-001-understand/PHASE_002_INPUT_REGISTER.md), and [transition record](../phase-001-understand/PHASE_TRANSITION_RECORD.md) — handover prepared; Gate B pending; Phase 001 NO-GO; Phase 002 unauthorized.
+- [MNR-003.12 conditional Phase 001 handover](../phase-001-understand/HANDOVER.md), [consolidated report](../phase-001-understand/PHASE_001_REPORT.md), [deliverable register](../phase-001-understand/PHASE_001_DELIVERABLE_REGISTER.md), [completion checklist](../phase-001-understand/PHASE_001_COMPLETION_CHECKLIST.md), [Phase 002 entry criteria](../phase-001-understand/PHASE_002_ENTRY_CRITERIA.md), [input register](../phase-001-understand/PHASE_002_INPUT_REGISTER.md), and [transition record](../phase-001-understand/PHASE_TRANSITION_RECORD.md) — handover prepared; Gate B pending; Phase 001 NO-GO; conditional Phase 002 planning only authorized, formal entry unmet.
 - [MNR-003.12 evidence package](../../evidence/001-understand/MNR-003.12/) — task inspection, 26-task handover CSV, actual validation and EVD-001-028.
 - [Phase 001 task evidence](../../evidence/001-understand/README.md) — actual task records and limitations.
 
@@ -101,11 +102,11 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Security policy](../../SECURITY.md)
 - [Contribution guide](../../CONTRIBUTING.md)
 - [Changelog](../../CHANGELOG.md)
-- [License decision status](../decisions/LICENSE_DECISION.md); the existing LICENSE text remains owner-approval-required.
+- [License decision status](../decisions/LICENSE_DECISION.md); the existing LICENSE text is unchanged, with owner intent approved for original owner-authored software only.
 
 ## External and unavailable sources
 
-- Original Manorax Complete Development Handbook V3.0: unavailable; SET-005 BLOCKED.
+- Owner-confirmed Manorax Complete Development Handbook V3.0: stored outside the repository; preserve recorded hash/access and reconcile remaining content conflicts.
 - Official competition rules: detailed edition-specific packet pending under SET-012.
 - Actual ChatGPT Project settings and conversation evidence: owner verification required.
 

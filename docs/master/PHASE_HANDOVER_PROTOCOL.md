@@ -12,7 +12,7 @@ Before phase execution, record:
 4. Dependencies, risks, and owner decisions are identified.
 5. Acceptance criteria and validation approach are defined.
 
-If a required handover or source is unavailable, document the gap and remain in readiness mode for dependent work. SET-005 is currently blocked because the original Handbook V3.0 is unavailable.
+If a required handover or source is unavailable, document the gap and remain in readiness mode for dependent work. The owner confirmed the external Handbook V3.0 copy complete and authoritative on 2026-12-14; retain its hash and access limitations in the source record. SET-005 shared-source availability and formal setup acceptance remain separate and incomplete; this confirmation does not satisfy phase entry or exit gates.
 
 ## Phase exit gate
 
