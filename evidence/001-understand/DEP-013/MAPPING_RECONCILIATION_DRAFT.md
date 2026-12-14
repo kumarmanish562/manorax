@@ -1,6 +1,6 @@
 # DEP-013 — Original MNR Task Mapping and Handbook Backlog Reconciliation
 
-**Status:** DRAFT — DEP-013 UNVERIFIED; owner confirmation required
+**Status:** OWNER-APPROVED ADMINISTRATIVE CROSSWALK — topic-level limitations and historical conflicts retained
 **Prepared:** 2026-12-13 (Asia/Calcutta)
 **Purpose:** evidence-based provisional crosswalk; not an approved backlog baseline or phase authorization.
 
@@ -8,7 +8,11 @@
 
 The owner-supplied Handbook V3.0 PDF is now available and was inspected as recorded in [Handbook V3.0 Verification](../../../docs/phase-001-understand/HANDBOOK_VERIFICATION.md). Its bytes are identified there by SHA-256 `F01D0B201562021E1BC041E99BA0116CC9D843C967C77557148C4395AE912CED`. Pages 12–13 contain a day-based MNR-001–MNR-030 plan. The source calls each row a **proposed GitHub issue/work unit** and says to split as needed. This establishes that the labels appear in the supplied copy; it does not establish that the copy is authoritative, complete, approved, or the canonical project backlog.
 
-This draft therefore does not replace or amend the canonical backlog, task tracker, dependency register, conflict register, or requirements baseline. All crosswalks below are topic-level hypotheses based on current fractional task labels and the source's proposed work-unit descriptions. They are **not one-to-one mappings**, do not retroactively relabel prior evidence, and do not close DEP-001, DEP-013, or any phase gate.
+This approved administrative crosswalk does not replace or amend approved requirements or phase scope. Its rows remain topic-level relationships between fractional organizational labels and Handbook work units. They are **not one-to-one mappings** and do not retroactively relabel prior evidence or close any phase gate.
+
+## Owner decision — 2026-12-14
+
+The owner approved the proposed mapping approach: treat MNR-001–MNR-030 in the confirmed Handbook as the accepted project work-unit labels and retain MNR-001.01–MNR-003.12 as organizational subdivisions for tracking. The owner approved this topic-level administrative crosswalk for traceability. Its classifications remain topic overlap, not a claim that fractional IDs occur in the Handbook or correspond one-to-one to source units. Preserve prior prompts, titles, and evidence; do not retroactively rename historical records. This decision does not approve requirements, architecture, implementation, phase completion, or progression. See [consolidated owner decision confirmation](../../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md).
 
 ## Source work units in the supplied Handbook
 
@@ -92,13 +96,12 @@ The source register records a supplied Phase 000 plan as saying SET-001–SET-01
 4. The supplied Phase 000 source says SET-001–SET-015 supplement MNR-001 at group level; no evidenced item-by-item mapping is available.
 5. No mapping in this draft authorizes implementation, changes approved requirements, proves task completion, resolves Phase 000 entry/exit, or authorizes Phase 001/002 progression.
 
-## Owner decisions needed to resolve DEP-013
+## Remaining traceability limits
 
-- Confirm whether this exact PDF, identified by the recorded SHA-256, is the complete and authoritative Handbook V3.0 copy for backlog reconciliation.
-- Confirm whether MNR-001–MNR-030 are the approved original/project backlog IDs or only suggested work-unit labels.
-- Confirm whether MNR-001.01–MNR-003.12 are approved owner-created subdivisions, historical tracking labels only, or a superseded mapping; identify how historical task evidence should be indexed without rewriting it.
-- Confirm whether the reported SET-001–SET-015 group-level supplement relationship is accepted, and supply the referenced Phase 000 plan if item-level traceability is required.
-- Approve or correct this crosswalk and the proposed treatment of conflicts before any canonical backlog or dependency record is updated.
+- The owner approved MNR-001–MNR-030 as accepted Handbook work-unit labels and fractional labels as organizational subdivisions.
+- The full Phase 000 plan cited in source records is still not present in the repository; no SET-001–SET-015 item-level mapping is inferred.
+- Existing task-title conflicts in HRC-001 and HRC-008–HRC-017 remain preserved; resolve individual impacts when relevant without changing historical evidence.
+- The approved crosswalk does not authorize implementation or phase progression.
 
 ## Validation and activity record
 
@@ -108,4 +111,4 @@ The source register records a supplied Phase 000 plan as saying SET-001–SET-01
 - Tools: PowerShell and `rg` for local repository inspection; no external access or package installation.
 - Validation: confirmed 30 proposed Handbook work-unit rows and 26 fractional tracker crosswalk rows; checked all relative Markdown links (0 broken); `git diff --check` passed. No tests or application behavior were run.
 - Commit: none. No files staged, committed, or pushed.
-- Remaining status: DEP-013 UNVERIFIED pending owner decisions; DEP-001 and other phase blockers remain open.
+- Remaining status: owner approval for the administrative crosswalk is recorded; update canonical traceability references and retain remaining individual task-title conflicts. Other phase blockers remain open.

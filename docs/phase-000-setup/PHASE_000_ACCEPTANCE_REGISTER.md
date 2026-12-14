@@ -1,6 +1,6 @@
 # Phase 000 Acceptance Register
 
-Assessment is against available owner-supplied task objectives and recorded evidence. Full handbook criteria are unavailable. Acceptance statuses do not upgrade a task based on the existence of generated documents.
+Assessment is against owner-supplied task objectives, the owner-confirmed Handbook V3.0 where applicable, and recorded evidence. SET identifiers remain supplementary setup tasks; acceptance statuses do not upgrade a task based on document existence alone.
 
 | Task | Objective / criterion basis | Actual artifacts and evidence | Git reference | Status / acceptance / remaining dependency |
 |---|---|---|---|---|
@@ -8,10 +8,10 @@ Assessment is against available owner-supplied task objectives and recorded evid
 | SET-002 | Preliminary name review with truthful limits | Clearance report, ADR-0001, search records; EVD-000-002 | None | PARTIALLY_VERIFIED; namespace, domains, trademark, store and commercial review open |
 | SET-003 | 11-conversation organization documented and interface verified | Setup/registry docs; EVD-000-003 | None | PARTIALLY_VERIFIED; actual owner UI proof required |
 | SET-004 | Instructions audited and actual settings checked | Master instructions and audit; EVD-000-004 | None | PARTIALLY_VERIFIED; ChatGPT settings and handbook reconciliation pending |
-| SET-005 | Original Handbook V3.0 authenticity/completeness and shared availability | Integrity/discovery reports; EVD-000-005 | None | BLOCKED; source not available, original MNR backlog and full traceability unknown |
+| SET-005 | Original Handbook V3.0 authenticity/completeness and shared availability | Handbook verification, matching SHA-256, owner confirmation; EVD-000-005 and owner decision record | None | VERIFIED for source identity, integrity, content review and owner-confirmed authority/completeness; PDF remains external; shared ChatGPT/source configuration remains under SET-003/004 |
 | SET-006 | Windows environment and ENV-T01–T10 functionality | Environment report, scripts and logs; EVD-000-006 | None | IN_PROGRESS; five dependencies absent, Docker Engine/WSL/access, Playwright and integration gates unresolved |
 | SET-007 | Git workflow, credential method, identity and smoke test | Git/GitHub configuration and isolated test; EVD-000-007 | Scratch SHA is not production | PARTIALLY_VERIFIED; owner identity/auth/editor integration unresolved |
-| SET-008 | Public repository and settings verified | Creation/verification/security records; EVD-000-008 | Public readback on 2026-12-04 recorded `dev` at `33e29ba66b0fc56dde368189e8e18b895d4faf76`; current SET-014 cached refs match, live read unavailable | PARTIALLY_VERIFIED; authenticated owner/settings/license approval unresolved; current `main` ref conflict remains |
+| SET-008 | Public repository and settings verified | Creation/verification/security records; EVD-000-008; scoped owner MIT decision recorded 2026-12-14 | Live refs read-only checked 2026-12-14: `main` `6bbfe2fbba5bfd2508b04cd6998a4eeb6224f65a`, `dev` `62234c5bf30e4a6903dfaa76dc8899dbe148c9a0`; local tracking `main` is stale | PARTIALLY_VERIFIED; authenticated owner/settings and publication review remain; license-intent decision is recorded with scope |
 | SET-009 | Root and master docs, provenance and links | Documentation inventory/verification; EVD-000-009 | None | PARTIALLY_VERIFIED; handbook-dependent content and authority approval remain |
 | SET-010 | Evidence infrastructure locally operational | Integrity, links, paths and templates; EVD-000-010 | None | VERIFIED for recorded infrastructure scope; historical provenance gaps remain |
 | SET-011 | Live GitHub Project, fields, issues and workflows verified | Public inventory, local drafts/forms; EVD-000-011 | None | BLOCKED; signed-in Projects access absent; external batch not approved or published |

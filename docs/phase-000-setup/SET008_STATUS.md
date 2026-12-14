@@ -36,3 +36,9 @@ SET-008 remains incomplete. Resolve GitHub account/ownership and permission veri
 PARTIALLY_VERIFIED. Public repository/name/default branch/topics verified via credential-free API. Committed dev HEAD matches remote; uncommitted changes remain local. Exact description and wiki settings differ from intended configuration. Authentication/admin rights, restricted security settings and owner license decision remain unresolved. No new publication, creation, commit or push. SET-001?007 statuses preserved; SET-009 not begun. Handover: review existing repo and current artifact scope, obtain missing authority/approvals, preserve Handbook and naming blockers.
 
 See [current EVD-000-008 verification](../../evidence/000-setup/SET-008/REPOSITORY_VERIFICATION.md) and its dated JSON capture for actual results. Earlier sections are historical observations.
+
+## Owner decision and live-reference continuation — 2026-12-14
+
+The owner approved MIT for original owner-authored software contributions only; [license decision](../decisions/LICENSE_DECISION.md) records scope and limits. This does not authorize publication, Git writes, or alter the existing `LICENSE` file.
+
+Read-only `git ls-remote` confirmed live `main` `6bbfe2fbba5bfd2508b04cd6998a4eeb6224f65a` and `dev` `62234c5bf30e4a6903dfaa76dc8899dbe148c9a0`. Local `dev` matches live `dev`; local/cached `main` remains at the older initial commit. No fetch was performed, so local `main` is not reconciled. Owner identity, authenticated settings, and publication authorization remain unverified.

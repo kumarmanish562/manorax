@@ -8,9 +8,9 @@ This summary separates recorded owner decisions from unresolved approvals. It cr
 | Name | Retain MANORAX as provisional development name | Accepted ADR-0001. No legal/trademark clearance; SET-002 checks open |
 | Product objective | Local-first browser automation to record, execute, detect failures, propose controlled repairs and verify outcomes | Owner project instructions; no implementation or broadened requirements |
 | IDE / agent | Antigravity / OpenAI Codex specified | Actual environment/integration not verified |
-| Handbook/source precedence | Proposed hierarchy only | Owner confirmation pending; original Handbook V3.0 unavailable |
-| Git conventions / repository | `main`/`dev` branch convention; `prod` reserved for release. Prior public readback verified `dev` at 33e29ba on 2026-12-04 | Current cached `origin/dev` matches local; live refs unavailable now; historical main SHA conflict remains; no new phase baseline approval |
-| License | MIT text exists in tracked `LICENSE`; approval pending | `docs/decisions/LICENSE_DECISION.md`; no license approval inferred |
+| Handbook/source precedence | Handbook V3.0 source confirmed authoritative by owner on 2026-12-14; overall hierarchy remains proposed | Exact external PDF/hash is recorded in source register; source-hierarchy order and conflict procedure still require owner confirmation |
+| Git conventions / repository | `main`/`dev` branch convention; `prod` reserved for release. Live read-only refs checked on 2026-12-14: `dev` matches local HEAD; live `main` differs from cached local `main` | No fetch or Git write; owner/account settings and historical main SHA reconciliation remain open |
+| License | Owner approved MIT intent for original owner-authored software contributions only | `docs/decisions/LICENSE_DECISION.md`; third-party/assets rights and publication are outside this decision |
 | Evidence policy | Repository evidence records distinguish actual, missing and planned | EVD-000-010 infrastructure scope; historical gaps remain |
 | GitHub Project | Local forms/drafts prepared | No actual live Project verification or owner authorization for changes |
 | Competition | Owner-supplied rubric and deliverables preserved | Official applicable edition/rules unresolved |

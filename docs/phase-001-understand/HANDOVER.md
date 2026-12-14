@@ -125,3 +125,8 @@ The owner accepted MNR-003.11 audit at Gate B and authorized its commit/push; th
 Handover documentation: prepared and locally validated (details in task evidence). Phase 001 completion: **not satisfied**. Formal Phase 001 closure: **not authorized**. Phase 002 entry readiness: **NO-GO**. Phase 002 progression: **not authorized**.
 
 Next action: owner review of this handover at Gate B. Separately resolve mandatory dependencies and evidence gaps, then seek explicit formal phase closure/progression authorization only if entry/exit criteria are met.
+
+
+## 21. Owner decision update ? 2026-12-14
+
+The owner confirmed five decisions recorded in [OWNER_DECISION_CONFIRMATION_2026-12-14.md](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md). DEP-001 is resolved for Handbook source authority and completeness based on the owner-confirmed external PDF and matching SHA-256; remaining source conflicts are tracked separately. DEP-013 now has an owner-approved administrative topic crosswalk for MNR-001?030, with fractional task labels retained as subdivisions and historical mappings preserved. Python 3.14.7 is a candidate target only; DEP-004 remains in progress pending compatibility validation and separately authorized persistent setup. DEP-009 records scoped MIT intent for original owner-authored software contributions only. MANORAX remains provisional; no commercial deferral or legal clearance is approved. These decisions do not satisfy Phase 000/001 gates or authorize Phase 002.

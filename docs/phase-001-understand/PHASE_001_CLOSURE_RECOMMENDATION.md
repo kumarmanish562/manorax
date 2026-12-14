@@ -28,3 +28,7 @@ The evidence record also fails to demonstrate required phase outcomes: zero of 2
 **MNR-003.12 readiness:** BLOCKED / NOT STARTED.
 **Phase 002:** NOT AUTHORIZED.
 **Git:** this audit did not stage, commit or push.
+
+## Owner decision continuation — 2026-12-14
+
+The owner subsequently confirmed the complete authoritative Handbook V3.0 copy, approved the MNR-001–MNR-030 and fractional administrative mapping, approved MIT for original owner-authored software contributions, selected Python 3.14.7 as an environment candidate, and reaffirmed MANORAX as provisional. Accordingly, the former DEP-001/DEP-013 source and mapping approval gaps and DEP-009 owner-intent gap have been updated in the current dependency and blocker registers. This does not change this report's historical audit date or recommendation basis. DEP-002 remains open, DEP-003 and DEP-004 remain unresolved, genuine research and feasibility evidence remain incomplete, and Phase 001/002 remain unauthorized.

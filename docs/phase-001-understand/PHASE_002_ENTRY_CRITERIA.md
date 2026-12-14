@@ -4,8 +4,8 @@ The P2E labels below come from the owner-supplied MNR-003.12 brief. They are pro
 
 | ID | Entry condition | Actual status | Evidence / closure requirement |
 |---|---|---|---|
-| P2E-001 | Mandatory Phase 000 dependencies resolved | NOT MET | Phase 000 blocked; DEP-001/002 and BLKs remain open |
-| P2E-002 | Handbook and requirements verified/approved | NOT MET | DEP-001 blocked; no approved detailed P0 baseline |
+| P2E-001 | Mandatory Phase 000 dependencies resolved | NOT MET | Phase 000 remains blocked; DEP-002, DEP-003, DEP-004 and other blockers remain open |
+| P2E-002 | Handbook and requirements verified/approved | NOT MET | Handbook source and MNR mapping owner-approved 2026-12-14; detailed requirements/P0 baseline and remaining conflict dispositions are not approved |
 | P2E-003 | Applicable competition requirements reconciled | NOT MET | DEP-003 open; exact edition/rules unverified |
 | P2E-004 | Required research evidence available | NOT MET | Personal workflow, baseline, participant findings absent |
 | P2E-005 | Mandatory feasibility experiments evaluated | NOT MET | P-EXP-001–012 not run; 0/12 |
