@@ -9,7 +9,7 @@ The owner supplied an eleven-part planning structure (Parts A–K). Work proceed
 | Part | Focus | State |
 |---|---|---|
 | A | Phase understanding and project context | All five sections have planning content; Section 1 was supplied as prepared, while Sections 2–5 are draft artifacts: [Section 2](PART_A_SECTION_02_PHASE_002_DESCRIPTION.md), [Section 3](PART_A_SECTION_03_OBJECTIVES_AND_STRATEGIC_VALUE.md), [Section 4](PART_A_SECTION_04_LIFECYCLE_RELATIONSHIPS_AND_BOUNDARIES.md), [Section 5](PART_A_SECTION_05_EXPECTED_OUTCOMES_AND_DELIVERABLES.md). Part A content preparation is not phase acceptance. |
-| B | Product requirements and MVP scope | Not started |
+| B | Product requirements and MVP scope | In progress; Sections 1 and 3–7 are drafts in [Product Foundation](PART_B_SECTION_01_PRODUCT_FOUNDATION.md), [Functional Requirements](PART_B_SECTION_03_FUNCTIONAL_REQUIREMENTS.md), [Nonfunctional Requirements](PART_B_SECTION_04_NONFUNCTIONAL_REQUIREMENTS.md), [P0 MVP Scope](PART_B_SECTION_05_P0_MVP_SCOPE.md), [P1 Optional Scope](PART_B_SECTION_06_P1_OPTIONAL_SCOPE.md), and [P2 Future Scope](PART_B_SECTION_07_P2_FUTURE_SCOPE_AND_EXCLUSIONS.md); Section 2 and Sections 8–10 not started |
 | C | Planning methodology and execution strategy | Not started |
 | D | Task inventory and responsibilities | Not started |
 | E | Dependencies, inputs, and prerequisites | Not started |
