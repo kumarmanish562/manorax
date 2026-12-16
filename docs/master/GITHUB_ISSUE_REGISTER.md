@@ -1,8 +1,16 @@
 # MANORAX GitHub Issue Register
 
-## Actual GitHub issues
+## Historical issue inventory — 2026-12-03
 
-The public API query for `kumarmanish562/manorax` returned no open or closed issue rows and no next page on 2026-12-03. There are no verified issue numbers, issue URLs, project memberships, assigned milestones or issue Git references to register. Refresh the full inventory immediately before an approved write. See [issue verification](../../evidence/000-setup/SET-011/ISSUE_VERIFICATION.md).
+The public API query for `kumarmanish562/manorax` returned no open or closed issue rows and no next page on 2026-12-03. There were no verified issue numbers, issue URLs, project memberships, assigned milestones or issue Git references to register at that inspection. See [issue verification](../../evidence/000-setup/SET-011/ISSUE_VERIFICATION.md).
+
+## Current read-only API inventory — 2026-12-16
+
+Read-only GitHub API inspection on 2026-12-16 found the repository public with issues enabled. `GET /repos/kumarmanish562/manorax/issues?state=all&per_page=100` returned 10 rows; all 10 contained a `pull_request` object and were excluded from the issue count. The verified non-PR issue count from this response is **0**. The separate pull-request listing returned 10 pull requests, all closed and merged. Repository metadata reported zero open issues.
+
+The current label query returned the same ten names in the local [label register](../phase-000-setup/LABEL_REGISTER.md): `accessibility`, `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question`, and `wontfix`. No issue or label mutations were made.
+
+The GitHub connector did not permit the milestones endpoint and did not expose the Projects inventory. The dated 2026-12-03 milestone record remains historical; the current milestone list, Project object, Project memberships, and issue-to-Project associations remain **NOT VERIFIED**. Recheck all remote state immediately before any separately approved write. See the [MNR-005.02 Project management proposal](../phase-002-plan/planning/GITHUB_PROJECT_MANAGEMENT.md).
 
 ## Local issue batch for owner approval
 

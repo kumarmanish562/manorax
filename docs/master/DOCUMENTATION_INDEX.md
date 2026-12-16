@@ -19,7 +19,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — BASE rows are interim; Handbook-derived traceability remains to be completed during conditional planning.
 - [MNR Backlog Register](MNR_BACKLOG_REGISTER.md) — owner-confirmed Handbook work units MNR-001–MNR-030 and approved topic-level administrative crosswalk; per-unit criteria remain source-bounded.
 - [Development Roadmap](DEVELOPMENT_ROADMAP.md) — owner-supplied ten-phase sequence; detailed plans pending.
-- [Phase 002 Plan](../phase-002-plan/README.md), [Part A, Sections 2–5](../phase-002-plan/), and [Part B, Sections 3–9](../phase-002-plan/) — conditional planning drafts; formal Phase 002 entry remains unmet.
+- [Phase 002 Plan](../phase-002-plan/README.md), [Part A, Sections 2–5](../phase-002-plan/), [Part B, Sections 3–9](../phase-002-plan/), the [MNR-004.01 PRD task strategy](../phase-002-plan/individual-tasks/MNR_004_01_PRD_TASK_PLAN.md), [draft PRD](../phase-002-plan/PRD.md), [MNR-005.01 conditional development backlog](../phase-002-plan/PRODUCT_BACKLOG.md), and [MNR-005.02 GitHub Project management proposal](../phase-002-plan/planning/GITHUB_PROJECT_MANAGEMENT.md) — conditional planning drafts; formal Phase 002 entry, MVP approval, schedule baseline, and live Project configuration remain unmet/pending.
 - [Competition Compliance Matrix](COMPETITION_COMPLIANCE_MATRIX.md) — owner baseline, candidate program findings and official requirements pending.
 - [GitHub Issue Register](GITHUB_ISSUE_REGISTER.md) — public issue inventory and unpublished setup drafts.
 - [Technology Stack](TECHNOLOGY_STACK.md) — proposed stack and observed-status distinction.
