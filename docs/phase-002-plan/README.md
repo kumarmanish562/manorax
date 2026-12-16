@@ -9,7 +9,7 @@ The owner supplied an eleven-part planning structure (Parts A–K). Work proceed
 | Part | Focus | State |
 |---|---|---|
 | A | Phase understanding and project context | All five sections have planning content; Section 1 was supplied as prepared, while Sections 2–5 are draft artifacts: [Section 2](PART_A_SECTION_02_PHASE_002_DESCRIPTION.md), [Section 3](PART_A_SECTION_03_OBJECTIVES_AND_STRATEGIC_VALUE.md), [Section 4](PART_A_SECTION_04_LIFECYCLE_RELATIONSHIPS_AND_BOUNDARIES.md), [Section 5](PART_A_SECTION_05_EXPECTED_OUTCOMES_AND_DELIVERABLES.md). Part A content preparation is not phase acceptance. |
-| B | Product requirements and MVP scope | In progress; Sections 1 and 3–9 are drafts in [Product Foundation](PART_B_SECTION_01_PRODUCT_FOUNDATION.md), [Functional Requirements](PART_B_SECTION_03_FUNCTIONAL_REQUIREMENTS.md), [Nonfunctional Requirements](PART_B_SECTION_04_NONFUNCTIONAL_REQUIREMENTS.md), [P0 MVP Scope](PART_B_SECTION_05_P0_MVP_SCOPE.md), [P1 Optional Scope](PART_B_SECTION_06_P1_OPTIONAL_SCOPE.md), [P2 Future Scope](PART_B_SECTION_07_P2_FUTURE_SCOPE_AND_EXCLUSIONS.md), [User Stories and Use Cases](PART_B_SECTION_08_USER_STORIES_AND_USE_CASES.md), and [Constraints and Reconciliation](PART_B_SECTION_09_CONSTRAINTS_ASSUMPTIONS_AND_CONFLICTS.md); Section 2 and Section 10 not started |
+| B | Product requirements and MVP scope | In progress; Sections 1 and 3–9 are drafts in [Product Foundation](PART_B_SECTION_01_PRODUCT_FOUNDATION.md), [Functional Requirements](PART_B_SECTION_03_FUNCTIONAL_REQUIREMENTS.md), [Nonfunctional Requirements](PART_B_SECTION_04_NONFUNCTIONAL_REQUIREMENTS.md), [P0 MVP Scope](PART_B_SECTION_05_P0_MVP_SCOPE.md), [P1 Optional Scope](PART_B_SECTION_06_P1_OPTIONAL_SCOPE.md), [P2 Future Scope](PART_B_SECTION_07_P2_FUTURE_SCOPE_AND_EXCLUSIONS.md), [Section 8 index](PART_B_SECTION_08_USER_STORIES_AND_USE_CASES.md), [Use Cases](USE_CASES.md), [User Stories](USER_STORIES.md), and [Constraints and Reconciliation](PART_B_SECTION_09_CONSTRAINTS_ASSUMPTIONS_AND_CONFLICTS.md); Section 2 and Section 10 not started |
 | C | Planning methodology and execution strategy | Not started |
 | D | Task inventory and responsibilities | Not started |
 | E | Dependencies, inputs, and prerequisites | Not started |
@@ -17,10 +17,18 @@ The owner supplied an eleven-part planning structure (Parts A–K). Work proceed
 | G | Codex capability and model-selection strategy | Not started |
 | H | Evidence collection and validation strategy | Not started |
 | I | Risk and approval governance | Not started |
-| J | Individual task implementation strategies | Not started; planning prompts only, no implementation authority |
+| J | Individual task implementation strategies | In progress; [MNR-004.01 strategy](individual-tasks/MNR_004_01_PRD_TASK_PLAN.md) is prepared and a [draft PRD](PRD.md) is available for owner review. [MNR-005.01 PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md) is a conditional planning draft; the PRD/MVP scope and schedule are not approved. Remaining task strategies are not started. |
 | K | Phase completion, review, and handover | Not started |
 
 The [Phase 002 entry criteria](../phase-001-understand/PHASE_002_ENTRY_CRITERIA.md) remain unmet. See the [planning input register](../phase-001-understand/PHASE_002_INPUT_REGISTER.md), [decision record](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md), and [handover protocol](../master/PHASE_HANDOVER_PROTOCOL.md).
+
+## MNR-005.01 development backlog
+
+[PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md) is a conditional planning draft prepared for owner review. It preserves the actual Phase 000/001 blockers, treats the 30-day allocation and effort values as proposals, and does not establish an approved schedule, MVP baseline, critical path calculation, phase progression, implementation authorization, or live GitHub work items. MNR-004.06 scope approval remains pending; see the backlog for current inputs, estimates, dependencies, and limitations.
+
+## MNR-005.02 GitHub Project management
+
+[GITHUB_PROJECT_MANAGEMENT.md](planning/GITHUB_PROJECT_MANAGEMENT.md) records the conditional MNR-005.02 Project-management proposal and read-only API snapshot. The live Project, milestones, fields, views, iterations, and Project-level permissions were not verified; DEP-007 remains BLOCKED. No Project, issue, milestone, label, field, view, iteration, or automation was changed. R1/R2/R3 remote authorization remains separate.
 
 ## Scope boundaries
 

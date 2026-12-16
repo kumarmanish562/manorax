@@ -39,6 +39,9 @@ This register links executed checks to their existing evidence. Historical detai
 
 No historical Codex task is marked validated solely because its evidence file exists. See each task source record for the complete result and limits.
 
+| VAL-002-001-01 | EVD-002-001 / MNR-005.06 | Required draft artifact and heading inventory; local Markdown link targets and trailing whitespace in task scope | Documentation checks only; actual result recorded in `002-plan/MNR-005.06/VALIDATION_REPORT.md` | PowerShell local scan | [MNR-005.06 validation report](002-plan/MNR-005.06/VALIDATION_REPORT.md) | Does not validate product behavior, external sources, semantic correctness or phase acceptance |
+| VAL-002-001-02 | EVD-002-001 / MNR-005.06 | `git diff --check`, worktree/stage inspection and final changed-path inventory | Actual result recorded in task validation report | Git read-only | [MNR-005.06 validation report](002-plan/MNR-005.06/VALIDATION_REPORT.md) | `git diff --check` excludes untracked content; no files staged/committed/pushed |
+
 
 ## Current SET-010 checks (2026-12-04)
 
