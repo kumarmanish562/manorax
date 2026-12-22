@@ -30,6 +30,18 @@ The [Phase 002 entry criteria](../phase-001-understand/PHASE_002_ENTRY_CRITERIA.
 
 [GITHUB_PROJECT_MANAGEMENT.md](planning/GITHUB_PROJECT_MANAGEMENT.md) records the conditional MNR-005.02 Project-management proposal and read-only API snapshot. The live Project, milestones, fields, views, iterations, and Project-level permissions were not verified; DEP-007 remains BLOCKED. No Project, issue, milestone, label, field, view, iteration, or automation was changed. R1/R2/R3 remote authorization remains separate.
 
+## MNR-005.04 Requirements Traceability Matrix
+
+[REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) is a 0.1.0 conditional planning draft prepared from repository artifacts inspected on 2026-12-16. It preserves the separate Handbook `FR-01`–`FR-12` and candidate `FR-001`–`FR-012` namespaces, the `NFR-01`–`NFR-07` source set, BASE administrative labels, and existing dependency/risk status. Relationship and coverage claims are provisional; no implementation or product test coverage is claimed. The workflow-management and structured-extraction gaps remain open. Owner review is pending; formal Phase 002 entry remains NOT MET / NO-GO.
+
+## MNR-005.05 Test acceptance criteria
+
+[ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) is a 0.1.0 conditional draft of functional/quality acceptance expectations, historical test reconciliation, safety/privacy checks, benchmark protocol, integration/E2E scenarios, and proposed release gates. The owner accepted this document at Gate B on 2026-12-16 within its stated scope. MNR-005.04 remains an unaccepted draft input; all product tests and benchmarks remain NOT RUN, thresholds are unapproved, and no release gate is passed. No requirements/MVP approval, implementation, or phase progression is implied.
+
+## MNR-005.06 Evidence strategy and phase assessment
+
+[Evidence strategy](planning/EVIDENCE_COLLECTION_STRATEGY.md), [Phase 002 completion assessment](PHASE_002_REPORT.md), and [Phase 003 handover](HANDOVER.md) are draft conditional-planning artifacts prepared for Gate B review. The assessment is Phase 002 NOT COMPLETE / NO-GO; Phase 003 progression is not authorized. Task records and documentation-only validation are linked from [MNR-005.06 evidence](../../evidence/002-plan/MNR-005.06/EXECUTION_RECORD.md). No application tests, research experiments, external writes, staging, commit or push were performed for this task.
+
 ## Scope boundaries
 
 - Draft and analyze planning artifacts only; label proposals and unresolved choices explicitly.
