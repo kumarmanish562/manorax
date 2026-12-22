@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANORAX Demo Portal — Report Center</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="card">
+      <div>
+        <h1 id="report-heading">MANORAX Demo Portal</h1>
+        <p class="subtitle">Controlled local synthetic reporting fixture (W-01)</p>
+      </div>
+      <span class="badge">Variant: {{VARIANT_LABEL}}</span>
+    </header>
+
+    <section class="card" aria-labelledby="report-center-heading">
+      <h2 id="report-center-heading">Report Center</h2>
+      {{ERROR_BLOCK}}
+      <form action="/export" method="get" class="controls">
+        <input type="hidden" name="variant" value="{{VARIANT_VALUE}}" />
+        <div class="field">
+          <label for="report-period">Report Period</label>
+          <select id="report-period" name="period">
+            {{PERIOD_OPTIONS}}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="report-type">Report Type</label>
+          <select id="report-type" name="category">
+            {{CATEGORY_OPTIONS}}
+          </select>
+        </div>
+
+        <div class="actions">
+          {{EXPORT_CONTROLS}}
+        </div>
+      </form>
+
+      <div id="report-status" class="status-bar" role="status" aria-live="polite">
+        Active variant: <strong>{{VARIANT_VALUE}}</strong> | Selected: <strong>{{PERIOD_VALUE}}</strong> / <strong>{{CATEGORY_VALUE}}</strong>
+      </div>
+
+      <table id="report-table">
+        <thead>
+          <tr>
+            <th scope="col">Report ID</th>
+            <th scope="col">Period</th>
+            <th scope="col">Category</th>
+            <th scope="col">Region</th>
+            <th scope="col">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{TABLE_ROWS}}
+        </tbody>
+      </table>
+
+      <div class="summary-row">
+        Rows: <span id="row-count">{{ROW_COUNT}}</span> | Total Amount: <span id="total-amount">{{TOTAL_AMOUNT}}</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
