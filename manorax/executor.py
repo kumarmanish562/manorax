@@ -266,6 +266,11 @@ def execute_workflow(
     step_results: list[StepResult] = []
     artifacts: list[ArtifactRef] = []
 
+    def _register_if_present(res: RunResult) -> RunResult:
+        if run_registry is not None:
+            run_registry.register(res, output_dir)
+        return res
+
     def _run_with_page(page: Any) -> RunResult:
         def _route_guard(route: Any) -> None:
             req_url = route.request.url
@@ -296,7 +301,7 @@ def execute_workflow(
                                 source_events=step.source_events,
                             )
                         )
-                        return _finalize_result(
+                        return _register_if_present(_finalize_result(
                             run_id=actual_run_id,
                             workflow=workflow,
                             workflow_hash=workflow_hash,
@@ -307,7 +312,7 @@ def execute_workflow(
                             failure_code="UNEXPECTED_REDIRECT",
                             steps=step_results,
                             artifacts=artifacts,
-                        )
+                        ))
                     if response is not None and response.status >= 400:
                         step_results.append(
                             StepResult(
@@ -390,7 +395,7 @@ def execute_workflow(
                         locator_observation=obs,
                     )
                 )
-                return _finalize_result(
+                return _register_if_present(_finalize_result(
                     run_id=actual_run_id,
                     workflow=workflow,
                     workflow_hash=workflow_hash,
@@ -401,7 +406,7 @@ def execute_workflow(
                     failure_code=fail_code,
                     steps=step_results,
                     artifacts=artifacts,
-                )
+                ))
 
             if isinstance(step, SelectOptionStep):
                 try:
@@ -494,7 +499,7 @@ def execute_workflow(
                         locator_observation=obs,
                     )
                 )
-                return _finalize_result(
+                return _register_if_present(_finalize_result(
                     run_id=actual_run_id,
                     workflow=workflow,
                     workflow_hash=workflow_hash,
@@ -505,7 +510,7 @@ def execute_workflow(
                     failure_code="POST_DISPATCH_UNCERTAIN",
                     steps=step_results,
                     artifacts=artifacts,
-                )
+                ))
 
         final_res = _finalize_result(
             run_id=actual_run_id,
