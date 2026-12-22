@@ -28,6 +28,11 @@ FailureCode = Literal[
     "DOWNLOAD_FAILED",
     "WORKFLOW_INVALID",
     "PROVENANCE_MISMATCH",
+    "APPROVAL_REQUIRED",
+    "APPROVAL_DENIED",
+    "APPROVAL_EXPIRED",
+    "APPROVAL_REUSED",
+    "APPROVAL_MISMATCH",
 ]
 
 
@@ -88,6 +93,11 @@ class RuntimePolicy(BaseModel):
             "#export-csv": ("button", "button"),
         }
     )
+    repair_allowed_locators: dict[str, tuple[str, str]] = Field(
+        default_factory=lambda: {
+            "#download-report": ("button", "button"),
+        }
+    )
     allowed_select_values: dict[str, tuple[str, ...]] = Field(
         default_factory=lambda: {
             "#report-period": ("2026-11", "2026-12"),
@@ -116,5 +126,7 @@ class RunResult(BaseModel):
     failure_code: FailureCode | None = None
     steps: list[StepResult]
     artifacts: list[ArtifactRef] = Field(default_factory=list)
+    repair_proposal_id: str | None = None
+    approval_id: str | None = None
     repair_eligible: bool = False
     repair_ineligibility_reason: str | None = None

@@ -97,6 +97,11 @@ def execute_workflow(
     expected_workflow_hash: str | None = None,
     run_id: str | None = None,
     page_override: Any | None = None,
+    repair_approval: Any | None = None,
+    approval_store: Any | None = None,
+    repair_proposal: Any | None = None,
+    original_workflow: Workflow | None = None,
+    now_utc: Any | None = None,
 ) -> RunResult:
     """Execute a validated W-01 workflow deterministically with fail-closed preflight checks."""
     actual_run_id = run_id or f"run-{uuid.uuid4().hex[:12]}"
@@ -112,6 +117,79 @@ def execute_workflow(
         raise ValueError(f"Invalid workflow input: {exc}") from exc
 
     workflow_hash = compute_workflow_hash(workflow)
+
+    is_repaired_workflow = workflow.version > 1 or workflow.steps[3].locator.value != "#export-csv"
+    effective_policy = policy
+    consumed_proposal_id: str | None = None
+    consumed_approval_id: str | None = None
+
+    if is_repaired_workflow:
+        if repair_approval is None or approval_store is None or repair_proposal is None or original_workflow is None:
+            return _finalize_result(
+                run_id=actual_run_id,
+                workflow=workflow,
+                workflow_hash=workflow_hash,
+                policy=policy,
+                policy_hash=policy_hash,
+                status="BLOCKED",
+                failed_step_id=workflow.steps[3].id,
+                failure_code="APPROVAL_REQUIRED",
+                steps=[
+                    StepResult(
+                        step_id=workflow.steps[3].id,
+                        action=workflow.steps[3].action,
+                        locator=workflow.steps[3].locator.value,
+                        status="blocked",
+                        dispatch_state="not_dispatched",
+                        failure_code="APPROVAL_REQUIRED",
+                        reason="Repaired workflow execution requires explicit consumed approval.",
+                        source_events=workflow.steps[3].source_events,
+                    )
+                ],
+                artifacts=[],
+            )
+        try:
+            consumed = approval_store.consume_for_execution(
+                repair_approval,
+                proposal=repair_proposal,
+                original_workflow=original_workflow,
+                candidate_workflow=workflow,
+                policy=policy,
+                now_utc=now_utc,
+            )
+        except Exception as exc:
+            fail_code: FailureCode = getattr(exc, "failure_code", "APPROVAL_MISMATCH")
+            return _finalize_result(
+                run_id=actual_run_id,
+                workflow=workflow,
+                workflow_hash=workflow_hash,
+                policy=policy,
+                policy_hash=policy_hash,
+                status="BLOCKED",
+                failed_step_id=workflow.steps[3].id,
+                failure_code=fail_code,
+                steps=[
+                    StepResult(
+                        step_id=workflow.steps[3].id,
+                        action=workflow.steps[3].action,
+                        locator=workflow.steps[3].locator.value,
+                        status="blocked",
+                        dispatch_state="not_dispatched",
+                        failure_code=fail_code,
+                        reason=str(exc),
+                        source_events=workflow.steps[3].source_events,
+                    )
+                ],
+                artifacts=[],
+            )
+
+        consumed_proposal_id = repair_proposal.proposal_id
+        consumed_approval_id = consumed.approval_id
+        repaired_loc = repair_proposal.proposed_locator
+        if repaired_loc in policy.repair_allowed_locators:
+            merged_locators = dict(policy.allowed_locators)
+            merged_locators[repaired_loc] = policy.repair_allowed_locators[repaired_loc]
+            effective_policy = policy.model_copy(update={"allowed_locators": merged_locators})
 
     if expected_workflow_hash is not None and workflow_hash != expected_workflow_hash:
         return _finalize_result(
@@ -137,7 +215,7 @@ def execute_workflow(
             artifacts=[],
         )
 
-    policy_violation = _preflight_policy_check(workflow, policy)
+    policy_violation = _preflight_policy_check(workflow, effective_policy)
     if policy_violation is not None:
         code, reason = policy_violation
         return _finalize_result(
@@ -269,7 +347,7 @@ def execute_workflow(
                 continue
 
             locator_value = step.locator.value
-            expected_tag, expected_role = policy.allowed_locators[locator_value]
+            expected_tag, expected_role = effective_policy.allowed_locators[locator_value]
             obs, fail_code, fail_reason = inspect_locator_preflight(
                 page,
                 locator_value=locator_value,
@@ -412,11 +490,16 @@ def execute_workflow(
             run_id=actual_run_id,
             workflow=workflow,
             workflow_hash=workflow_hash,
-            policy=policy,
+            policy=effective_policy,
             policy_hash=policy_hash,
             status="ACTIONS_COMPLETED",
             steps=step_results,
             artifacts=artifacts,
+        ).model_copy(
+            update={
+                "repair_proposal_id": consumed_proposal_id,
+                "approval_id": consumed_approval_id,
+            }
         )
 
     if page_override is not None:
