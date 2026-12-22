@@ -17,6 +17,7 @@ import uvicorn
 from playwright.sync_api import sync_playwright
 
 from fixture.app import create_app
+from manorax.generator import compute_workflow_hash, generate_workflow
 
 EXTENSION_DIR = Path(__file__).resolve().parent.parent / "extension"
 FIXTURE_SESSION_PATH = Path(__file__).resolve().parent / "fixtures" / "recorder-session-v1.json"
@@ -140,5 +141,19 @@ def test_mv3_extension_loads_records_and_exports_four_event_session(tmp_path: Pa
                     assert act_ev["element"] == exp_ev["element"]
                     assert act_ev["data"] == exp_ev["data"]
                     assert act_ev["event_id"]
+
+                # P-EXP-003 real recorder-to-generator integration:
+                workflow = generate_workflow(actual, input_classification="recorder_export")
+                assert [step.action for step in workflow.steps] == [
+                    "navigate",
+                    "select_option",
+                    "select_option",
+                    "download",
+                ]
+                for idx, step in enumerate(workflow.steps):
+                    assert step.source_events[0].session_id == actual["session_id"]
+                    assert step.source_events[0].event_id == actual["events"][idx]["event_id"]
+                    assert step.source_events[0].sequence == idx + 1
+                assert len(compute_workflow_hash(workflow)) == 64
             finally:
                 context.close()
