@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import uuid
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,25 @@ from manorax.execution_schemas import (
 from manorax.failure_detection import evaluate_repair_eligibility, inspect_locator_preflight
 from manorax.generator import compute_workflow_hash
 from manorax.schemas import DownloadStep, NavigateStep, SelectOptionStep, Workflow
+
+
+class TrustedRunRegistry:
+    """Thread-safe in-process registry of trusted RunResult records and their run directories."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._entries: dict[str, tuple[RunResult, Path]] = {}
+
+    def register(self, run_result: RunResult, run_dir: Path) -> None:
+        with self._lock:
+            self._entries[run_result.run_id] = (run_result, run_dir.resolve())
+
+    def get(self, run_id: str) -> tuple[RunResult, Path] | None:
+        with self._lock:
+            return self._entries.get(run_id)
+
+
+DEFAULT_RUN_REGISTRY = TrustedRunRegistry()
 
 
 def compute_policy_hash(policy: RuntimePolicy) -> str:
@@ -102,6 +122,7 @@ def execute_workflow(
     repair_proposal: Any | None = None,
     original_workflow: Workflow | None = None,
     now_utc: Any | None = None,
+    run_registry: TrustedRunRegistry | None = DEFAULT_RUN_REGISTRY,
 ) -> RunResult:
     """Execute a validated W-01 workflow deterministically with fail-closed preflight checks."""
     actual_run_id = run_id or f"run-{uuid.uuid4().hex[:12]}"
@@ -486,7 +507,7 @@ def execute_workflow(
                     artifacts=artifacts,
                 )
 
-        return _finalize_result(
+        final_res = _finalize_result(
             run_id=actual_run_id,
             workflow=workflow,
             workflow_hash=workflow_hash,
@@ -501,6 +522,9 @@ def execute_workflow(
                 "approval_id": consumed_approval_id,
             }
         )
+        if run_registry is not None:
+            run_registry.register(final_res, output_dir)
+        return final_res
 
     if page_override is not None:
         return _run_with_page(page_override)
