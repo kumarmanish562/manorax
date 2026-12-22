@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANORAX Browser Recorder</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <h1>MANORAX Browser Recorder</h1>
+      <span id="status-badge" class="badge badge-idle">idle</span>
+    </header>
+
+    <section class="meta" aria-label="Session details">
+      <div class="row">
+        <span class="label">Allowed Origin:</span>
+        <code id="allowed-origin">http://127.0.0.1:8765</code>
+      </div>
+      <div class="row">
+        <span class="label">Session ID:</span>
+        <code id="session-id">None</code>
+      </div>
+      <div class="row">
+        <span class="label">Event Count:</span>
+        <strong id="event-count">0</strong>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Recording controls">
+      <button id="start-btn" type="button" class="btn btn-primary">Start Recording</button>
+      <button id="stop-btn" type="button" class="btn btn-secondary">Stop Recording</button>
+      <button id="export-btn" type="button" class="btn btn-secondary">Export JSON</button>
+      <button id="clear-btn" type="button" class="btn btn-danger">Clear Recording</button>
+    </section>
+
+    <div id="confirm-clear" class="confirm-box" hidden>
+      <p>Discard recorded events?</p>
+      <div class="confirm-actions">
+        <button id="confirm-clear-yes" type="button" class="btn btn-danger">Confirm Clear</button>
+        <button id="confirm-clear-no" type="button" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+
+    <div id="message-box" class="message" role="status" aria-live="polite" hidden></div>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

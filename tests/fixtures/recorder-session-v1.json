@@ -1,0 +1,73 @@
+{
+  "schema_version": "0.1.0",
+  "session_id": "w01-demo-session-001",
+  "status": "stopped",
+  "allowed_origin": "http://127.0.0.1:8765",
+  "event_count": 4,
+  "events": [
+    {
+      "event_id": "evt-0001",
+      "sequence": 1,
+      "event_type": "navigate",
+      "timestamp": "2026-12-22T12:00:00.000Z",
+      "page": {
+        "path": "/reports",
+        "variant": "v1"
+      },
+      "element": null,
+      "data": {}
+    },
+    {
+      "event_id": "evt-0002",
+      "sequence": 2,
+      "event_type": "change",
+      "timestamp": "2026-12-22T12:00:01.000Z",
+      "page": {
+        "path": "/reports",
+        "variant": "v1"
+      },
+      "element": {
+        "tag": "select",
+        "id": "report-period",
+        "role": "combobox"
+      },
+      "data": {
+        "value": "2026-11"
+      }
+    },
+    {
+      "event_id": "evt-0003",
+      "sequence": 3,
+      "event_type": "change",
+      "timestamp": "2026-12-22T12:00:02.000Z",
+      "page": {
+        "path": "/reports",
+        "variant": "v1"
+      },
+      "element": {
+        "tag": "select",
+        "id": "report-type",
+        "role": "combobox"
+      },
+      "data": {
+        "value": "sales"
+      }
+    },
+    {
+      "event_id": "evt-0004",
+      "sequence": 4,
+      "event_type": "click",
+      "timestamp": "2026-12-22T12:00:03.000Z",
+      "page": {
+        "path": "/reports",
+        "variant": "v1"
+      },
+      "element": {
+        "tag": "button",
+        "id": "export-csv",
+        "role": "button"
+      },
+      "data": {}
+    }
+  ]
+}
