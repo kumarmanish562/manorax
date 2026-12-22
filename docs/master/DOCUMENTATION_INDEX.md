@@ -19,6 +19,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) — BASE rows are interim; Handbook-derived traceability remains to be completed during conditional planning.
 - [MNR Backlog Register](MNR_BACKLOG_REGISTER.md) — owner-confirmed Handbook work units MNR-001–MNR-030 and approved topic-level administrative crosswalk; per-unit criteria remain source-bounded.
 - [Development Roadmap](DEVELOPMENT_ROADMAP.md) — owner-supplied ten-phase sequence; detailed plans pending.
+- [Five-Day MVP Sprint Plan](../planning/FIVE_DAY_SPRINT.md) — conditional time-box proposal; lifecycle gates and approvals remain controlling.
 - [Phase 002 Plan](../phase-002-plan/README.md), [Part A, Sections 2–5](../phase-002-plan/), [Part B, Sections 3–9](../phase-002-plan/), the [MNR-004.01 PRD task strategy](../phase-002-plan/individual-tasks/MNR_004_01_PRD_TASK_PLAN.md), [draft PRD](../phase-002-plan/PRD.md), [MNR-005.01 conditional development backlog](../phase-002-plan/PRODUCT_BACKLOG.md), [MNR-005.02 GitHub Project management proposal](../phase-002-plan/planning/GITHUB_PROJECT_MANAGEMENT.md), [MNR-005.04 draft Requirements Traceability Matrix](../phase-002-plan/REQUIREMENTS_TRACEABILITY.md), [MNR-005.05 Acceptance Criteria](../phase-002-plan/ACCEPTANCE_CRITERIA.md), [MNR-005.06 evidence strategy](../phase-002-plan/planning/EVIDENCE_COLLECTION_STRATEGY.md), [Phase 002 assessment](../phase-002-plan/PHASE_002_REPORT.md), and [Phase 003 handover draft](../phase-002-plan/HANDOVER.md) — conditional planning; MNR-005.05 Gate B acceptance is limited to its stated scope; formal Phase 002 entry/exit and Phase 003 progression remain unmet/unauthorized.
 - [Competition Compliance Matrix](COMPETITION_COMPLIANCE_MATRIX.md) — owner baseline, candidate program findings and official requirements pending.
 - [GitHub Issue Register](GITHUB_ISSUE_REGISTER.md) — public issue inventory and unpublished setup drafts.
@@ -71,6 +72,7 @@ Status: Index of the current repository documentation foundation. Planned or blo
 - [Task acceptance register](../phase-000-setup/PHASE_000_ACCEPTANCE_REGISTER.md), [deliverables](../phase-000-setup/PHASE_000_DELIVERABLE_REGISTER.md), [blockers](../phase-000-setup/PHASE_000_BLOCKER_REGISTER.md), and [readiness](../phase-000-setup/PHASE_000_READINESS_ASSESSMENT.md).
 - [Conditional Phase 001 handover](../phase-000-setup/HANDOVER_TO_PHASE_001.md) — preparation only; no phase start authorization.
 - [SET-015 evidence](../../evidence/000-setup/SET-015/EVIDENCE_REGISTER.md) and [Phase Evidence Index](../../evidence/000-setup/PHASE_EVIDENCE_INDEX.md).
+- [Accelerated setup inspection evidence](../../evidence/000-setup/ACCELERATED_SETUP_INSPECTION_2026-12-22.md) — current workspace, runtime, blocker reconciliation, and Phase 000 decision.
 - [Documentation Audit](../phase-000-setup/DOCUMENTATION_AUDIT.md)
 - [Documentation Standards](../phase-000-setup/DOCUMENTATION_STANDARDS.md)
 - [SET-009 Status](../phase-000-setup/SET009_STATUS.md)

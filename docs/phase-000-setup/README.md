@@ -2,7 +2,7 @@
 
 - Status: BLOCKED from formal completion; SET-015 assessment verified for assessment scope only.
 - Objective: Establish project identity, governance, development readiness, repository, documentation and evidence foundations.
-- Scope authority: Owner-supplied Phase 000 task instructions and accessible project records. The full Phase 000 plan/Handbook V3.0 is unavailable; the complete dependency graph is not verified.
+- Scope authority: Owner-supplied Phase 000 task instructions and accessible project records. The owner-confirmed Handbook V3.0 copy is externally stored and its hash is recorded; the complete Phase 000 implementation plan and dependency graph are not available/verified.
 - Tasks: SET-001 through SET-015 are supplementary setup task identifiers associated with referenced MNR-001; they are not original MNR IDs.
 - Production implementation: Out of scope for this phase.
 

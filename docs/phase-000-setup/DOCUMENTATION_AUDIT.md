@@ -3,7 +3,7 @@
 - Status: PARTIALLY_VERIFIED.
 - Audit date: 2026-12-03.
 - Scope: Authorized workspace documentation, governance records, policies, decisions, phase/evidence structure, root configuration and Git status.
-- Source boundary: Original Manorax Complete Development Handbook V3.0 is unavailable. This audit does not substitute generated documents for it.
+- Source boundary (historical audit snapshot): The original Manorax Complete Development Handbook V3.0 was unavailable at the audit date. The 2026-12-14 owner-confirmed copy and matching hash are recorded in `HANDBOOK_VERIFICATION.md`; this does not close shared-source/setup acceptance or remaining conflict reconciliation.
 
 ## Initial findings
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-**Blocked — original Manorax Complete Development Handbook V3.0 unavailable.** The supplied SET-005 record states the source was searched for but not found. The authorized repository workspace inventory contains no original handbook PDF, DOCX, Markdown, text, or archive. A reference to the handbook is not the handbook itself. Unrelated personal directories were not searched.
+**Historical search status superseded in part by the 2026-12-14 owner decision.** The original PDF remains outside this repository, but the owner confirmed an external copy complete and authoritative after its SHA-256 matched the inspected copy. Source identity/integrity/completeness/authority are verified; shared-source availability and formal setup acceptance remain open under SET-005. Earlier workspace searches below remain accurate for their dates and scope.
 
 Verification refresh: 2026-12-04. A new filename search across the authorized repository workspace found no candidate handbook file. A repository text search found only references to the handbook in project instructions and status records, not source content. This refresh does not extend beyond the repository workspace.
 
@@ -68,4 +68,4 @@ Component boundaries, architecture diagrams, frontend/backend and extension comm
 - [ ] Shared-source accessibility validated with genuine evidence.
 - [ ] Conflicts reviewed and repository records approved/integrated.
 
-SET-005 remains blocked pending the original handbook. Environment setup may proceed conditionally under SET-006 only within its own authorized scope; handbook-dependent architecture work must wait.
+Historical wording in this report that the original handbook is pending is superseded by the 2026-12-14 owner confirmation and matching SHA-256 recorded in `HANDBOOK_VERIFICATION.md` and `evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md`. SET-005 remains an open setup gate for shared-source availability and formal setup acceptance under the handover protocol; source authority/completeness is verified, and remaining requirement conflicts stay separately tracked. Environment setup may proceed conditionally under SET-006 only within its own authorized scope; handbook-dependent architecture work must wait for its applicable gates.
