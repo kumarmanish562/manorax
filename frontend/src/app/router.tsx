@@ -2,9 +2,11 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
 import { LoginPage } from "@/features/auth/LoginPage";
 import { ProtectedRoute } from "@/features/auth/ProtectedRoute";
+import { DashboardPage } from "@/features/dashboard/DashboardPage";
+import { WorkflowDetailPage } from "@/features/workflows/WorkflowDetailPage";
+import { WorkflowsPage } from "@/features/workflows/WorkflowsPage";
 import {
   AuditPage,
-  DashboardPage,
   NotFoundPage,
   RepairDetailPage,
   RepairsPage,
@@ -12,8 +14,6 @@ import {
   RunsPage,
   SettingsPage,
   VerificationPage,
-  WorkflowDetailPage,
-  WorkflowsPage,
 } from "@/pages/PlaceholderPages";
 
 export function AppRoutes() {
