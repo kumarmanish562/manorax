@@ -145,8 +145,8 @@ describe("MANORAX BUILD-008 Frontend Foundation", () => {
     renderApp(["/"]);
     expect(await screen.findByRole("heading", { name: /Control Center/i })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("link", { name: /Verification/i }));
-    expect(await screen.findByText(/Planned in BUILD-011/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: /Settings/i }));
+    expect(await screen.findByRole("heading", { name: /Local Settings/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Logout/i }));
     await waitFor(() => {

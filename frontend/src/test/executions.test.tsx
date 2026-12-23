@@ -173,6 +173,22 @@ describe("MANORAX BUILD-010 Execution Controls, Runs & Run Detail", () => {
         }
         throw new TypeError("Connection reset");
       }
+      if (url === "/api/v1/runs/run-v1-ok/artifacts") {
+        return jsonResponse({
+          items: [
+            {
+              artifact_id: "report",
+              run_id: "run-v1-ok",
+              display_filename: "sales-2026-11.csv",
+              content_type: "text/csv",
+              size_bytes: 128,
+              sha256: "abcdef1234567890",
+              created_at: "2026-12-23T10:00:00Z",
+            },
+          ],
+          total: 1,
+        });
+      }
       return jsonResponse({}, 404);
     });
 
@@ -261,6 +277,22 @@ describe("MANORAX BUILD-010 Execution Controls, Runs & Run Detail", () => {
           created_at: "2026-12-23T10:00:00Z",
         });
       }
+      if (url === "/api/v1/runs/run-v1-ok/artifacts") {
+        return jsonResponse({
+          items: [
+            {
+              artifact_id: "report",
+              run_id: "run-v1-ok",
+              display_filename: "sales-2026-11.csv",
+              content_type: "text/csv",
+              size_bytes: 128,
+              sha256: "abcdef1234567890",
+              created_at: "2026-12-23T10:00:00Z",
+            },
+          ],
+          total: 1,
+        });
+      }
       return jsonResponse({}, 404);
     });
 
@@ -272,7 +304,7 @@ describe("MANORAX BUILD-010 Execution Controls, Runs & Run Detail", () => {
 
     renderAt("/runs/run-v1-ok");
     expect(await screen.findByText(/Browser actions completed \(not yet VERIFIED\)/i)).toBeInTheDocument();
-    expect(screen.getByText("sales-2026-11.csv")).toBeInTheDocument();
+    expect(await screen.findByText("sales-2026-11.csv")).toBeInTheDocument();
     const stepLabels = screen.getAllByText(/^step-\d+$/).map((el) => el.textContent);
     expect(stepLabels).toEqual(["step-1", "step-4"]);
     await waitFor(() => {
