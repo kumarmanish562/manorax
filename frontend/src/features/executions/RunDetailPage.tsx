@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { ErrorState, LoadingState, PageHeader } from "@/components/common/StatePanels";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { ArtifactPanel } from "@/features/artifacts/ArtifactPanel";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { FailureDetails } from "@/features/executions/FailureDetails";
 import { RunTimeline } from "@/features/executions/RunTimeline";
 import { getRunDetail } from "@/features/executions/execution-api";
 import type { RunDetailResponse } from "@/features/executions/execution-types";
 import { requestRepairProposal } from "@/features/repairs/repair-api";
+import { VerificationPanel } from "@/features/verification/VerificationPanel";
 import { ApiClientError } from "@/lib/api-errors";
 
 function runBadgeVariant(status: string): "success" | "destructive" | "warning" | "default" {
@@ -170,11 +172,8 @@ export function RunDetailPage() {
         </Card>
         <Card>
           <CardContent className="pt-4">
-            <p className="text-xs text-muted-foreground">Verification State</p>
-            <div className="mt-1.5">
-              <Badge variant="neutral">Not verified here</Badge>
-            </div>
-            <p className="mt-1 text-[11px] text-muted-foreground">Independent verification belongs to BUILD-011</p>
+            <p className="text-xs text-muted-foreground">Workflow Version</p>
+            <p className="mt-1 font-mono text-xs font-semibold text-foreground">v{run.workflow_version}</p>
           </CardContent>
         </Card>
         <Card>
@@ -191,6 +190,8 @@ export function RunDetailPage() {
         </Card>
       </div>
 
+      <VerificationPanel run={run} />
+
       <FailureDetails
         run={run}
         isGenerating={isGeneratingRepair}
@@ -200,34 +201,7 @@ export function RunDetailPage() {
 
       <RunTimeline steps={run.steps} />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Captured Artifacts</CardTitle>
-          <CardDescription>
-            Sanitized artifact metadata only. Artifact downloads and verification belong to BUILD-011.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {run.artifacts.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No artifacts were recorded for this run.</p>
-          ) : (
-            <ul className="divide-y divide-border text-xs">
-              {run.artifacts.map((art) => (
-                <li key={art.artifact_id} className="flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
-                    <span className="font-mono font-medium text-foreground">{art.relative_path}</span>
-                    <Badge variant="neutral">{art.artifact_id}</Badge>
-                  </div>
-                  <div className="font-mono text-muted-foreground">
-                    {art.size_bytes} B · sha256:{art.sha256.slice(0, 12)}...
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+      <ArtifactPanel runId={run.run_id} />
     </div>
   );
 }
