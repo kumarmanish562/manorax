@@ -23,7 +23,7 @@ export class ManoraxApiClient {
     this.onUnauthorized = config.onUnauthorized;
   }
 
-  async request<TResponse>(
+  async requestWithStatus<TResponse>(
     path: string,
     options: {
       method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -32,7 +32,7 @@ export class ManoraxApiClient {
       skipUnauthorizedHandler?: boolean;
       requireCsrf?: boolean;
     } = {},
-  ): Promise<TResponse> {
+  ): Promise<{ data: TResponse; status: number }> {
     if (!path.startsWith("/api/v1/")) {
       throw new ApiClientError({
         status: 400,
@@ -85,7 +85,24 @@ export class ManoraxApiClient {
       throw apiErr;
     }
 
-    return (await response.json()) as TResponse;
+    return {
+      data: (await response.json()) as TResponse,
+      status: response.status,
+    };
+  }
+
+  async request<TResponse>(
+    path: string,
+    options: {
+      method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+      body?: unknown;
+      signal?: AbortSignal;
+      skipUnauthorizedHandler?: boolean;
+      requireCsrf?: boolean;
+    } = {},
+  ): Promise<TResponse> {
+    const result = await this.requestWithStatus<TResponse>(path, options);
+    return result.data;
   }
 
   getHealth(signal?: AbortSignal): Promise<HealthResponse> {
