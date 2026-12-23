@@ -10,7 +10,7 @@ from fastapi import FastAPI
 
 from manorax.api.config import AppConfig
 from manorax.api.errors import register_exception_handlers
-from manorax.api.routers import auth, system
+from manorax.api.routers import auth, system, workflows
 from manorax.api.security.bootstrap import BootstrapManager
 from manorax.api.security.middleware import LocalSecurityMiddleware
 from manorax.api.security.sessions import SessionManager
@@ -73,5 +73,6 @@ def create_app(
     app.add_middleware(LocalSecurityMiddleware, config=cfg)
     app.include_router(system.router, prefix=cfg.api_prefix)
     app.include_router(auth.router, prefix=cfg.api_prefix)
+    app.include_router(workflows.router, prefix=cfg.api_prefix)
     register_exception_handlers(app)
     return app

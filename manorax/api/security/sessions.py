@@ -25,6 +25,7 @@ class SessionRecord:
     """Server-side metadata for an active authenticated session."""
 
     token_digest: str
+    csrf_token: str
     csrf_digest: str
     expires_at_mono: float
     expires_at_utc: datetime
@@ -67,6 +68,7 @@ class SessionManager:
             expires_at_utc = self._wall_clock() + timedelta(seconds=self._ttl_seconds)
             self._sessions[token_digest] = SessionRecord(
                 token_digest=token_digest,
+                csrf_token=csrf_token,
                 csrf_digest=csrf_digest,
                 expires_at_mono=now_mono + float(self._ttl_seconds),
                 expires_at_utc=expires_at_utc,

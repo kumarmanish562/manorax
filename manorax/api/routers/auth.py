@@ -46,11 +46,12 @@ class SessionResponse(BaseModel):
 
 
 class SessionStatusResponse(BaseModel):
-    """Non-secret session status returned to authenticated callers."""
+    """Non-secret session status returned to authenticated callers (supports CSRF recovery)."""
 
     model_config = ConfigDict(extra="forbid", strict=True)
 
     authenticated: Literal[True] = True
+    csrf_token: str
     expires_at: datetime
 
 
@@ -112,7 +113,11 @@ def get_session_status(
     session: AuthenticatedSession = Depends(require_authenticated_session),
 ) -> SessionStatusResponse:
     _apply_no_store_headers(response)
-    return SessionStatusResponse(authenticated=True, expires_at=session.expires_at_utc)
+    return SessionStatusResponse(
+        authenticated=True,
+        csrf_token=session.csrf_token,
+        expires_at=session.expires_at_utc,
+    )
 
 
 @router.post("/logout", response_model=LogoutResponse)

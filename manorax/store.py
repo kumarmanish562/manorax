@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import Engine, select, update
+from sqlalchemy import Engine, func, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from manorax.approval import ApprovalError
@@ -625,3 +625,77 @@ class ManoraxStore:
             if workflow_id is not None:
                 stmt = stmt.where(AuditEventModel.workflow_id == workflow_id)
             return list(session.scalars(stmt).all())
+
+    def list_workflows(
+        self,
+        *,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[list[tuple[WorkflowModel, WorkflowRevisionModel | None]], int]:
+        """Return deterministically ordered workflow rows with their active revision and total count."""
+        with self.session_factory() as session:
+            total = int(session.scalar(select(func.count()).select_from(WorkflowModel)) or 0)
+            stmt = (
+                select(WorkflowModel)
+                .order_by(WorkflowModel.created_at.desc(), WorkflowModel.workflow_id.asc())
+                .limit(limit)
+                .offset(offset)
+            )
+            workflows = list(session.scalars(stmt).all())
+            results: list[tuple[WorkflowModel, WorkflowRevisionModel | None]] = []
+            for wf in workflows:
+                active_rev = (
+                    session.get(WorkflowRevisionModel, wf.active_revision_id)
+                    if wf.active_revision_id is not None
+                    else None
+                )
+                results.append((wf, active_rev))
+            return results, total
+
+    def get_workflow_record(self, workflow_id: str) -> tuple[WorkflowModel, WorkflowRevisionModel | None] | None:
+        """Return a workflow row and its active revision row, or None if not found."""
+        with self.session_factory() as session:
+            wf = session.get(WorkflowModel, workflow_id)
+            if wf is None:
+                return None
+            active_rev = (
+                session.get(WorkflowRevisionModel, wf.active_revision_id)
+                if wf.active_revision_id is not None
+                else None
+            )
+            return wf, active_rev
+
+    def list_revisions(
+        self,
+        workflow_id: str,
+        *,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[list[WorkflowRevisionModel], int]:
+        """Return deterministically ordered revisions belonging to workflow_id."""
+        with self.session_factory() as session:
+            total = int(
+                session.scalar(
+                    select(func.count())
+                    .select_from(WorkflowRevisionModel)
+                    .where(WorkflowRevisionModel.workflow_id == workflow_id)
+                )
+                or 0
+            )
+            stmt = (
+                select(WorkflowRevisionModel)
+                .where(WorkflowRevisionModel.workflow_id == workflow_id)
+                .order_by(WorkflowRevisionModel.version.asc(), WorkflowRevisionModel.revision_id.asc())
+                .limit(limit)
+                .offset(offset)
+            )
+            return list(session.scalars(stmt).all()), total
+
+    def get_revision_record(self, workflow_id: str, revision_id: str) -> WorkflowRevisionModel | None:
+        """Return a revision row only if it belongs to workflow_id."""
+        with self.session_factory() as session:
+            stmt = select(WorkflowRevisionModel).where(
+                WorkflowRevisionModel.workflow_id == workflow_id,
+                WorkflowRevisionModel.revision_id == revision_id,
+            )
+            return session.scalar(stmt)

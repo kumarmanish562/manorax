@@ -16,6 +16,7 @@ class AuthenticatedSession:
     """Validated owner session context injected into protected route handlers."""
 
     raw_token: str
+    csrf_token: str
     expires_at_utc: datetime
 
 
@@ -40,7 +41,11 @@ def require_authenticated_session(request: Request) -> AuthenticatedSession:
         record = session_manager.validate_session(token)
     except SessionInvalidError as exc:
         raise HTTPException(status_code=401, detail="Authentication required.") from exc
-    return AuthenticatedSession(raw_token=token, expires_at_utc=record.expires_at_utc)
+    return AuthenticatedSession(
+        raw_token=token,
+        csrf_token=record.csrf_token,
+        expires_at_utc=record.expires_at_utc,
+    )
 
 
 def require_authenticated_csrf(request: Request) -> AuthenticatedSession:
@@ -61,4 +66,8 @@ def require_authenticated_csrf(request: Request) -> AuthenticatedSession:
         except SessionInvalidError as sess_exc:
             raise HTTPException(status_code=401, detail="Authentication required.") from sess_exc
         raise HTTPException(status_code=403, detail="CSRF validation failed.") from exc
-    return AuthenticatedSession(raw_token=token, expires_at_utc=record.expires_at_utc)
+    return AuthenticatedSession(
+        raw_token=token,
+        csrf_token=record.csrf_token,
+        expires_at_utc=record.expires_at_utc,
+    )
