@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, Play } from "lucide-react";
 import { ErrorState, LoadingState, PageHeader } from "@/components/common/StatePanels";
 import { Alert } from "@/components/ui/alert";
@@ -36,6 +36,7 @@ const REVISION_PAGE_SIZE = 20;
 export function WorkflowDetailPage() {
   const { workflowId } = useParams();
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { apiClient } = useAuth();
 
   const importNotice =
@@ -69,9 +70,11 @@ export function WorkflowDetailPage() {
   const [revisionDetailError, setRevisionDetailError] = useState<string | null>(null);
 
   const [execDialogOpen, setExecDialogOpen] = useState(false);
+  const urlJobId = searchParams.get("job");
   const [activeJob, setActiveJob] = useState<ExecutionJobResponse | null>(null);
+  const monitoredJobId = activeJob?.job_id ?? urlJobId;
 
-  const polling = useJobPolling(activeJob?.job_id ?? null);
+  const polling = useJobPolling(monitoredJobId);
 
   const detailControllerRef = useRef<AbortController | null>(null);
   const revListControllerRef = useRef<AbortController | null>(null);
@@ -272,9 +275,9 @@ export function WorkflowDetailPage() {
         }
       />
 
-      {activeJob ? (
+      {monitoredJobId ? (
         <JobStatusPanel
-          acceptedJobId={activeJob.job_id}
+          acceptedJobId={monitoredJobId}
           job={polling.job}
           isPolling={polling.isPolling}
           monitoringUnavailable={polling.monitoringUnavailable}
@@ -415,6 +418,7 @@ export function WorkflowDetailPage() {
         onDispatched={(job) => {
           setExecDialogOpen(false);
           setActiveJob(job);
+          setSearchParams({ job: job.job_id }, { replace: true });
         }}
       />
 

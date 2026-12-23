@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, Play, ShieldX } from "lucide-react";
 import { ErrorState, LoadingState, PageHeader } from "@/components/common/StatePanels";
 import { Alert } from "@/components/ui/alert";
@@ -31,6 +31,7 @@ function statusVariant(status: string): "success" | "warning" | "destructive" | 
 export function RepairProposalPage() {
   const { proposalId } = useParams();
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { apiClient } = useAuth();
 
   const initialNotice =
@@ -47,6 +48,7 @@ export function RepairProposalPage() {
   const [pendingDecision, setPendingDecision] = useState<ApprovalDecision | null>(null);
   const [execDialogOpen, setExecDialogOpen] = useState(false);
   const [activeJob, setActiveJob] = useState<ExecutionJobResponse | null>(null);
+  const monitoredJobId = activeJob?.job_id ?? searchParams.get("job");
 
   const controllerRef = useRef<AbortController | null>(null);
 
@@ -91,7 +93,7 @@ export function RepairProposalPage() {
     };
   }, [loadProposal]);
 
-  const polling = useJobPolling(activeJob?.job_id ?? null, {
+  const polling = useJobPolling(monitoredJobId, {
     onTerminal: () => {
       void loadProposal();
     },
@@ -156,6 +158,7 @@ export function RepairProposalPage() {
   const handleDispatched = (job: ExecutionJobResponse) => {
     setExecDialogOpen(false);
     setActiveJob(job);
+    setSearchParams({ job: job.job_id }, { replace: true });
     setNotice(`Repaired execution job ${job.job_id} accepted (HTTP 202). Monitoring status below.`);
     void loadProposal();
   };
@@ -239,9 +242,9 @@ export function RepairProposalPage() {
         </Card>
       </div>
 
-      {activeJob ? (
+      {monitoredJobId ? (
         <JobStatusPanel
-          acceptedJobId={activeJob.job_id}
+          acceptedJobId={monitoredJobId}
           job={polling.job}
           isPolling={polling.isPolling}
           monitoringUnavailable={polling.monitoringUnavailable}
