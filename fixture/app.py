@@ -99,10 +99,17 @@ def _render_reports_html(variant: str, period: str, category: str) -> str:
     return rendered
 
 
-def create_app(default_variant: str | None = None) -> FastAPI:
+def create_app(default_variant: str | None = None, force_variant: str | None = None) -> FastAPI:
     """Create a FastAPI app configured for a validated default variant."""
     active_default = resolve_startup_variant(default_variant)
+    forced_variant: str | None = None
+    if force_variant is not None:
+        normalized_forced = force_variant.strip().lower()
+        if normalized_forced not in ALLOWED_VARIANTS:
+            raise ValueError(f"force_variant must be one of {ALLOWED_VARIANTS}, got {force_variant!r}")
+        forced_variant = normalized_forced
     app = FastAPI(title="MANORAX Demo Portal", version="0.1.0", docs_url=None, redoc_url=None)
+    app.state.force_variant = forced_variant
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
     @app.get("/", response_class=HTMLResponse)
@@ -129,14 +136,15 @@ def create_app(default_variant: str | None = None) -> FastAPI:
         period: str = Query(default="2026-11"),
         category: str = Query(default="sales"),
     ) -> HTMLResponse:
-        selected_variant = (variant if variant is not None else active_default).strip().lower()
-        if selected_variant not in ALLOWED_VARIANTS:
-            raise HTTPException(status_code=400, detail=f"Unsupported variant: {selected_variant}")
+        requested_variant = (variant if variant is not None else active_default).strip().lower()
+        if requested_variant not in ALLOWED_VARIANTS:
+            raise HTTPException(status_code=400, detail=f"Unsupported variant: {requested_variant}")
         if period not in ALLOWED_PERIODS:
             raise HTTPException(status_code=400, detail=f"Unsupported report period: {period}")
         if category not in ALLOWED_CATEGORIES:
             raise HTTPException(status_code=400, detail=f"Unsupported report category: {category}")
-        return HTMLResponse(content=_render_reports_html(selected_variant, period, category))
+        effective_variant = app.state.force_variant or requested_variant
+        return HTMLResponse(content=_render_reports_html(effective_variant, period, category))
 
     @app.get("/export")
     def export_csv(

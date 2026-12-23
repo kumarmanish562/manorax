@@ -125,7 +125,7 @@ class LocatorSpec(BaseModel):
     model_config = STRICT_CONFIG
 
     type: Literal["css_id"]
-    value: Literal["#report-period", "#report-type", "#export-csv"]
+    value: Literal["#report-period", "#report-type", "#export-csv", "#download-report"]
 
 
 class NavigateStep(BaseModel):
@@ -180,8 +180,8 @@ class DownloadStep(BaseModel):
 
     @model_validator(mode="after")
     def validate_download_locator(self) -> DownloadStep:
-        if self.locator.value != "#export-csv":
-            raise ValueError("download step requires #export-csv locator")
+        if self.locator.value not in {"#export-csv", "#download-report"}:
+            raise ValueError("download step requires #export-csv or #download-report locator")
         return self
 
 
@@ -257,4 +257,6 @@ class Workflow(BaseModel):
             for ref in step.source_events:
                 if ref.session_id != self.source_session_id:
                     raise ValueError("Source event session_id must match source_session_id")
+        if self.version == 1 and self.steps[3].locator.value != "#export-csv":
+            raise ValueError("Original v1 workflow download step must use #export-csv")
         return self
