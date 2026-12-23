@@ -68,6 +68,7 @@ export function RollbackDialog({
       const rolledBack = await rollbackWorkflowRevision(apiClient, workflowId, {
         target_revision_id: targetRevisionId,
         reason: reason.trim(),
+        expected_active_revision_id: currentActiveRevisionId,
         confirm_rollback: true,
       });
       onRolledBack(rolledBack);

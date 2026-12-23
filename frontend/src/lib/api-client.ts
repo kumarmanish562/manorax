@@ -147,11 +147,30 @@ export class ManoraxApiClient {
       throw apiErr;
     }
 
+    const contentLengthHeader = response.headers.get("Content-Length");
+    if (contentLengthHeader) {
+      const parsedLength = Number(contentLengthHeader);
+      if (Number.isFinite(parsedLength) && parsedLength > 10 * 1024 * 1024) {
+        throw new ApiClientError({
+          status: 413,
+          errorCode: "ARTIFACT_TOO_LARGE",
+          message: "Artifact exceeds the 10 MB client download limit.",
+        });
+      }
+    }
+
     const disposition = response.headers.get("Content-Disposition") ?? "";
     const match = /filename="([^"]+)"/.exec(disposition);
     const filename = match?.[1] ?? options.fallbackFilename ?? "artifact.bin";
     const contentType = response.headers.get("Content-Type") ?? "application/octet-stream";
     const blob = await response.blob();
+    if (blob.size > 10 * 1024 * 1024) {
+      throw new ApiClientError({
+        status: 413,
+        errorCode: "ARTIFACT_TOO_LARGE",
+        message: "Artifact exceeds the 10 MB client download limit.",
+      });
+    }
     return { blob, filename, contentType };
   }
 

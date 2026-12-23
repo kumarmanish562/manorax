@@ -91,6 +91,7 @@ class RevisionManagementService:
         workflow_id: str,
         target_revision_id: str,
         reason: str,
+        expected_active_revision_id: str | None = None,
     ) -> RevisionSummary:
         if self._store.get_workflow_record(workflow_id) is None:
             raise WorkflowNotFoundError(f"Workflow {workflow_id} not found.")
@@ -100,6 +101,7 @@ class RevisionManagementService:
             target_revision_id=target_revision_id,
             authorized_by="owner",
             reason=reason,
+            expected_active_revision_id=expected_active_revision_id,
         )
         return _to_rev_summary(rev)
 

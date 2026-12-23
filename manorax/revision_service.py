@@ -48,13 +48,17 @@ def promote_verified_candidate(
             )
         )
         if active_res is not None:
-            raise PersistenceConflictError("Cannot promote while an execution reservation is active or locked.")
+            raise PersistenceConflictError("Cannot roll back while an execution reservation is active or locked.")
 
         wf = session.get(WorkflowModel, workflow_id)
         if wf is None or wf.active_revision_id is None:
             raise PersistenceError(f"Workflow {workflow_id} or active revision not found.")
 
         prev_active_id = wf.active_revision_id
+        if expected_active_revision_id is not None and prev_active_id != expected_active_revision_id:
+            raise PersistenceConflictError(
+                f"Expected active revision {expected_active_revision_id}, found {prev_active_id}."
+            )
         if expected_active_revision_id is not None and prev_active_id != expected_active_revision_id:
             raise PersistenceConflictError(
                 f"Stale active revision: expected {expected_active_revision_id}, found {prev_active_id}."
@@ -145,6 +149,7 @@ def rollback_active_revision(
     target_revision_id: str,
     authorized_by: str,
     reason: str = "Explicit owner rollback",
+    expected_active_revision_id: str | None = None,
     now_utc: datetime | None = None,
 ) -> WorkflowRevisionModel:
     """Explicitly roll back active_revision_id to a prior revision of the same workflow."""
@@ -159,13 +164,17 @@ def rollback_active_revision(
             )
         )
         if active_res is not None:
-            raise PersistenceConflictError("Cannot promote while an execution reservation is active or locked.")
+            raise PersistenceConflictError("Cannot roll back while an execution reservation is active or locked.")
 
         wf = session.get(WorkflowModel, workflow_id)
         if wf is None or wf.active_revision_id is None:
             raise PersistenceError(f"Workflow {workflow_id} not found.")
 
         prev_active_id = wf.active_revision_id
+        if expected_active_revision_id is not None and prev_active_id != expected_active_revision_id:
+            raise PersistenceConflictError(
+                f"Expected active revision {expected_active_revision_id}, found {prev_active_id}."
+            )
         target_rev = session.get(WorkflowRevisionModel, target_revision_id)
         if target_rev is None or target_rev.workflow_id != workflow_id:
             raise PersistenceError(f"Target revision {target_revision_id} does not belong to {workflow_id}.")

@@ -69,6 +69,7 @@ def rollback_revision(
             workflow_id=workflow_id,
             target_revision_id=payload.target_revision_id,
             reason=payload.reason,
+            expected_active_revision_id=payload.expected_active_revision_id,
         )
     except WorkflowNotFoundError as exc:
         raise HTTPException(status_code=404, detail="Workflow not found.") from exc

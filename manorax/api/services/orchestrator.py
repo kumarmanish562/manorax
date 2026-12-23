@@ -19,7 +19,7 @@ from manorax.generator import compute_workflow_hash
 from manorax.repair import compute_proposal_hash
 from manorax.repair_schemas import RepairProposal
 from manorax.schemas import Workflow
-from manorax.store import ManoraxStore
+from manorax.store import ExecutionBusyError, ManoraxStore, PersistenceConflictError
 
 if TYPE_CHECKING:
     from manorax.api.services.repair_service import ApprovalVault
@@ -144,14 +144,20 @@ class ApplicationOrchestrator:
         run_id = f"run-{uuid.uuid4().hex[:12]}"
         run_dir = (self._artifacts_dir / run_id).resolve()
 
-        self._store.acquire_execution_reservation_and_job(
-            job_id=job_id,
-            reservation_id=reservation_id,
-            workflow_id=workflow_id,
-            revision_id=rev_row.revision_id,
-            job_type="RUN_WORKFLOW",
-            auth_mode="V1_ORIGINAL",
-        )
+        try:
+            self._store.acquire_execution_reservation_and_job(
+                job_id=job_id,
+                reservation_id=reservation_id,
+                workflow_id=workflow_id,
+                revision_id=rev_row.revision_id,
+                job_type="RUN_WORKFLOW",
+                auth_mode="V1_ORIGINAL",
+                expected_active_revision_id=rev_row.revision_id if revision_id is not None else None,
+            )
+        except ExecutionBusyError:
+            raise
+        except PersistenceConflictError as exc:
+            raise StaleRevisionError(str(exc)) from exc
 
         task = ExecutionTask(
             job_id=job_id,
