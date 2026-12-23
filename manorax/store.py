@@ -943,3 +943,41 @@ class ManoraxStore:
                 .order_by(ApprovalModel.decided_at.desc(), ApprovalModel.approval_id.asc())
             )
             return session.scalar(stmt)
+
+    def get_verification_by_run(self, run_id: str) -> VerificationResultModel | None:
+        with self.session_factory() as session:
+            stmt = (
+                select(VerificationResultModel)
+                .where(VerificationResultModel.run_id == run_id)
+                .order_by(VerificationResultModel.verified_at.desc(), VerificationResultModel.verification_id.asc())
+            )
+            return session.scalar(stmt)
+
+    def get_verification_record(self, verification_id: str) -> VerificationResultModel | None:
+        with self.session_factory() as session:
+            return session.get(VerificationResultModel, verification_id)
+
+    def list_audit_events_paginated(
+        self,
+        *,
+        workflow_id: str | None = None,
+        run_id: str | None = None,
+        event_type: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[list[AuditEventModel], int]:
+        with self.session_factory() as session:
+            count_stmt = select(func.count()).select_from(AuditEventModel)
+            stmt = select(AuditEventModel)
+            if workflow_id is not None:
+                count_stmt = count_stmt.where(AuditEventModel.workflow_id == workflow_id)
+                stmt = stmt.where(AuditEventModel.workflow_id == workflow_id)
+            if run_id is not None:
+                count_stmt = count_stmt.where(AuditEventModel.run_id == run_id)
+                stmt = stmt.where(AuditEventModel.run_id == run_id)
+            if event_type is not None:
+                count_stmt = count_stmt.where(AuditEventModel.event_type == event_type)
+                stmt = stmt.where(AuditEventModel.event_type == event_type)
+            total = int(session.scalar(count_stmt) or 0)
+            stmt = stmt.order_by(AuditEventModel.event_id.asc()).limit(limit).offset(offset)
+            return list(session.scalars(stmt).all()), total
