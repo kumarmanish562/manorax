@@ -607,9 +607,11 @@ class ManoraxStore:
             rev_row = session.get(WorkflowRevisionModel, rev_id)
             if rev_row is not None and rev_row.version > 1:
                 if verification.status == "VERIFIED" and verification.promotion_eligible:
-                    rev_row.lifecycle_status = "VERIFIED"
+                    if rev_row.lifecycle_status not in {"PROMOTED", "SUPERSEDED", "ROLLED_BACK"}:
+                        rev_row.lifecycle_status = "VERIFIED"
                 elif verification.status == "NOT_VERIFIED":
-                    rev_row.lifecycle_status = "REJECTED"
+                    if rev_row.lifecycle_status not in {"PROMOTED", "SUPERSEDED", "ROLLED_BACK"}:
+                        rev_row.lifecycle_status = "REJECTED"
 
             _append_audit(
                 session,

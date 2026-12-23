@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import update
+from sqlalchemy import select, update
 
 from manorax.database import session_scope
 from manorax.db_models import (
     ApprovalModel,
     ArtifactModel,
+    ExecutionReservationModel,
     ExecutionRunModel,
     RepairProposalModel,
     VerificationResultModel,
@@ -40,6 +41,15 @@ def promote_verified_candidate(
     expected_spec_hash = outcome_spec.canonical_hash()
 
     with session_scope(store.session_factory) as session:
+        active_res = session.scalar(
+            select(ExecutionReservationModel).where(
+                ExecutionReservationModel.workflow_id == workflow_id,
+                ExecutionReservationModel.status.in_(("RESERVED", "ORPHANED_LOCKED")),
+            )
+        )
+        if active_res is not None:
+            raise PersistenceConflictError("Cannot promote while an execution reservation is active or locked.")
+
         wf = session.get(WorkflowModel, workflow_id)
         if wf is None or wf.active_revision_id is None:
             raise PersistenceError(f"Workflow {workflow_id} or active revision not found.")
@@ -142,6 +152,15 @@ def rollback_active_revision(
         raise PersistenceError("Explicit authorization identity is required for rollback.")
 
     with session_scope(store.session_factory) as session:
+        active_res = session.scalar(
+            select(ExecutionReservationModel).where(
+                ExecutionReservationModel.workflow_id == workflow_id,
+                ExecutionReservationModel.status.in_(("RESERVED", "ORPHANED_LOCKED")),
+            )
+        )
+        if active_res is not None:
+            raise PersistenceConflictError("Cannot promote while an execution reservation is active or locked.")
+
         wf = session.get(WorkflowModel, workflow_id)
         if wf is None or wf.active_revision_id is None:
             raise PersistenceError(f"Workflow {workflow_id} not found.")
