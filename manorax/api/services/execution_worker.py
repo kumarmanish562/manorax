@@ -33,6 +33,10 @@ class ExecutionTask:
     workflow_hash: str
     policy: RuntimePolicy
     run_dir: Path
+    db_path: Path | str | None = None
+    repair_approval_json: str | None = None
+    repair_proposal_json: str | None = None
+    original_workflow_json: str | None = None
 
 
 class _WindowsJobObject:
@@ -63,9 +67,11 @@ class _WindowsJobObject:
         else:
             kernel32.CloseHandle(handle)
 
-    def assign(self, proc: subprocess.Popen[str]) -> None:
+    def assign(self, proc: subprocess.Popen[str]) -> bool:
         if sys.platform == "win32" and self._handle and getattr(proc, "_handle", None):
-            ctypes.windll.kernel32.AssignProcessToJobObject(self._handle, int(proc._handle))
+            ok = ctypes.windll.kernel32.AssignProcessToJobObject(self._handle, int(proc._handle))
+            return bool(ok)
+        return False
 
     def terminate_and_close(self) -> None:
         if sys.platform == "win32" and self._handle:
@@ -179,16 +185,23 @@ class ExecutionWorker:
     def _execute_in_subprocess(self, task: ExecutionTask) -> tuple[RunResult | None, str | None, bool]:
         """Run execute_workflow in isolated subprocess. Returns (RunResult|None, error_code, confirmed_stopped)."""
         task.run_dir.mkdir(parents=True, exist_ok=True)
-        stdin_payload = json.dumps(
-            {
-                "workflow_json": task.workflow.model_dump_json(),
-                "policy_json": task.policy.model_dump_json(),
-                "output_dir": str(task.run_dir),
-                "run_id": task.run_id,
-                "expected_workflow_hash": task.workflow_hash,
-            }
-        )
+        payload_dict: dict[str, object] = {
+            "workflow_json": task.workflow.model_dump_json(),
+            "policy_json": task.policy.model_dump_json(),
+            "output_dir": str(task.run_dir),
+            "run_id": task.run_id,
+            "expected_workflow_hash": task.workflow_hash,
+        }
+        if task.repair_approval_json is not None:
+            payload_dict["db_path"] = str(task.db_path) if task.db_path is not None else ""
+            payload_dict["repair_approval_json"] = task.repair_approval_json
+            payload_dict["repair_proposal_json"] = task.repair_proposal_json
+            payload_dict["original_workflow_json"] = task.original_workflow_json
+        stdin_payload = json.dumps(payload_dict)
         job_obj = _WindowsJobObject()
+        popen_kwargs: dict[str, object] = {}
+        if sys.platform == "win32":
+            popen_kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
         proc = subprocess.Popen(
             [sys.executable, "-m", "manorax.api.services.worker_runner"],
             stdin=subprocess.PIPE,
@@ -196,7 +209,10 @@ class ExecutionWorker:
             stderr=subprocess.PIPE,
             text=True,
             encoding="utf-8",
+            **popen_kwargs,  # type: ignore[arg-type]
         )
+        # worker_runner blocks on sys.stdin.read() before importing/launching Playwright,
+        # so Job Object assignment completes before any browser descendant is spawned.
         job_obj.assign(proc)
         with self._state_lock:
             self._active_proc = proc
