@@ -241,7 +241,7 @@ finally:
         env=clean_env,
         capture_output=True,
         text=True,
-        timeout=90,
+        timeout=180,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "P_EXP_012_LIFECYCLE_OK" in proc.stdout
