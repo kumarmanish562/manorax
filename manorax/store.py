@@ -715,6 +715,8 @@ class ManoraxStore:
         revision_id: str,
         job_type: str = "RUN_WORKFLOW",
         auth_mode: str = "V1_ORIGINAL",
+        proposal_id: str | None = None,
+        approval_id: str | None = None,
         ttl_seconds: int = 120,
         now_utc: datetime | None = None,
     ) -> tuple[ApplicationJobModel, ExecutionReservationModel]:
@@ -746,7 +748,7 @@ class ManoraxStore:
                 workflow_id=workflow_id,
                 revision_id=revision_id,
                 run_id=None,
-                proposal_id=None,
+                proposal_id=proposal_id,
                 status="QUEUED",
                 error_code=None,
                 created_at=now_str,
@@ -761,7 +763,7 @@ class ManoraxStore:
                 revision_id=revision_id,
                 job_id=job_id,
                 auth_mode=auth_mode,
-                approval_id=None,
+                approval_id=approval_id,
                 auth_token_digest=None,
                 consumed=False,
                 worker_pid=None,
@@ -898,3 +900,46 @@ class ManoraxStore:
     def get_run_record(self, run_id: str) -> ExecutionRunModel | None:
         with self.session_factory() as session:
             return session.get(ExecutionRunModel, run_id)
+
+    def list_repair_proposals(
+        self,
+        *,
+        workflow_id: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[list[RepairProposalModel], int]:
+        with self.session_factory() as session:
+            count_stmt = select(func.count()).select_from(RepairProposalModel)
+            stmt = select(RepairProposalModel)
+            if workflow_id is not None:
+                count_stmt = count_stmt.where(RepairProposalModel.workflow_id == workflow_id)
+                stmt = stmt.where(RepairProposalModel.workflow_id == workflow_id)
+            total = int(session.scalar(count_stmt) or 0)
+            stmt = (
+                stmt.order_by(RepairProposalModel.created_at.desc(), RepairProposalModel.proposal_id.asc())
+                .limit(limit)
+                .offset(offset)
+            )
+            return list(session.scalars(stmt).all()), total
+
+    def get_repair_proposal_record(self, proposal_id: str) -> RepairProposalModel | None:
+        with self.session_factory() as session:
+            return session.get(RepairProposalModel, proposal_id)
+
+    def get_repair_proposal_by_run(self, failed_run_id: str) -> RepairProposalModel | None:
+        with self.session_factory() as session:
+            stmt = select(RepairProposalModel).where(RepairProposalModel.failed_run_id == failed_run_id)
+            return session.scalar(stmt)
+
+    def get_approval_record(self, approval_id: str) -> ApprovalModel | None:
+        with self.session_factory() as session:
+            return session.get(ApprovalModel, approval_id)
+
+    def get_latest_approval_for_proposal(self, proposal_id: str) -> ApprovalModel | None:
+        with self.session_factory() as session:
+            stmt = (
+                select(ApprovalModel)
+                .where(ApprovalModel.proposal_id == proposal_id)
+                .order_by(ApprovalModel.decided_at.desc(), ApprovalModel.approval_id.asc())
+            )
+            return session.scalar(stmt)
