@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from manorax.database import SchemaVersionError
-from manorax.store import PersistenceConflictError, PersistenceError
+from manorax.store import ExecutionBusyError, PersistenceConflictError, PersistenceError
 
 SECURITY_HEADERS = {
     "Cache-Control": "no-store",
@@ -77,6 +77,10 @@ def register_exception_handlers(app: FastAPI) -> None:
             for err in exc.errors()
         ]
         return sanitized_error_response(422, "VALIDATION_ERROR", "Request validation failed.", details=safe_details)
+
+    @app.exception_handler(ExecutionBusyError)
+    async def _execution_busy_handler(_request: Request, _exc: ExecutionBusyError) -> JSONResponse:
+        return sanitized_error_response(409, "EXECUTION_BUSY", "Another execution is currently active or locked.")
 
     @app.exception_handler(PersistenceConflictError)
     async def _conflict_handler(_request: Request, _exc: PersistenceConflictError) -> JSONResponse:

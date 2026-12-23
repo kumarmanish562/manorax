@@ -511,7 +511,7 @@ def test_restart_isolation_bounded_sessions_health_and_safety_preserved(
         # 29. Minimal public health response & 32. No premature sensitive routes
         s_h, _, _, body_h = _http_request(f"{base_url_1}/api/v1/health")
         assert s_h == 200 and body_h == {"status": "ok", "schema_version": SUPPORTED_SCHEMA_VERSION}
-        for route in ("/api/v1/runs", "/api/v1/repairs", "/api/v1/audit"):
+        for route in ("/api/v1/repairs", "/api/v1/audit"):
             s_404, _, _, _ = _http_request(f"{base_url_1}{route}", headers={"X-Manorax-Token": token_1})
             assert s_404 == 404
 

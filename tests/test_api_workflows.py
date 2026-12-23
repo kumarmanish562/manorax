@@ -205,7 +205,7 @@ def test_workflow_import_list_detail_revisions_and_restart_persistence(
 
     with Session(engine_check) as check_sess:
         meta = check_sess.get(SchemaMetaModel, "schema_version")
-        assert meta is not None and meta.value == SUPPORTED_SCHEMA_VERSION == "0.1.0"
+        assert meta is not None and meta.value == SUPPORTED_SCHEMA_VERSION
     engine_check.dispose()
 
     codes_2: list[str] = []

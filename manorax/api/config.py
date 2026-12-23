@@ -29,8 +29,11 @@ class AppConfig(BaseModel):
     host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=1, le=65535)
     db_path: Path | str = Path("runtime/manorax.db")
+    artifacts_dir: Path = Path("runtime/artifacts")
     busy_timeout_ms: int = Field(default=5000, ge=100, le=30000)
     enable_wal: bool = True
+    execution_timeout_seconds: int = Field(default=30, ge=1, le=300)
+    max_queued_jobs: int = Field(default=1, ge=1, le=10)
 
     # Security & session configuration (BUILD-002 / COR-003-01)
     trusted_hosts: tuple[str, ...] = ("127.0.0.1", "localhost")
@@ -61,6 +64,13 @@ class AppConfig(BaseModel):
         if ".." in path_obj.parts:
             raise ValueError("db_path must not contain parent-directory traversal.")
         return path_obj
+
+    @field_validator("artifacts_dir")
+    @classmethod
+    def validate_artifacts_dir(cls, value: Path) -> Path:
+        if ".." in value.parts:
+            raise ValueError("artifacts_dir must not contain parent-directory traversal.")
+        return value
 
     @field_validator("trusted_hosts")
     @classmethod
