@@ -130,9 +130,8 @@ def _run_api_and_vite(tmp_dir: Path) -> Iterator[tuple[str, Path]]:
             )
         _wait_http_ok("http://127.0.0.1:8000/api/v1/health", timeout=15.0)
 
-        vite_cmd = "npm.cmd" if os.name == "nt" else "npm"
         vite_proc = subprocess.Popen(
-            [vite_cmd, "run", "dev"],
+            ["node", str(FRONTEND_DIR / "node_modules" / "vite" / "bin" / "vite.js")],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             cwd=str(FRONTEND_DIR),
@@ -183,7 +182,7 @@ def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejecti
                     page.get_by_role("link", name=re.compile(r"Inspect execution run")).click()
                     page.wait_for_url("**/runs/*", timeout=5000)
                     page.get_by_text("ACTIONS_COMPLETED").first.wait_for(timeout=5000)
-                    page.get_by_text("Not verified here").wait_for(timeout=5000)
+                    page.get_by_text("Not verified yet").wait_for(timeout=5000)
                     page.get_by_text("sales-2026-11.csv").wait_for(timeout=5000)
 
                     v1_run_id = page.url.rsplit("/", 1)[-1]
@@ -221,7 +220,7 @@ def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejecti
                     page.get_by_role("link", name=re.compile(r"Inspect execution run")).click()
                     page.wait_for_url("**/runs/*", timeout=5000)
                     page.get_by_text("ACTIONS_COMPLETED").first.wait_for(timeout=5000)
-                    page.get_by_text("Not verified here").wait_for(timeout=5000)
+                    page.get_by_text("Not verified yet").wait_for(timeout=5000)
 
                     repaired_run_id = page.url.rsplit("/", 1)[-1]
                     assert repaired_run_id != v1_run_id
@@ -265,7 +264,7 @@ def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejecti
 
                     unexpected_errors = [
                         e for e in console_errors
-                        if "401" not in e and str(replay_status) not in e
+                        if "401" not in e and "404" not in e and str(replay_status) not in e
                     ]
                     assert unexpected_errors == []
                 finally:

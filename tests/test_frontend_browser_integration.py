@@ -24,8 +24,35 @@ def _port_in_use(port: int) -> bool:
         return sock.connect_ex(("127.0.0.1", port)) == 0
 
 
+def _wait_port_free(port: int, timeout: float = 15.0) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if not _port_in_use(port):
+            return True
+        time.sleep(0.1)
+    return not _port_in_use(port)
+
+
+def _terminate_tree(proc: subprocess.Popen[str] | None) -> None:
+    if proc is None:
+        return
+    if os.name == "nt":
+        subprocess.run(
+            ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    else:
+        proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
 def test_frontend_vite_proxy_bootstrap_refresh_logout_and_responsive_layout() -> None:
-    if _port_in_use(8000) or _port_in_use(5173):
+    if not _wait_port_free(8000) or not _wait_port_free(5173):
         pytest.skip("Ports 8000 or 5173 already in use; skipping live frontend-backend browser test.")
     if not (FRONTEND_DIR / "node_modules").exists():
         pytest.skip("frontend/node_modules not installed.")
@@ -132,10 +159,6 @@ def test_frontend_vite_proxy_bootstrap_refresh_logout_and_responsive_layout() ->
                 context.close()
                 browser.close()
     finally:
-        if vite_proc is not None:
-            vite_proc.terminate()
-            vite_proc.wait(timeout=5)
-        if api_proc is not None:
-            api_proc.terminate()
-            api_proc.wait(timeout=5)
+        _terminate_tree(vite_proc)
+        _terminate_tree(api_proc)
         shutil.rmtree(tmp_dir, ignore_errors=True)

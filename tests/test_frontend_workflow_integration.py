@@ -56,8 +56,17 @@ def _terminate_tree(proc: subprocess.Popen[str] | None) -> None:
         proc.kill()
 
 
+def _wait_port_free(port: int, timeout: float = 15.0) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if not _port_in_use(port):
+            return True
+        time.sleep(0.1)
+    return not _port_in_use(port)
+
+
 def test_real_browser_dashboard_import_and_workflow_inspection() -> None:
-    if _port_in_use(8000) or _port_in_use(5173):
+    if not _wait_port_free(8000) or not _wait_port_free(5173):
         pytest.skip("Ports 8000 or 5173 already in use; skipping live frontend-backend browser test.")
     if not (FRONTEND_DIR / "node_modules").exists():
         pytest.skip("frontend/node_modules not installed.")
@@ -91,9 +100,8 @@ def test_real_browser_dashboard_import_and_workflow_inspection() -> None:
             )
         _wait_http_ok("http://127.0.0.1:8000/api/v1/health", timeout=15.0)
 
-        vite_cmd = "npm.cmd" if os.name == "nt" else "npm"
         vite_proc = subprocess.Popen(
-            [vite_cmd, "run", "dev"],
+            ["node", str(FRONTEND_DIR / "node_modules" / "vite" / "bin" / "vite.js")],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             cwd=str(FRONTEND_DIR),
