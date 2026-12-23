@@ -14,7 +14,8 @@ from manorax.database import SchemaVersionError
 from manorax.store import PersistenceConflictError, PersistenceError
 
 SECURITY_HEADERS = {
-    "Cache-Control": "no-store, Pragma: no-cache",
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
     "X-Content-Type-Options": "nosniff",
 }
 
@@ -30,12 +31,13 @@ class ErrorResponse(BaseModel):
     details: list[str] | None = None
 
 
-def _error_response(
+def sanitized_error_response(
     status_code: int,
     error_code: str,
     message: str,
     details: list[str] | None = None,
 ) -> JSONResponse:
+    """Build a sanitized ErrorResponse JSONResponse with no-store and nosniff headers."""
     payload = ErrorResponse(
         error_code=error_code,
         message=message,
@@ -60,10 +62,12 @@ def register_exception_handlers(app: FastAPI) -> None:
             403: "AUTHORIZATION_FAILED",
             404: "NOT_FOUND",
             409: "CONFLICT",
+            413: "PAYLOAD_TOO_LARGE",
+            429: "RATE_LIMITED",
         }
         error_code = code_map.get(exc.status_code, "HTTP_ERROR")
         message = exc.detail if isinstance(exc.detail, str) else "Request could not be processed."
-        return _error_response(exc.status_code, error_code, message)
+        return sanitized_error_response(exc.status_code, error_code, message)
 
     @app.exception_handler(RequestValidationError)
     async def _validation_exception_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -72,20 +76,20 @@ def register_exception_handlers(app: FastAPI) -> None:
             f"{'.'.join(str(part) for part in err.get('loc', ()))}: {err.get('type', 'invalid')}"
             for err in exc.errors()
         ]
-        return _error_response(422, "VALIDATION_ERROR", "Request validation failed.", details=safe_details)
+        return sanitized_error_response(422, "VALIDATION_ERROR", "Request validation failed.", details=safe_details)
 
     @app.exception_handler(PersistenceConflictError)
     async def _conflict_handler(_request: Request, _exc: PersistenceConflictError) -> JSONResponse:
-        return _error_response(409, "CONFLICT", "Resource state conflict.")
+        return sanitized_error_response(409, "CONFLICT", "Resource state conflict.")
 
     @app.exception_handler(PersistenceError)
     async def _persistence_handler(_request: Request, _exc: PersistenceError) -> JSONResponse:
-        return _error_response(500, "INTERNAL_ERROR", "Persistence operation failed.")
+        return sanitized_error_response(500, "INTERNAL_ERROR", "Persistence operation failed.")
 
     @app.exception_handler(SchemaVersionError)
     async def _schema_handler(_request: Request, _exc: SchemaVersionError) -> JSONResponse:
-        return _error_response(500, "INTERNAL_ERROR", "Database schema compatibility error.")
+        return sanitized_error_response(500, "INTERNAL_ERROR", "Database schema compatibility error.")
 
     @app.exception_handler(Exception)
     async def _unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResponse:
-        return _error_response(500, "INTERNAL_ERROR", "An internal error occurred.")
+        return sanitized_error_response(500, "INTERNAL_ERROR", "An internal error occurred.")
