@@ -52,6 +52,19 @@ def _parse_origin_header(raw_origin: str) -> str | None:
     return f"{parsed.scheme.lower()}://{parsed.netloc.lower()}"
 
 
+async def _drain_bounded_body(receive: Receive, max_bytes: int = 65536) -> None:
+    """Drain small request bodies before early 4xx rejection so HTTP/1.1 clients read the response cleanly."""
+    drained = 0
+    while drained < max_bytes:
+        msg = await receive()
+        if msg.get("type") != "http.request":
+            break
+        chunk = msg.get("body", b"")
+        drained += len(chunk)
+        if not msg.get("more_body", False):
+            break
+
+
 class LocalSecurityMiddleware:
     """Enforce strict Host, Origin, restricted CORS, and body size limits before routing."""
 
@@ -110,6 +123,7 @@ class LocalSecurityMiddleware:
             None,
         )
         if sec_fetch_site == "cross-site":
+            await _drain_bounded_body(receive)
             resp = sanitized_error_response(403, "AUTHORIZATION_FAILED", "Cross-site request rejected.")
             await resp(scope, receive, send)
             return
@@ -144,7 +158,10 @@ class LocalSecurityMiddleware:
                 resp = sanitized_error_response(400, "VALIDATION_ERROR", "Invalid Content-Length header.")
                 await resp(scope, receive, send)
                 return
-            if int(content_length_values[0].strip()) > self.config.max_request_body_bytes:
+            declared_len = int(content_length_values[0].strip())
+            if declared_len > self.config.max_request_body_bytes:
+                if declared_len <= 65536:
+                    await _drain_bounded_body(receive)
                 resp = sanitized_error_response(413, "PAYLOAD_TOO_LARGE", "Request payload exceeds size limit.")
                 await resp(scope, receive, send)
                 return
