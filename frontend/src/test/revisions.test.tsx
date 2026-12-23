@@ -131,6 +131,7 @@ describe("MANORAX BUILD-011 Revision Promotion & Rollback UI", () => {
         expect(body).toEqual({
           target_revision_id: "w01-report-download:v1",
           reason: "Owner rollback to prior revision",
+          expected_active_revision_id: "w01-report-download:v2",
           confirm_rollback: true,
         });
         activeRev = "w01-report-download:v1";
