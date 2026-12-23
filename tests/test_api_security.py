@@ -313,13 +313,20 @@ def test_session_auth_csrf_expiry_revocation_and_logout(tmp_path: Path) -> None:
         assert s_conflict == 401
 
         # Oversized Content-Length rejected with 413
-        s_413, _, _, body_413 = _http_request(
-            f"{base_url}/api/v1/auth/bootstrap",
-            method="POST",
-            headers={"Content-Length": "9999999"},
-            json_body={"bootstrap_code": "x"},
+        port = int(base_url.rsplit(":", 1)[1])
+        s_413, raw_413 = _raw_socket_http(
+            "127.0.0.1",
+            port,
+            (
+                f"POST /api/v1/auth/bootstrap HTTP/1.1\r\n"
+                f"Host: 127.0.0.1:{port}\r\n"
+                f"Content-Type: application/json\r\n"
+                f"Content-Length: 9999999\r\n"
+                f"Connection: close\r\n\r\n"
+                f'{{"bootstrap_code":"x"}}'
+            ).encode("ascii"),
         )
-        assert s_413 == 413 and body_413 is not None and body_413["error_code"] == "PAYLOAD_TOO_LARGE"
+        assert s_413 == 413 and "PAYLOAD_TOO_LARGE" in raw_413
 
         # Cookie-based GET also works
         s_cookie, _, _, _ = _http_request(
