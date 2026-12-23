@@ -123,7 +123,7 @@ def test_health_endpoint_headers_and_existing_db_preservation(tmp_path: Path) ->
 def test_unknown_routes_disabled_docs_and_absence_of_sensitive_endpoints(tmp_path: Path) -> None:
     app = create_app(AppConfig(db_path=tmp_path / "routes.db"))
     with _run_api_server(app) as base_url:
-        for path in ("/docs", "/redoc", "/openapi.json", "/api/v1/audit"):
+        for path in ("/docs", "/redoc", "/openapi.json", "/api/v1/dashboard"):
             status, _, body = _http_get(f"{base_url}{path}")
             assert status == 404
             assert body["error_code"] == "NOT_FOUND"
