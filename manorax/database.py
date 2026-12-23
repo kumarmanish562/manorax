@@ -1,4 +1,4 @@
-"""SQLite database configuration, initialization, and schema-version checks."""
+"""SQLite database configuration, initialization, and additive 0.1.0 -> 0.2.0 migration."""
 
 from __future__ import annotations
 
@@ -7,12 +7,17 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Final
 
-from sqlalchemy import Engine, create_engine, event, select
+from sqlalchemy import Engine, create_engine, event, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 
-from manorax.db_models import Base, SchemaMetaModel
+from manorax.db_models import (
+    ApplicationJobModel,
+    Base,
+    ExecutionReservationModel,
+)
 
-SUPPORTED_SCHEMA_VERSION: Final[str] = "0.1.0"
+PREVIOUS_SCHEMA_VERSION: Final[str] = "0.1.0"
+SUPPORTED_SCHEMA_VERSION: Final[str] = "0.2.0"
 DEFAULT_DB_PATH: Final[Path] = Path("runtime") / "manorax.db"
 
 
@@ -60,23 +65,51 @@ def create_sqlite_engine(
     return engine
 
 
+def _apply_010_to_020_migration(conn: object) -> None:
+    """Add application_jobs and execution_reservations tables and bump schema_version to 0.2.0."""
+    ApplicationJobModel.__table__.create(bind=conn, checkfirst=True)  # type: ignore[arg-type]
+    ExecutionReservationModel.__table__.create(bind=conn, checkfirst=True)  # type: ignore[arg-type]
+    conn.execute(  # type: ignore[attr-defined]
+        text("UPDATE schema_meta SET value = :ver WHERE key = 'schema_version'"),
+        {"ver": SUPPORTED_SCHEMA_VERSION},
+    )
+
+
 def init_database(engine: Engine) -> str:
-    """Idempotently initialize tables and verify schema_version without dropping data."""
-    Base.metadata.create_all(engine)
-    factory = sessionmaker(bind=engine, expire_on_commit=False, future=True)
-    with factory() as session:
-        existing = session.scalar(
-            select(SchemaMetaModel.value).where(SchemaMetaModel.key == "schema_version")
-        )
-        if existing is None:
-            session.add(SchemaMetaModel(key="schema_version", value=SUPPORTED_SCHEMA_VERSION))
-            session.commit()
-            return SUPPORTED_SCHEMA_VERSION
-        if existing != SUPPORTED_SCHEMA_VERSION:
-            raise SchemaVersionError(
-                f"Incompatible database schema_version {existing!r}; expected {SUPPORTED_SCHEMA_VERSION!r}."
+    """Idempotently initialize tables, migrate 0.1.0 -> 0.2.0, and verify schema_version."""
+    with engine.begin() as conn:
+        has_meta = inspect(conn).has_table("schema_meta")
+        if not has_meta:
+            Base.metadata.create_all(conn)
+            conn.execute(
+                text("INSERT INTO schema_meta (key, value) VALUES ('schema_version', :ver)"),
+                {"ver": SUPPORTED_SCHEMA_VERSION},
             )
-        return existing
+            return SUPPORTED_SCHEMA_VERSION
+
+        existing = conn.execute(
+            text("SELECT value FROM schema_meta WHERE key = 'schema_version'")
+        ).scalar_one_or_none()
+
+        if existing is None:
+            Base.metadata.create_all(conn, checkfirst=True)
+            conn.execute(
+                text("INSERT INTO schema_meta (key, value) VALUES ('schema_version', :ver)"),
+                {"ver": SUPPORTED_SCHEMA_VERSION},
+            )
+            return SUPPORTED_SCHEMA_VERSION
+
+        if existing == SUPPORTED_SCHEMA_VERSION:
+            Base.metadata.create_all(conn, checkfirst=True)
+            return SUPPORTED_SCHEMA_VERSION
+
+        if existing == PREVIOUS_SCHEMA_VERSION:
+            _apply_010_to_020_migration(conn)
+            return SUPPORTED_SCHEMA_VERSION
+
+        raise SchemaVersionError(
+            f"Incompatible database schema_version {existing!r}; expected {SUPPORTED_SCHEMA_VERSION!r}."
+        )
 
 
 def create_session_factory(engine: Engine) -> sessionmaker[Session]:

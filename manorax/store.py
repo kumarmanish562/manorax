@@ -10,15 +10,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import Engine, func, select, update
+from sqlalchemy import Engine, func, select, text, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from manorax.approval import ApprovalError
 from manorax.database import create_session_factory, session_scope
 from manorax.db_models import (
+    ApplicationJobModel,
     ApprovalModel,
     ArtifactModel,
     AuditEventModel,
+    ExecutionReservationModel,
     ExecutionRunModel,
     RepairProposalModel,
     StepResultModel,
@@ -41,6 +43,10 @@ class PersistenceError(RuntimeError):
 
 class PersistenceConflictError(PersistenceError):
     """Raised on duplicate IDs with conflicting content or concurrency conflicts."""
+
+
+class ExecutionBusyError(PersistenceConflictError):
+    """Raised when an active or locked execution reservation already exists."""
 
 
 def _utc_now_str(now_utc: datetime | None = None) -> str:
@@ -699,3 +705,196 @@ class ManoraxStore:
                 WorkflowRevisionModel.revision_id == revision_id,
             )
             return session.scalar(stmt)
+
+    def acquire_execution_reservation_and_job(
+        self,
+        *,
+        job_id: str,
+        reservation_id: str,
+        workflow_id: str,
+        revision_id: str,
+        job_type: str = "RUN_WORKFLOW",
+        auth_mode: str = "V1_ORIGINAL",
+        ttl_seconds: int = 120,
+        now_utc: datetime | None = None,
+    ) -> tuple[ApplicationJobModel, ExecutionReservationModel]:
+        """Atomically acquire a single-slot execution reservation and create a QUEUED job."""
+        current_dt = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        now_str = _utc_now_str(current_dt)
+        expires_str = _utc_now_str(current_dt + timedelta(seconds=ttl_seconds))
+
+        with session_scope(self.session_factory) as session:
+            session.execute(text("BEGIN IMMEDIATE"))
+            active_res = session.scalar(
+                select(ExecutionReservationModel).where(
+                    ExecutionReservationModel.status.in_(("RESERVED", "ORPHANED_LOCKED"))
+                )
+            )
+            if active_res is not None:
+                raise ExecutionBusyError("An execution reservation is already active or locked.")
+
+            wf_row = session.get(WorkflowModel, workflow_id)
+            if wf_row is None:
+                raise PersistenceError(f"Workflow {workflow_id} not found.")
+            rev_row = session.get(WorkflowRevisionModel, revision_id)
+            if rev_row is None or rev_row.workflow_id != workflow_id:
+                raise PersistenceError(f"Revision {revision_id} does not belong to {workflow_id}.")
+
+            job = ApplicationJobModel(
+                job_id=job_id,
+                job_type=job_type,
+                workflow_id=workflow_id,
+                revision_id=revision_id,
+                run_id=None,
+                proposal_id=None,
+                status="QUEUED",
+                error_code=None,
+                created_at=now_str,
+                updated_at=now_str,
+            )
+            session.add(job)
+            session.flush()
+
+            reservation = ExecutionReservationModel(
+                reservation_id=reservation_id,
+                workflow_id=workflow_id,
+                revision_id=revision_id,
+                job_id=job_id,
+                auth_mode=auth_mode,
+                approval_id=None,
+                auth_token_digest=None,
+                consumed=False,
+                worker_pid=None,
+                status="RESERVED",
+                created_at=now_str,
+                expires_at=expires_str,
+            )
+            session.add(reservation)
+            return job, reservation
+
+    def mark_job_running(
+        self,
+        job_id: str,
+        *,
+        worker_pid: int | None = None,
+        reservation_id: str | None = None,
+        now_utc: datetime | None = None,
+    ) -> None:
+        now_str = _utc_now_str(now_utc)
+        with session_scope(self.session_factory) as session:
+            job = session.get(ApplicationJobModel, job_id)
+            if job is None:
+                raise PersistenceError(f"Job {job_id} not found.")
+            job.status = "RUNNING"
+            job.updated_at = now_str
+            if reservation_id is not None and worker_pid is not None:
+                res = session.get(ExecutionReservationModel, reservation_id)
+                if res is not None:
+                    res.worker_pid = worker_pid
+
+    def attach_reservation_pid(self, reservation_id: str, worker_pid: int) -> None:
+        with session_scope(self.session_factory) as session:
+            res = session.get(ExecutionReservationModel, reservation_id)
+            if res is not None:
+                res.worker_pid = worker_pid
+
+    def complete_job_and_release_reservation(
+        self,
+        *,
+        job_id: str,
+        reservation_id: str,
+        job_status: str,
+        run_id: str | None = None,
+        error_code: str | None = None,
+        reservation_status: str = "COMPLETED",
+        now_utc: datetime | None = None,
+    ) -> None:
+        """Persist terminal job status and release/update reservation after confirmed termination."""
+        now_str = _utc_now_str(now_utc)
+        with session_scope(self.session_factory) as session:
+            job = session.get(ApplicationJobModel, job_id)
+            if job is not None:
+                job.status = job_status
+                job.run_id = run_id if run_id is not None else job.run_id
+                job.error_code = error_code
+                job.updated_at = now_str
+            res = session.get(ExecutionReservationModel, reservation_id)
+            if res is not None:
+                res.status = reservation_status
+
+    def recover_interrupted_jobs_and_reservations(
+        self,
+        *,
+        is_pid_alive: Any | None = None,
+        now_utc: datetime | None = None,
+    ) -> int:
+        """Conservatively recover interrupted non-terminal jobs and reservations on startup."""
+        now_str = _utc_now_str(now_utc)
+        recovered = 0
+        with session_scope(self.session_factory) as session:
+            session.execute(text("BEGIN IMMEDIATE"))
+            non_terminal_jobs = list(
+                session.scalars(
+                    select(ApplicationJobModel).where(ApplicationJobModel.status.in_(("QUEUED", "RUNNING")))
+                ).all()
+            )
+            for job in non_terminal_jobs:
+                res = session.scalar(
+                    select(ExecutionReservationModel).where(ExecutionReservationModel.job_id == job.job_id)
+                )
+                pid_alive = False
+                if res is not None and res.worker_pid is not None and is_pid_alive is not None:
+                    pid_alive = bool(is_pid_alive(res.worker_pid))
+
+                if job.status == "QUEUED" and (res is None or res.worker_pid is None):
+                    job.status = "FAILED"
+                    job.error_code = "INTERRUPTED_BEFORE_START"
+                    if res is not None and res.status == "RESERVED":
+                        res.status = "ORPHANED"
+                else:
+                    job.status = "OUTCOME_UNKNOWN"
+                    job.error_code = "INTERRUPTED_AT_STARTUP"
+                    if res is not None and res.status == "RESERVED":
+                        res.status = "ORPHANED_LOCKED" if pid_alive else "ORPHANED"
+                job.updated_at = now_str
+                recovered += 1
+
+            stray_reservations = list(
+                session.scalars(
+                    select(ExecutionReservationModel).where(ExecutionReservationModel.status == "RESERVED")
+                ).all()
+            )
+            for res in stray_reservations:
+                pid_alive = bool(res.worker_pid is not None and is_pid_alive is not None and is_pid_alive(res.worker_pid))
+                res.status = "ORPHANED_LOCKED" if pid_alive else "ORPHANED"
+                recovered += 1
+            return recovered
+
+    def get_job(self, job_id: str) -> ApplicationJobModel | None:
+        with self.session_factory() as session:
+            return session.get(ApplicationJobModel, job_id)
+
+    def get_reservation(self, reservation_id: str) -> ExecutionReservationModel | None:
+        with self.session_factory() as session:
+            return session.get(ExecutionReservationModel, reservation_id)
+
+    def list_runs(
+        self,
+        *,
+        workflow_id: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[list[ExecutionRunModel], int]:
+        with self.session_factory() as session:
+            count_stmt = select(func.count()).select_from(ExecutionRunModel)
+            stmt = select(ExecutionRunModel)
+            if workflow_id is not None:
+                count_stmt = count_stmt.where(ExecutionRunModel.workflow_id == workflow_id)
+                stmt = stmt.where(ExecutionRunModel.workflow_id == workflow_id)
+            total = int(session.scalar(count_stmt) or 0)
+            stmt = stmt.order_by(ExecutionRunModel.created_at.desc(), ExecutionRunModel.run_id.asc()).limit(limit).offset(offset)
+            return list(session.scalars(stmt).all()), total
+
+    def get_run_record(self, run_id: str) -> ExecutionRunModel | None:
+        with self.session_factory() as session:
+            return session.get(ExecutionRunModel, run_id)

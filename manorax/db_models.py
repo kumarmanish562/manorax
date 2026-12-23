@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     ForeignKey,
     Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -247,3 +249,91 @@ class AuditEventModel(Base):
     verification_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     detail_json: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+class ApplicationJobModel(Base):
+    __tablename__ = "application_jobs"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('QUEUED','RUNNING','COMPLETED','FAILED','OUTCOME_UNKNOWN')",
+            name="ck_application_jobs_status",
+        ),
+        Index("ix_jobs_status", "status"),
+        Index("ix_jobs_workflow_rev", "workflow_id", "revision_id"),
+    )
+
+    job_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    job_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    workflow_id: Mapped[str] = mapped_column(
+        String(64),
+        ForeignKey("workflows.workflow_id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    revision_id: Mapped[str] = mapped_column(
+        String(96),
+        ForeignKey("workflow_revisions.revision_id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    run_id: Mapped[str | None] = mapped_column(
+        String(64),
+        ForeignKey("execution_runs.run_id", ondelete="RESTRICT"),
+        nullable=True,
+    )
+    proposal_id: Mapped[str | None] = mapped_column(
+        String(64),
+        ForeignKey("repair_proposals.proposal_id", ondelete="RESTRICT"),
+        nullable=True,
+    )
+    status: Mapped[str] = mapped_column(String(32), nullable=False)
+    error_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[str] = mapped_column(String(64), nullable=False)
+    updated_at: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+class ExecutionReservationModel(Base):
+    __tablename__ = "execution_reservations"
+    __table_args__ = (
+        CheckConstraint(
+            "auth_mode IN ('V1_ORIGINAL','SINGLE_USE_APPROVAL','PROMOTED_OPTION_B')",
+            name="ck_reservations_auth_mode",
+        ),
+        CheckConstraint(
+            "status IN ('RESERVED','COMPLETED','ORPHANED','ORPHANED_LOCKED')",
+            name="ck_reservations_status",
+        ),
+        Index(
+            "uq_one_active_reservation_per_workflow",
+            "workflow_id",
+            unique=True,
+            sqlite_where=text("status IN ('RESERVED','ORPHANED_LOCKED')"),
+        ),
+    )
+
+    reservation_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    workflow_id: Mapped[str] = mapped_column(
+        String(64),
+        ForeignKey("workflows.workflow_id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    revision_id: Mapped[str] = mapped_column(
+        String(96),
+        ForeignKey("workflow_revisions.revision_id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    job_id: Mapped[str] = mapped_column(
+        String(64),
+        ForeignKey("application_jobs.job_id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    auth_mode: Mapped[str] = mapped_column(String(32), nullable=False)
+    approval_id: Mapped[str | None] = mapped_column(
+        String(64),
+        ForeignKey("approvals.approval_id", ondelete="RESTRICT"),
+        nullable=True,
+    )
+    auth_token_digest: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    consumed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    worker_pid: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    status: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[str] = mapped_column(String(64), nullable=False)
+    expires_at: Mapped[str] = mapped_column(String(64), nullable=False)
