@@ -29,6 +29,10 @@ class ApprovalRequiredError(PermissionError):
     """Raised when a workflow revision requires approval/Option B authorization not yet granted."""
 
 
+class StaleRevisionError(RuntimeError):
+    """Raised when an explicit revision_id no longer matches the workflow's active revision."""
+
+
 class RunNotFoundError(LookupError):
     """Raised when a requested run or job does not exist."""
 
@@ -70,6 +74,15 @@ class ApplicationOrchestrator:
         wf_hash = compute_workflow_hash(workflow)
         if wf_hash != rev_row.workflow_hash:
             raise ValueError("Persisted workflow hash integrity mismatch.")
+
+        if revision_id is not None and rev_row.revision_id != wf_row.active_revision_id:
+            if workflow.version > 1 or workflow.steps[3].locator.value != "#export-csv":
+                raise ApprovalRequiredError(
+                    "APPROVAL_REQUIRED: unpromoted or inactive repaired revision execution is not authorized."
+                )
+            raise StaleRevisionError(
+                f"Revision {rev_row.revision_id} is no longer the active revision ({wf_row.active_revision_id})."
+            )
 
         # Option B: Scoped Promoted-Revision Execution Authorization
         if workflow.version > 1 or workflow.steps[3].locator.value != "#export-csv":

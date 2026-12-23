@@ -17,6 +17,8 @@ export function RevisionHistory({
   onRetry,
   onPageChange,
   onSelectRevision,
+  onPromoteRevision,
+  onRollbackRevision,
 }: {
   revisions: RevisionSummary[];
   total: number;
@@ -29,6 +31,8 @@ export function RevisionHistory({
   onRetry: () => void;
   onPageChange: (nextOffset: number) => void;
   onSelectRevision: (revisionId: string) => void;
+  onPromoteRevision?: (revisionId: string) => void;
+  onRollbackRevision?: (revisionId: string) => void;
 }) {
   if (loading) {
     return <LoadingState label="Loading revision history" />;
@@ -77,14 +81,36 @@ export function RevisionHistory({
                   </p>
                   <p className="font-mono text-[11px] text-muted-foreground">Created: {rev.created_at}</p>
                 </div>
-                <Button
-                  type="button"
-                  variant={isSelected ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => onSelectRevision(rev.revision_id)}
-                >
-                  {isSelected ? "Inspecting" : "Inspect revision"}
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {onPromoteRevision && !isActive && rev.repair_proposal_id ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onPromoteRevision(rev.revision_id)}
+                    >
+                      Promote candidate
+                    </Button>
+                  ) : null}
+                  {onRollbackRevision && !isActive ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onRollbackRevision(rev.revision_id)}
+                    >
+                      Roll back to this
+                    </Button>
+                  ) : null}
+                  <Button
+                    type="button"
+                    variant={isSelected ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => onSelectRevision(rev.revision_id)}
+                  >
+                    {isSelected ? "Inspecting" : "Inspect revision"}
+                  </Button>
+                </div>
               </li>
             );
           })}

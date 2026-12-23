@@ -11,6 +11,8 @@ import { JobStatusPanel } from "@/features/executions/JobStatusPanel";
 import { RunExecutionDialog } from "@/features/executions/RunExecutionDialog";
 import type { ExecutionJobResponse } from "@/features/executions/execution-types";
 import { useJobPolling } from "@/features/executions/useJobPolling";
+import { PromotionDialog } from "@/features/revisions/PromotionDialog";
+import { RollbackDialog } from "@/features/revisions/RollbackDialog";
 import { OutcomeSpecification } from "@/features/workflows/OutcomeSpecification";
 import { RevisionDetail } from "@/features/workflows/RevisionDetail";
 import { RevisionHistory } from "@/features/workflows/RevisionHistory";
@@ -41,7 +43,15 @@ export function WorkflowDetailPage() {
       ? ((location.state as { importNotice: string }).importNotice)
       : null;
 
-  const [activeTab, setActiveTab] = useState<DetailTab>("steps");
+  const initialPromoteVerificationId =
+    typeof (location.state as { promoteVerificationId?: unknown } | null)?.promoteVerificationId === "string"
+      ? ((location.state as { promoteVerificationId: string }).promoteVerificationId)
+      : null;
+
+  const [activeTab, setActiveTab] = useState<DetailTab>(initialPromoteVerificationId ? "revisions" : "steps");
+  const [lifecycleNotice, setLifecycleNotice] = useState<string | null>(null);
+  const [promoteCandidateId, setPromoteCandidateId] = useState<string | null>(null);
+  const [rollbackTargetId, setRollbackTargetId] = useState<string | null>(null);
   const [workflow, setWorkflow] = useState<WorkflowDetailResponse | null>(null);
   const [workflowLoading, setWorkflowLoading] = useState(true);
   const [workflowError, setWorkflowError] = useState<string | null>(null);
@@ -272,13 +282,13 @@ export function WorkflowDetailPage() {
         />
       ) : null}
 
-      {importNotice ? (
+      {importNotice || lifecycleNotice ? (
         <Alert
           variant="default"
           className="flex items-center gap-2 border-success/40 bg-success/10 text-success"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{importNotice}</span>
+          <span>{lifecycleNotice ?? importNotice}</span>
         </Alert>
       ) : null}
 
@@ -381,6 +391,8 @@ export function WorkflowDetailPage() {
             onRetry={() => void loadRevisions(revisionsOffset)}
             onPageChange={setRevisionsOffset}
             onSelectRevision={(revId) => void loadRevisionDetail(revId)}
+            onPromoteRevision={(revId) => setPromoteCandidateId(revId)}
+            onRollbackRevision={(revId) => setRollbackTargetId(revId)}
           />
           {selectedRevisionId ? (
             <RevisionDetail
@@ -405,6 +417,39 @@ export function WorkflowDetailPage() {
           setActiveJob(job);
         }}
       />
+
+      {promoteCandidateId ? (
+        <PromotionDialog
+          open={true}
+          workflowId={workflow.workflow_id}
+          expectedActiveRevisionId={workflow.active_revision_id}
+          candidateRevisionId={promoteCandidateId}
+          initialVerificationId={initialPromoteVerificationId}
+          onClose={() => setPromoteCandidateId(null)}
+          onPromoted={(promoted) => {
+            setPromoteCandidateId(null);
+            setLifecycleNotice(`Promoted ${promoted.revision_id} as the active revision.`);
+            void loadWorkflow();
+            void loadRevisions(revisionsOffset);
+          }}
+        />
+      ) : null}
+
+      {rollbackTargetId ? (
+        <RollbackDialog
+          open={true}
+          workflowId={workflow.workflow_id}
+          currentActiveRevisionId={workflow.active_revision_id}
+          targetRevisionId={rollbackTargetId}
+          onClose={() => setRollbackTargetId(null)}
+          onRolledBack={(rolledBack) => {
+            setRollbackTargetId(null);
+            setLifecycleNotice(`Rolled back active revision to ${rolledBack.revision_id}.`);
+            void loadWorkflow();
+            void loadRevisions(revisionsOffset);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
