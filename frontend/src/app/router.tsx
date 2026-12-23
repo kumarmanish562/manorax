@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
+import { AuditPage } from "@/features/audit/AuditPage";
 import { LoginPage } from "@/features/auth/LoginPage";
 import { ProtectedRoute } from "@/features/auth/ProtectedRoute";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
@@ -7,14 +8,10 @@ import { RunDetailPage } from "@/features/executions/RunDetailPage";
 import { RunsPage } from "@/features/executions/RunsPage";
 import { RepairCenterPage } from "@/features/repairs/RepairCenterPage";
 import { RepairProposalPage } from "@/features/repairs/RepairProposalPage";
+import { VerificationPage } from "@/features/verification/VerificationPage";
 import { WorkflowDetailPage } from "@/features/workflows/WorkflowDetailPage";
 import { WorkflowsPage } from "@/features/workflows/WorkflowsPage";
-import {
-  AuditPage,
-  NotFoundPage,
-  SettingsPage,
-  VerificationPage,
-} from "@/pages/PlaceholderPages";
+import { NotFoundPage, SettingsPage } from "@/pages/PlaceholderPages";
 
 export function AppRoutes() {
   return (

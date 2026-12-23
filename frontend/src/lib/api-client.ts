@@ -105,6 +105,56 @@ export class ManoraxApiClient {
     return result.data;
   }
 
+  async requestBinary(
+    path: string,
+    options: {
+      signal?: AbortSignal;
+      skipUnauthorizedHandler?: boolean;
+      fallbackFilename?: string;
+    } = {},
+  ): Promise<{ blob: Blob; filename: string; contentType: string }> {
+    if (!path.startsWith("/api/v1/")) {
+      throw new ApiClientError({
+        status: 400,
+        errorCode: "INVALID_API_PATH",
+        message: "API client only permits relative /api/v1/ requests.",
+      });
+    }
+
+    let response: Response;
+    try {
+      response = await fetch(path, {
+        method: "GET",
+        credentials: "same-origin",
+        signal: options.signal,
+      });
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        throw err;
+      }
+      throw new ApiClientError({
+        status: 0,
+        errorCode: "BACKEND_UNAVAILABLE",
+        message: "Unable to reach the local MANORAX backend.",
+      });
+    }
+
+    if (!response.ok) {
+      const apiErr = await parseApiError(response);
+      if (response.status === 401 && !options.skipUnauthorizedHandler) {
+        this.onUnauthorized();
+      }
+      throw apiErr;
+    }
+
+    const disposition = response.headers.get("Content-Disposition") ?? "";
+    const match = /filename="([^"]+)"/.exec(disposition);
+    const filename = match?.[1] ?? options.fallbackFilename ?? "artifact.bin";
+    const contentType = response.headers.get("Content-Type") ?? "application/octet-stream";
+    const blob = await response.blob();
+    return { blob, filename, contentType };
+  }
+
   getHealth(signal?: AbortSignal): Promise<HealthResponse> {
     return this.request<HealthResponse>("/api/v1/health", {
       method: "GET",
