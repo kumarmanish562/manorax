@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Play } from "lucide-react";
 import { ErrorState, LoadingState, PageHeader } from "@/components/common/StatePanels";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/features/auth/AuthProvider";
+import { JobStatusPanel } from "@/features/executions/JobStatusPanel";
+import { RunExecutionDialog } from "@/features/executions/RunExecutionDialog";
+import type { ExecutionJobResponse } from "@/features/executions/execution-types";
+import { useJobPolling } from "@/features/executions/useJobPolling";
 import { OutcomeSpecification } from "@/features/workflows/OutcomeSpecification";
 import { RevisionDetail } from "@/features/workflows/RevisionDetail";
 import { RevisionHistory } from "@/features/workflows/RevisionHistory";
@@ -53,6 +57,11 @@ export function WorkflowDetailPage() {
   const [revisionDetail, setRevisionDetail] = useState<RevisionDetailResponse | null>(null);
   const [revisionDetailLoading, setRevisionDetailLoading] = useState(false);
   const [revisionDetailError, setRevisionDetailError] = useState<string | null>(null);
+
+  const [execDialogOpen, setExecDialogOpen] = useState(false);
+  const [activeJob, setActiveJob] = useState<ExecutionJobResponse | null>(null);
+
+  const polling = useJobPolling(activeJob?.job_id ?? null);
 
   const detailControllerRef = useRef<AbortController | null>(null);
   const revListControllerRef = useRef<AbortController | null>(null);
@@ -233,14 +242,35 @@ export function WorkflowDetailPage() {
         title={workflow.name}
         description={`Workflow ${workflow.workflow_id} · Deterministic local automation specification`}
         actions={
-          <Link to="/workflows">
-            <Button type="button" variant="outline" size="sm">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to workflows
+          <>
+            <Link to="/workflows">
+              <Button type="button" variant="outline" size="sm">
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                Back to workflows
+              </Button>
+            </Link>
+            <Button
+              type="button"
+              size="sm"
+              disabled={!workflow.active_revision_id}
+              onClick={() => setExecDialogOpen(true)}
+            >
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              Execute active revision
             </Button>
-          </Link>
+          </>
         }
       />
+
+      {activeJob ? (
+        <JobStatusPanel
+          acceptedJobId={activeJob.job_id}
+          job={polling.job}
+          isPolling={polling.isPolling}
+          monitoringUnavailable={polling.monitoringUnavailable}
+          errorMessage={polling.errorMessage}
+        />
+      ) : null}
 
       {importNotice ? (
         <Alert
@@ -365,6 +395,16 @@ export function WorkflowDetailPage() {
       ) : null}
 
       {activeTab === "outcome" ? <OutcomeSpecification verification={workflow.verification} /> : null}
+
+      <RunExecutionDialog
+        open={execDialogOpen}
+        workflow={workflow}
+        onClose={() => setExecDialogOpen(false)}
+        onDispatched={(job) => {
+          setExecDialogOpen(false);
+          setActiveJob(job);
+        }}
+      />
     </div>
   );
 }
