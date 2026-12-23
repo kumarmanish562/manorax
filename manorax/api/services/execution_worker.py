@@ -37,6 +37,7 @@ class ExecutionTask:
     repair_approval_json: str | None = None
     repair_proposal_json: str | None = None
     original_workflow_json: str | None = None
+    promoted_auth_json: str | None = None
 
 
 class _WindowsJobObject:
@@ -197,6 +198,9 @@ class ExecutionWorker:
             payload_dict["repair_approval_json"] = task.repair_approval_json
             payload_dict["repair_proposal_json"] = task.repair_proposal_json
             payload_dict["original_workflow_json"] = task.original_workflow_json
+        if task.promoted_auth_json is not None:
+            payload_dict["db_path"] = str(task.db_path) if task.db_path is not None else ""
+            payload_dict["promoted_auth_json"] = task.promoted_auth_json
         stdin_payload = json.dumps(payload_dict)
         job_obj = _WindowsJobObject()
         popen_kwargs: dict[str, object] = {}

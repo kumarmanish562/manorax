@@ -71,9 +71,60 @@ class ApplicationOrchestrator:
         if wf_hash != rev_row.workflow_hash:
             raise ValueError("Persisted workflow hash integrity mismatch.")
 
-        # Preserve APPROVAL_REQUIRED boundary before BUILD-005/007
+        # Option B: Scoped Promoted-Revision Execution Authorization
         if workflow.version > 1 or workflow.steps[3].locator.value != "#export-csv":
-            raise ApprovalRequiredError("APPROVAL_REQUIRED: repaired or promoted revision execution is not authorized.")
+            from manorax.authorization import AuthorizationService, PromotedAuthorizationError
+
+            if rev_row.revision_id != wf_row.active_revision_id or rev_row.lifecycle_status != "PROMOTED":
+                raise ApprovalRequiredError(
+                    "APPROVAL_REQUIRED: unpromoted or inactive repaired revision execution is not authorized."
+                )
+
+            job_id = f"job-{uuid.uuid4().hex[:12]}"
+            reservation_id = f"res-{uuid.uuid4().hex[:12]}"
+            run_id = f"run-{uuid.uuid4().hex[:12]}"
+            run_dir = (self._artifacts_dir / run_id).resolve()
+
+            try:
+                auth_ctx = AuthorizationService.issue_promoted_reservation_and_job(
+                    self._store,
+                    workflow_id=workflow_id,
+                    job_id=job_id,
+                    reservation_id=reservation_id,
+                    policy=self._policy,
+                )
+            except PromotedAuthorizationError as exc:
+                raise ApprovalRequiredError(str(exc)) from exc
+
+            task = ExecutionTask(
+                job_id=job_id,
+                reservation_id=reservation_id,
+                run_id=run_id,
+                workflow=workflow,
+                workflow_hash=wf_hash,
+                policy=self._policy,
+                run_dir=run_dir,
+                db_path=self._db_path,
+                promoted_auth_json=auth_ctx.model_dump_json(),
+            )
+            try:
+                self._worker.submit(task)
+            except WorkerUnavailableError:
+                self._store.complete_job_and_release_reservation(
+                    job_id=job_id,
+                    reservation_id=reservation_id,
+                    job_status="FAILED",
+                    error_code="QUEUE_UNAVAILABLE",
+                    reservation_status="ORPHANED",
+                )
+                raise
+
+            return ExecutionJobResponse(
+                job_id=job_id,
+                status="QUEUED",
+                workflow_id=workflow_id,
+                revision_id=rev_row.revision_id,
+            )
 
         job_id = f"job-{uuid.uuid4().hex[:12]}"
         reservation_id = f"res-{uuid.uuid4().hex[:12]}"

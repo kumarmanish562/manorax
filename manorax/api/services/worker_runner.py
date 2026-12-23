@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from manorax.authorization_schemas import PromotedExecutionAuthContext
 from manorax.database import create_sqlite_engine
 from manorax.execution_schemas import RuntimePolicy
 from manorax.executor import execute_workflow
@@ -27,17 +28,24 @@ def main() -> int:
     repair_proposal = None
     original_workflow = None
     approval_store = None
+    promoted_auth = None
+    auth_store = None
     engine = None
 
     try:
         if payload.get("repair_approval_json") is not None:
-            db_path = payload["db_path"]
-            engine = create_sqlite_engine(db_path)
+            engine = create_sqlite_engine(payload["db_path"])
             store = ManoraxStore(engine)
             approval_store = store.approval_store
             repair_approval = ApprovalRecord.model_validate_json(payload["repair_approval_json"], strict=True)
             repair_proposal = RepairProposal.model_validate_json(payload["repair_proposal_json"], strict=True)
             original_workflow = Workflow.model_validate_json(payload["original_workflow_json"], strict=True)
+        elif payload.get("promoted_auth_json") is not None:
+            engine = create_sqlite_engine(payload["db_path"])
+            auth_store = ManoraxStore(engine)
+            promoted_auth = PromotedExecutionAuthContext.model_validate_json(
+                payload["promoted_auth_json"], strict=True
+            )
 
         result = execute_workflow(
             workflow,
@@ -49,6 +57,8 @@ def main() -> int:
             approval_store=approval_store,
             repair_proposal=repair_proposal,
             original_workflow=original_workflow,
+            promoted_auth=promoted_auth,
+            auth_store=auth_store,
             run_registry=None,
         )
     finally:

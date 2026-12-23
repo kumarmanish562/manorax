@@ -121,6 +121,9 @@ def execute_workflow(
     approval_store: Any | None = None,
     repair_proposal: Any | None = None,
     original_workflow: Workflow | None = None,
+    promoted_auth: Any | None = None,
+    auth_store: Any | None = None,
+    outcome_spec: Any | None = None,
     now_utc: Any | None = None,
     run_registry: TrustedRunRegistry | None = DEFAULT_RUN_REGISTRY,
 ) -> RunResult:
@@ -145,7 +148,78 @@ def execute_workflow(
     consumed_approval_id: str | None = None
 
     if is_repaired_workflow:
-        if repair_approval is None or approval_store is None or repair_proposal is None or original_workflow is None:
+        if promoted_auth is not None:
+            from manorax.authorization import AuthorizationService
+            from manorax.authorization_schemas import PromotedExecutionAuthContext
+            from manorax.verification_schemas import W01_OUTCOME_SPEC
+
+            if auth_store is None or not isinstance(promoted_auth, PromotedExecutionAuthContext):
+                return _finalize_result(
+                    run_id=actual_run_id,
+                    workflow=workflow,
+                    workflow_hash=workflow_hash,
+                    policy=policy,
+                    policy_hash=policy_hash,
+                    status="BLOCKED",
+                    failed_step_id=workflow.steps[3].id,
+                    failure_code="APPROVAL_REQUIRED",
+                    steps=[
+                        StepResult(
+                            step_id=workflow.steps[3].id,
+                            action=workflow.steps[3].action,
+                            locator=workflow.steps[3].locator.value,
+                            status="blocked",
+                            dispatch_state="not_dispatched",
+                            failure_code="APPROVAL_REQUIRED",
+                            reason="Promoted revision execution requires trusted store and authorization context.",
+                            source_events=workflow.steps[3].source_events,
+                        )
+                    ],
+                    artifacts=[],
+                )
+            try:
+                claimed = AuthorizationService.consume_promoted_authorization(
+                    auth_store,
+                    promoted_auth,
+                    workflow=workflow,
+                    policy=policy,
+                    outcome_spec=outcome_spec if outcome_spec is not None else W01_OUTCOME_SPEC,
+                    now_utc=now_utc,
+                )
+            except Exception as exc:
+                fail_code_opt_b: FailureCode = getattr(exc, "failure_code", "APPROVAL_REQUIRED")
+                return _finalize_result(
+                    run_id=actual_run_id,
+                    workflow=workflow,
+                    workflow_hash=workflow_hash,
+                    policy=policy,
+                    policy_hash=policy_hash,
+                    status="BLOCKED",
+                    failed_step_id=workflow.steps[3].id,
+                    failure_code=fail_code_opt_b,
+                    steps=[
+                        StepResult(
+                            step_id=workflow.steps[3].id,
+                            action=workflow.steps[3].action,
+                            locator=workflow.steps[3].locator.value,
+                            status="blocked",
+                            dispatch_state="not_dispatched",
+                            failure_code=fail_code_opt_b,
+                            reason=str(exc),
+                            source_events=workflow.steps[3].source_events,
+                        )
+                    ],
+                    artifacts=[],
+                )
+
+            consumed_proposal_id = claimed.repair_proposal_id
+            consumed_approval_id = claimed.historical_approval_id
+            repaired_loc = workflow.steps[3].locator.value
+            if repaired_loc in policy.repair_allowed_locators:
+                merged_locators = dict(policy.allowed_locators)
+                merged_locators[repaired_loc] = policy.repair_allowed_locators[repaired_loc]
+                effective_policy = policy.model_copy(update={"allowed_locators": merged_locators})
+        elif repair_approval is None or approval_store is None or repair_proposal is None or original_workflow is None:
             return _finalize_result(
                 run_id=actual_run_id,
                 workflow=workflow,
@@ -169,48 +243,49 @@ def execute_workflow(
                 ],
                 artifacts=[],
             )
-        try:
-            consumed = approval_store.consume_for_execution(
-                repair_approval,
-                proposal=repair_proposal,
-                original_workflow=original_workflow,
-                candidate_workflow=workflow,
-                policy=policy,
-                now_utc=now_utc,
-            )
-        except Exception as exc:
-            fail_code: FailureCode = getattr(exc, "failure_code", "APPROVAL_MISMATCH")
-            return _finalize_result(
-                run_id=actual_run_id,
-                workflow=workflow,
-                workflow_hash=workflow_hash,
-                policy=policy,
-                policy_hash=policy_hash,
-                status="BLOCKED",
-                failed_step_id=workflow.steps[3].id,
-                failure_code=fail_code,
-                steps=[
-                    StepResult(
-                        step_id=workflow.steps[3].id,
-                        action=workflow.steps[3].action,
-                        locator=workflow.steps[3].locator.value,
-                        status="blocked",
-                        dispatch_state="not_dispatched",
-                        failure_code=fail_code,
-                        reason=str(exc),
-                        source_events=workflow.steps[3].source_events,
-                    )
-                ],
-                artifacts=[],
-            )
+        else:
+            try:
+                consumed = approval_store.consume_for_execution(
+                    repair_approval,
+                    proposal=repair_proposal,
+                    original_workflow=original_workflow,
+                    candidate_workflow=workflow,
+                    policy=policy,
+                    now_utc=now_utc,
+                )
+            except Exception as exc:
+                fail_code: FailureCode = getattr(exc, "failure_code", "APPROVAL_MISMATCH")
+                return _finalize_result(
+                    run_id=actual_run_id,
+                    workflow=workflow,
+                    workflow_hash=workflow_hash,
+                    policy=policy,
+                    policy_hash=policy_hash,
+                    status="BLOCKED",
+                    failed_step_id=workflow.steps[3].id,
+                    failure_code=fail_code,
+                    steps=[
+                        StepResult(
+                            step_id=workflow.steps[3].id,
+                            action=workflow.steps[3].action,
+                            locator=workflow.steps[3].locator.value,
+                            status="blocked",
+                            dispatch_state="not_dispatched",
+                            failure_code=fail_code,
+                            reason=str(exc),
+                            source_events=workflow.steps[3].source_events,
+                        )
+                    ],
+                    artifacts=[],
+                )
 
-        consumed_proposal_id = repair_proposal.proposal_id
-        consumed_approval_id = consumed.approval_id
-        repaired_loc = repair_proposal.proposed_locator
-        if repaired_loc in policy.repair_allowed_locators:
-            merged_locators = dict(policy.allowed_locators)
-            merged_locators[repaired_loc] = policy.repair_allowed_locators[repaired_loc]
-            effective_policy = policy.model_copy(update={"allowed_locators": merged_locators})
+            consumed_proposal_id = repair_proposal.proposal_id
+            consumed_approval_id = consumed.approval_id
+            repaired_loc = repair_proposal.proposed_locator
+            if repaired_loc in policy.repair_allowed_locators:
+                merged_locators = dict(policy.allowed_locators)
+                merged_locators[repaired_loc] = policy.repair_allowed_locators[repaired_loc]
+                effective_policy = policy.model_copy(update={"allowed_locators": merged_locators})
 
     if expected_workflow_hash is not None and workflow_hash != expected_workflow_hash:
         return _finalize_result(
