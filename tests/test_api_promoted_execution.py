@@ -220,7 +220,12 @@ def test_complete_promoted_revision_reuse_browser_lifecycle(tmp_path: Path) -> N
             f"{base_url}/api/v1/workflows/w01-report-download/rollback",
             method="POST",
             headers=mut_h,
-            json_body={"target_revision_id": "w01-report-download:v1", "reason": "Test Option B rollback", "confirm_rollback": True},
+            json_body={
+                "target_revision_id": "w01-report-download:v1",
+                "expected_active_revision_id": "w01-report-download:v2",
+                "reason": "Test Option B rollback",
+                "confirm_rollback": True,
+            },
         )
         assert s_rb == 200
         s_stale, _ = _http_req(
