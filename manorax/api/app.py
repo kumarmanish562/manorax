@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import datetime
+import os
+from pathlib import Path
 
 from fastapi import FastAPI
 
@@ -32,7 +34,17 @@ def create_app(
     runtime_policy: RuntimePolicy | None = None,
 ) -> FastAPI:
     """Create an isolated FastAPI application instance with owned SQLite, security, and worker lifespans."""
-    cfg = config if config is not None else AppConfig()
+    if config is not None:
+        cfg = config
+    else:
+        env_db = os.environ.get("MANORAX_DB_PATH", "").strip()
+        env_art = os.environ.get("MANORAX_ARTIFACTS_DIR", "").strip()
+        kwargs: dict[str, object] = {}
+        if env_db:
+            kwargs["db_path"] = Path(env_db)
+        if env_art:
+            kwargs["artifacts_dir"] = Path(env_art)
+        cfg = AppConfig(**kwargs)  # type: ignore[arg-type]
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
