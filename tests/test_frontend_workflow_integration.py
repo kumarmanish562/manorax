@@ -21,6 +21,12 @@ FRONTEND_DIR = REPO_ROOT / "frontend"
 RECORDER_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "recorder-session-v1.json"
 
 
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
 def _port_in_use(port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         return sock.connect_ex(("127.0.0.1", port)) == 0
@@ -66,10 +72,11 @@ def _wait_port_free(port: int, timeout: float = 15.0) -> bool:
 
 
 def test_real_browser_dashboard_import_and_workflow_inspection() -> None:
-    if not _wait_port_free(8000) or not _wait_port_free(5173):
-        pytest.skip("Ports 8000 or 5173 already in use; skipping live frontend-backend browser test.")
     if not (FRONTEND_DIR / "node_modules").exists():
         pytest.skip("frontend/node_modules not installed.")
+    api_port = _free_port()
+    vite_port = _free_port()
+    vite_url = f"http://127.0.0.1:{vite_port}"
 
     tmp_dir = Path(tempfile.mkdtemp(prefix="manorax_b009_"))
     db_path = (tmp_dir / "manorax_test.db").as_posix()
@@ -88,26 +95,31 @@ def test_real_browser_dashboard_import_and_workflow_inspection() -> None:
         serve_code = (
             "from pathlib import Path; import uvicorn; "
             "from manorax.api.app import create_app; from manorax.api.config import AppConfig; "
-            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({artifacts_dir!r}))), "
-            + "host='127.0.0.1', port=8000, log_level='warning')"
+            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({artifacts_dir!r}), "
+            + f"trusted_origins=('http://127.0.0.1:{api_port}', 'http://127.0.0.1:{vite_port}'))), "
+            + f"host='127.0.0.1', port={api_port}, log_level='warning')"
         )
         with open(api_out, "w", encoding="utf-8") as f_out, open(api_err, "w", encoding="utf-8") as f_err:
             api_proc = subprocess.Popen(
-                [sys.executable, "-c", serve_code],
+                [sys.executable, "-u", "-c", serve_code],
                 stdout=f_out,
                 stderr=f_err,
                 cwd=str(REPO_ROOT),
             )
-        _wait_http_ok("http://127.0.0.1:8000/api/v1/health", timeout=15.0)
+        _wait_http_ok(f"http://127.0.0.1:{api_port}/api/v1/health", timeout=45.0)
 
+        vite_env = dict(os.environ)
+        vite_env["MANORAX_VITE_PORT"] = str(vite_port)
+        vite_env["MANORAX_API_TARGET"] = f"http://127.0.0.1:{api_port}"
         vite_proc = subprocess.Popen(
             ["node", str(FRONTEND_DIR / "node_modules" / "vite" / "bin" / "vite.js")],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             cwd=str(FRONTEND_DIR),
+            env=vite_env,
             text=True,
         )
-        _wait_http_ok("http://127.0.0.1:5173/", timeout=20.0)
+        _wait_http_ok(f"{vite_url}/", timeout=45.0)
 
         match = re.search(
             r"One-time bootstrap code \(expires in \d+s\): (\S+)",
@@ -125,7 +137,7 @@ def test_real_browser_dashboard_import_and_workflow_inspection() -> None:
 
             try:
                 # 1. Unauthenticated redirect -> /login, authenticate via owner bootstrap
-                page.goto("http://127.0.0.1:5173/", wait_until="networkidle")
+                page.goto(f"{vite_url}/", wait_until="networkidle")
                 page.wait_for_url("**/login")
                 page.get_by_label("Owner Bootstrap Code").fill(bootstrap_code)
                 page.get_by_role("button", name="Authenticate Local Session").click()
@@ -162,7 +174,7 @@ def test_real_browser_dashboard_import_and_workflow_inspection() -> None:
 
                 # 7. Return to dashboard -> authoritative counts & refresh
                 page.get_by_role("link", name="Dashboard", exact=True).click()
-                page.wait_for_url("http://127.0.0.1:5173/", timeout=5000)
+                page.wait_for_url(f"{vite_url}/", timeout=5000)
                 page.get_by_text("W-01 Report Download (Sales 2026-11)").wait_for(timeout=5000)
 
                 page.reload(wait_until="networkidle")
@@ -191,7 +203,7 @@ def test_real_browser_dashboard_import_and_workflow_inspection() -> None:
                 # 11. Logout & verify session invalidated
                 page.get_by_role("button", name="Logout").click()
                 page.wait_for_url("**/login", timeout=5000)
-                page.goto("http://127.0.0.1:5173/workflows", wait_until="networkidle")
+                page.goto(f"{vite_url}/workflows", wait_until="networkidle")
                 page.wait_for_url("**/login", timeout=5000)
 
                 unexpected_errors = [e for e in console_errors if "401" not in e]

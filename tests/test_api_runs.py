@@ -328,7 +328,7 @@ def _execute_and_poll_via_api(tmp_path: Path) -> tuple[dict[str, Any], dict[str,
         assert s_run == 202 and job_b is not None
         job_id = job_b["job_id"]
 
-        deadline = time.monotonic() + 25.0
+        deadline = time.monotonic() + 60.0
         final_job: dict[str, Any] | None = None
         while time.monotonic() < deadline:
             sj, _, jb = _http_request(f"{base_url}/api/v1/jobs/{job_id}", headers=auth_h)

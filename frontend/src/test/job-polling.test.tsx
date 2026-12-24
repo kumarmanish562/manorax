@@ -136,4 +136,113 @@ describe("MANORAX BUILD-010 useJobPolling", () => {
     hook3.unmount();
     expect(aborted).toBe(true);
   });
+
+  it("aborts in-flight poll on logout, ignores late responses on job switch, and stops on 401 (EXEC-UI-R03)", async () => {
+    let abortedOnLogout = false;
+    let resolveLateLogout: ((value: unknown) => void) | null = null;
+    mockAuthState.apiClient.request.mockImplementation((_url: string, opts?: { signal?: AbortSignal }) => {
+      return new Promise((resolve) => {
+        opts?.signal?.addEventListener("abort", () => {
+          abortedOnLogout = true;
+        });
+        resolveLateLogout = resolve;
+      });
+    });
+
+    const hook = renderHook(
+      ({ jobId }: { jobId: string | null }) => useJobPolling(jobId, { initialIntervalMs: 500 }),
+      { initialProps: { jobId: "job-logout" as string | null } },
+    );
+    expect(hook.result.current.isPolling).toBe(true);
+
+    // Simulate logout
+    mockAuthState.status = "unauthenticated";
+    hook.rerender({ jobId: "job-logout" });
+    expect(abortedOnLogout).toBe(true);
+    expect(hook.result.current.isPolling).toBe(false);
+
+    // Late response after logout must not populate job state
+    await act(async () => {
+      resolveLateLogout?.({
+        job_id: "job-logout",
+        job_type: "RUN_WORKFLOW",
+        workflow_id: "w01-report-download",
+        revision_id: "w01-report-download:v1",
+        run_id: "run-late",
+        status: "COMPLETED",
+        error_code: null,
+        created_at: "t0",
+        updated_at: "t1",
+      });
+      await Promise.resolve();
+    });
+    expect(hook.result.current.job).toBeNull();
+    hook.unmount();
+
+    // Job switch: late response for job-old cannot overwrite job-new
+    mockAuthState.status = "authenticated";
+    let resolveOld: ((v: unknown) => void) | null = null;
+    let abortedOld = false;
+    mockAuthState.apiClient.request.mockImplementation((url: string, opts?: { signal?: AbortSignal }) => {
+      if (url.includes("job-old")) {
+        return new Promise((resolve) => {
+          opts?.signal?.addEventListener("abort", () => {
+            abortedOld = true;
+          });
+          resolveOld = resolve;
+        });
+      }
+      return Promise.resolve({
+        job_id: "job-new",
+        job_type: "RUN_WORKFLOW",
+        workflow_id: "w01-report-download",
+        revision_id: "w01-report-download:v1",
+        run_id: "run-new",
+        status: "RUNNING",
+        error_code: null,
+        created_at: "t0",
+        updated_at: "t1",
+      });
+    });
+
+    const switchHook = renderHook(
+      ({ jobId }: { jobId: string | null }) => useJobPolling(jobId, { initialIntervalMs: 500 }),
+      { initialProps: { jobId: "job-old" as string | null } },
+    );
+    switchHook.rerender({ jobId: "job-new" });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(abortedOld).toBe(true);
+    expect(switchHook.result.current.job?.job_id).toBe("job-new");
+
+    await act(async () => {
+      resolveOld?.({
+        job_id: "job-old",
+        job_type: "RUN_WORKFLOW",
+        workflow_id: "w01-report-download",
+        revision_id: "w01-report-download:v1",
+        run_id: "run-old",
+        status: "COMPLETED",
+        error_code: null,
+        created_at: "t0",
+        updated_at: "t1",
+      });
+      await Promise.resolve();
+    });
+    expect(switchHook.result.current.job?.job_id).toBe("job-new");
+    switchHook.unmount();
+
+    // 401 stops polling immediately
+    const { ApiClientError } = await import("@/lib/api-errors");
+    mockAuthState.apiClient.request.mockRejectedValueOnce(
+      new ApiClientError({ status: 401, errorCode: "AUTHORIZATION_FAILED", message: "Unauthorized" }),
+    );
+    const unauthHook = renderHook(() => useJobPolling("job-401", { initialIntervalMs: 500 }));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(unauthHook.result.current.isPolling).toBe(false);
+    unauthHook.unmount();
+  });
 });
