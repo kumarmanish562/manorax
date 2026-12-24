@@ -48,7 +48,7 @@ def promote_verified_candidate(
             )
         )
         if active_res is not None:
-            raise PersistenceConflictError("Cannot roll back while an execution reservation is active or locked.")
+            raise PersistenceConflictError("Cannot promote while an execution reservation is active or locked.")
 
         wf = session.get(WorkflowModel, workflow_id)
         if wf is None or wf.active_revision_id is None:
@@ -58,10 +58,6 @@ def promote_verified_candidate(
         if expected_active_revision_id is not None and prev_active_id != expected_active_revision_id:
             raise PersistenceConflictError(
                 f"Expected active revision {expected_active_revision_id}, found {prev_active_id}."
-            )
-        if expected_active_revision_id is not None and prev_active_id != expected_active_revision_id:
-            raise PersistenceConflictError(
-                f"Stale active revision: expected {expected_active_revision_id}, found {prev_active_id}."
             )
 
         orig_rev = session.get(WorkflowRevisionModel, prev_active_id)
@@ -166,7 +162,7 @@ def rollback_active_revision(
             )
         )
         if active_res is not None:
-            raise PersistenceConflictError("Cannot roll back while an execution reservation is active or locked.")
+            raise PersistenceConflictError("Cannot promote while an execution reservation is active or locked.")
 
         wf = session.get(WorkflowModel, workflow_id)
         if wf is None or wf.active_revision_id is None:
