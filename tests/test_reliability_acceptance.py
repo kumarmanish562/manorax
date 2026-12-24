@@ -397,3 +397,148 @@ def test_performance_baseline_measurements(tmp_path: Path) -> None:
             f"list_med_ms={statistics.median(list_t):.2f} "
             f"dispatch_ms={disp_ms:.2f} exec_v1_ms={exec_ms:.2f} verify_ms={ver_ms:.2f}"
         )
+
+
+def _win32_descendants(root_pid: int) -> list[tuple[int, str]]:
+    """Enumerate all live descendant (pid, exe_name) pairs of root_pid on Windows."""
+    import ctypes
+    from ctypes import wintypes
+
+    TH32CS_SNAPPROCESS = 0x00000002
+
+    class PROCESSENTRY32W(ctypes.Structure):
+        _fields_ = [
+            ("dwSize", wintypes.DWORD),
+            ("cntUsage", wintypes.DWORD),
+            ("th32ProcessID", wintypes.DWORD),
+            ("th32DefaultHeapID", ctypes.POINTER(ctypes.c_ulong)),
+            ("th32ModuleID", wintypes.DWORD),
+            ("cntThreads", wintypes.DWORD),
+            ("th32ParentProcessID", wintypes.DWORD),
+            ("pcPriClassBase", wintypes.LONG),
+            ("dwFlags", wintypes.DWORD),
+            ("szExeFile", ctypes.c_wchar * 260),
+        ]
+
+    kernel32 = ctypes.windll.kernel32
+    snap = kernel32.CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)
+    if snap == wintypes.HANDLE(-1).value:
+        return []
+    children_map: dict[int, list[tuple[int, str]]] = {}
+    try:
+        entry = PROCESSENTRY32W()
+        entry.dwSize = ctypes.sizeof(PROCESSENTRY32W)
+        if kernel32.Process32FirstW(snap, ctypes.byref(entry)):
+            while True:
+                children_map.setdefault(entry.th32ParentProcessID, []).append(
+                    (int(entry.th32ProcessID), str(entry.szExeFile))
+                )
+                if not kernel32.Process32NextW(snap, ctypes.byref(entry)):
+                    break
+    finally:
+        kernel32.CloseHandle(snap)
+
+    result: list[tuple[int, str]] = []
+    stack = list(children_map.get(root_pid, []))
+    seen: set[int] = set()
+    while stack:
+        pid, name = stack.pop()
+        if pid in seen:
+            continue
+        seen.add(pid)
+        result.append((pid, name))
+        stack.extend(children_map.get(pid, []))
+    return result
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows Job Object descendant test.")
+def test_exe_r01_real_playwright_chromium_descendant_termination(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """EXE-R01: Job Object terminates real Playwright driver and Chromium descendants on timeout."""
+    engine = create_sqlite_engine(tmp_path / "exe_r01_browser.db")
+    init_database(engine)
+    store = ManoraxStore(engine)
+    rec = json.loads(RECORDER_FIXTURE_PATH.read_text(encoding="utf-8"))
+    wf = generate_workflow(RecorderSession.model_validate(rec, strict=True))
+    wf_hash = compute_workflow_hash(wf)
+    store.save_initial_workflow(wf)
+
+    ready_file = tmp_path / "browser_ready.txt"
+    real_popen = subprocess.Popen
+    spawned_worker_pids: list[int] = []
+
+    def _playwright_popen(cmd: Any, *args: Any, **kwargs: Any) -> Any:
+        if isinstance(cmd, list) and "manorax.api.services.worker_runner" in cmd:
+            script = (
+                "import os, sys, time; from pathlib import Path; "
+                "from playwright.sync_api import sync_playwright; "
+                "sys.stdin.read(); "
+                "p = sync_playwright().start(); "
+                "b = p.chromium.launch(headless=True); "
+                f"Path({str(ready_file)!r}).write_text(str(os.getpid()), encoding='utf-8'); "
+                "time.sleep(60)"
+            )
+            proc = real_popen([sys.executable, "-c", script], *args, **kwargs)
+            spawned_worker_pids.append(proc.pid)
+            return proc
+        return real_popen(cmd, *args, **kwargs)
+
+    monkeypatch.setattr("manorax.api.services.execution_worker.subprocess.Popen", _playwright_popen)
+
+    worker = ExecutionWorker(store, tmp_path / "artifacts", execution_timeout_seconds=12.0)
+    worker.start()
+    descendants: list[tuple[int, str]] = []
+    try:
+        store.acquire_execution_reservation_and_job(
+            job_id="job-pw-tree",
+            reservation_id="res-pw-tree",
+            workflow_id=wf.workflow_id,
+            revision_id="w01-report-download:v1",
+            job_type="RUN_WORKFLOW",
+        )
+        worker.submit(
+            ExecutionTask(
+                job_id="job-pw-tree",
+                reservation_id="res-pw-tree",
+                run_id="run-pw-tree",
+                workflow=wf,
+                workflow_hash=wf_hash,
+                policy=RuntimePolicy(),
+                run_dir=tmp_path / "artifacts" / "run-pw-tree",
+            )
+        )
+        # Wait until Playwright + Chromium have actually started, then snapshot descendants before timeout
+        ready_deadline = time.monotonic() + 10.0
+        while time.monotonic() < ready_deadline and not ready_file.exists():
+            time.sleep(0.05)
+        assert ready_file.exists(), "Playwright + Chromium worker did not reach ready state before timeout"
+        worker_pid = int(ready_file.read_text(encoding="utf-8").strip())
+        descendants = _win32_descendants(worker_pid)
+        names_lower = [name.lower() for _, name in descendants]
+        assert any("node" in n for n in names_lower), f"Expected Playwright driver descendant, got {descendants}"
+        assert any("chrome" in n for n in names_lower), f"Expected Chromium descendant, got {descendants}"
+
+        # Wait for ExecutionWorker timeout to terminate the tree
+        term_deadline = time.monotonic() + 20.0
+        while time.monotonic() < term_deadline:
+            job = store.get_job("job-pw-tree")
+            if job is not None and job.status == "OUTCOME_UNKNOWN":
+                break
+            time.sleep(0.1)
+        job = store.get_job("job-pw-tree")
+        res = store.get_reservation("res-pw-tree")
+        assert job is not None and job.status == "OUTCOME_UNKNOWN"
+        assert job.error_code == "EXECUTION_TIMEOUT"
+        assert res is not None and res.status == "ORPHANED"
+
+        wait_dead = time.monotonic() + 5.0
+        while time.monotonic() < wait_dead and (
+            is_process_alive(worker_pid) or any(is_process_alive(pid) for pid, _ in descendants)
+        ):
+            time.sleep(0.05)
+        assert not is_process_alive(worker_pid)
+        for pid, name in descendants:
+            assert not is_process_alive(pid), f"Descendant {name} (PID {pid}) survived Job Object termination"
+    finally:
+        worker.shutdown()
