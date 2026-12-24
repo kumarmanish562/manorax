@@ -51,7 +51,7 @@ See [BRAND_CLEARANCE_REPORT.md](BRAND_CLEARANCE_REPORT.md) and [EVD-000-002](../
 
 ## SET-003 verification
 
-The intended conversation registry and setup checklist are in [CHATGPT_PROJECT_SETUP.md](CHATGPT_PROJECT_SETUP.md) and [CHAT_REGISTRY.md](../master/CHAT_REGISTRY.md). The guides do not prove actual organization. All eleven names/memberships, settings, shared instruction access, and genuine project-list evidence remain owner verification items. See [EVD-000-003](../../evidence/000-setup/SET-003/PROJECT_ORGANIZATION_VERIFICATION.md). SET-005 remains blocked because Handbook V3.0 is unavailable.
+The intended conversation registry and setup checklist are in [CHATGPT_PROJECT_SETUP.md](CHATGPT_PROJECT_SETUP.md) and [CHAT_REGISTRY.md](../master/CHAT_REGISTRY.md). The guides do not prove actual organization. All eleven names/memberships, settings, shared instruction access, and genuine project-list evidence remain owner verification items. See [EVD-000-003](../../evidence/000-setup/SET-003/PROJECT_ORGANIZATION_VERIFICATION.md). The 2026-12-14 owner confirmation and matching hash resolve Handbook source identity, completeness, and authority; SET-005's shared-source availability and formal setup acceptance remain separate open gates per the handover protocol.
 
 ## SET-004 verification
 
@@ -59,7 +59,7 @@ The supplied Master Project Instructions are integrated in `docs/master/MASTER_P
 
 ## SET-005 status
 
-The repository and supplied source record were inspected. The original Handbook V3.0 is unavailable, so version/completeness checks, architecture extraction, full MNR backlog extraction, and shared-source validation remain blocked. Interim requirements are sourced only to the owner-supplied Master Project Instructions. See [HANDBOOK_VERIFICATION_REPORT.md](HANDBOOK_VERIFICATION_REPORT.md) and [EVD-000-005](../../evidence/000-setup/SET-005/SOURCE_DISCOVERY_LOG.md).
+This is a historical status snapshot. The 2026-12-14 owner confirmation and matching hash later verified Handbook V3.0 source identity, integrity, completeness, and authority. Shared-source availability and formal setup acceptance remain open under SET-005, with residual conflicts tracked separately. Interim requirements in this status record remain sourced to the owner-supplied Master Project Instructions. See [HANDBOOK_VERIFICATION_REPORT.md](HANDBOOK_VERIFICATION_REPORT.md) and [EVD-000-005](../../evidence/000-setup/SET-005/SOURCE_DISCOVERY_LOG.md).
 
 ## SET-006 status
 

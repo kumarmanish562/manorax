@@ -8,7 +8,7 @@ Phase 000 establishes governance, identity, development prerequisites, repositor
 
 ## Inputs and task results
 
-See the [task register](TASK_REGISTER.md) and [acceptance register](PHASE_000_ACCEPTANCE_REGISTER.md). SET-010 is verified only for evidence-infrastructure scope. SET-015 is verified only as an assessment. SET-005 remains blocked because the original Handbook V3.0 was not available. SET-012 remains partial because applicable official competition criteria were not established. Owner approvals and authenticated configuration remain outstanding across several tasks.
+See the [task register](TASK_REGISTER.md) and [acceptance register](PHASE_000_ACCEPTANCE_REGISTER.md). SET-010 is verified only for evidence-infrastructure scope. SET-015 is verified only as an assessment. The earlier statement that the original Handbook V3.0 was unavailable is superseded by the 2026-12-14 owner confirmation and matching SHA-256 recorded in the [owner decision record](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md). SET-005 remains an open setup gate for shared-source availability and formal setup acceptance as stated in the [handover protocol](../master/PHASE_HANDOVER_PROTOCOL.md); residual requirement conflicts are tracked separately. SET-012 remains partial because applicable official competition criteria were not established. Other owner approvals and authenticated configuration remain outstanding across several tasks.
 
 ## Deliverables, validation, evidence and Git
 
@@ -16,7 +16,7 @@ Actual artifacts and their provenance/approval/validation are indexed in the [de
 
 ## Readiness and decisions
 
-MANORAX remains provisional per ADR-0001. The MIT license text remains unapproved. Brand concepts remain unselected. The public repository was historically read without authentication in SET-014; fresh SET-015 remote access was blocked by network failure. GitHub Project, contest packet, and ChatGPT settings remain unverified. See [decision summary](PHASE_000_DECISION_SUMMARY.md), [risk register](../master/RISK_REGISTER.md), and [blocker register](PHASE_000_BLOCKER_REGISTER.md).
+MANORAX remains provisional per ADR-0001. The owner approved MIT for original owner-authored software contributions on 2026-12-14; third-party material, brand artwork, publication and the existing LICENSE file remain separately controlled. The owner selected Concept A - Elbow M and authorized local derivative preparation; original-art rights, remaining contrast issues, publication and production integration remain open. GitHub Project, applicable contest packet, ChatGPT settings and authenticated account configuration remain unverified. See [decision summary](PHASE_000_DECISION_SUMMARY.md), [license decision](../decisions/LICENSE_DECISION.md), [SET-013 status](SET013_STATUS.md), [risk register](../master/RISK_REGISTER.md), and [blocker register](PHASE_000_BLOCKER_REGISTER.md).
 
 ## Definition of done and handover
 
@@ -34,3 +34,7 @@ After this assessment snapshot, the owner selected Concept A - Elbow M and autho
 The owner confirmed Handbook V3.0 as authoritative and complete after the actual external PDF's SHA-256 matched the existing inspected copy. The owner approved MNR-001–MNR-030 as project work-unit labels and fractional labels as organizational subdivisions; approved MIT for original owner-authored software contributions; selected Python 3.14.7 as a candidate only; and reaffirmed MANORAX as provisional while requesting assessment of permissible commercial-clearance deferral. See the [decision record](../../evidence/000-setup/OWNER_DECISION_CONFIRMATION_2026-12-14.md).
 
 The Handbook source authority, mapping approval, and scoped license-intent decisions are recorded. Other Phase 000 blockers remain; no deferral, persistent installation, Phase 000 baseline acceptance, Phase 001/002 authorization, or Git publication is granted. Phase 000 remains BLOCKED; Phase 001 remains unstarted; Phase 002 remains unauthorized.
+
+## Final setup evidence continuation — 2026-12-22
+
+The current local branch was verified as `feat/manorax-mvp`, HEAD `a933c9010dcc1b972abdac188df1ebdce46bd28e`. `git diff --check` passed. The five-day sprint plan and current setup inspection evidence are in `docs/planning/FIVE_DAY_SPRINT.md` and `evidence/000-setup/ACCELERATED_SETUP_INSPECTION_2026-12-22.md`. No application code, installation, staging, commit, or push was performed. The actual Codex model and reasoning effort were not exposed. Current Phase 000 blockers and owner acceptance requirements remain open; this continuation does not certify phase completion or authorize Phase 001.

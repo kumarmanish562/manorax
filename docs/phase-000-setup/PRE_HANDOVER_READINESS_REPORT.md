@@ -12,9 +12,9 @@ SET-014 is **PARTIALLY_VERIFIED**. The local review, inventory and bounded corre
 | GitHub Project | Draft issue artifacts locally validated. Authenticated Project, issue mapping and workflow settings unavailable |
 | Brand | Owner selected Concept A and local derivatives were validated under SET-013. Original-art rights/distribution, seven palette contrast failures and publication/integration remain open under provisional ADR-0001 |
 | Competition | Owner rubric and three deliverables retained. Candidate program independently observed by SET-012, exact applicable rules unverified. No working release |
-| Handbook | SET-005 remains BLOCKED. Original V3.0 and original task extraction unavailable |
+| Handbook (historical readiness snapshot) | At the snapshot date, original V3.0 was not locally available. The owner-confirmed external copy/hash on 2026-12-14 later verified source authority/completeness; SET-005 shared-source/setup acceptance and original task extraction/reconciliation remain open |
 
-High findings: the ignore exposure was corrected locally, and current main/dev publication state needs reconciliation. A fresh live GitHub read failed due network unavailability; cached tracking refs are not a substitute for current remote readback. Existing critical source risk persists because the Handbook remains unavailable. No newly discovered P0 exposure was confirmed. See the [findings register](REVIEW_FINDINGS_REGISTER.md) and [current SET-014 refresh](CURRENT_REVIEW_REFRESH_2026-12-05.md).
+High findings (historical snapshot): the ignore exposure was corrected locally, and main/dev publication state needed reconciliation. A fresh live GitHub read failed due network unavailability; cached tracking refs are not a substitute for current remote readback. Handbook source status was updated by the 2026-12-14 owner decision; shared-source/setup acceptance and requirement reconciliation remain open. No newly discovered P0 exposure was confirmed. See the [findings register](REVIEW_FINDINGS_REGISTER.md) and [current SET-014 refresh](CURRENT_REVIEW_REFRESH_2026-12-05.md).
 
 ## Required SET-015 assessment
 

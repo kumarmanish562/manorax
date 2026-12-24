@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "workflow_id": "w01-report-download",
+  "name": "W-01 Report Download (Sales 2026-11)",
+  "version": 1,
+  "source_session_id": "w01-demo-session-001",
+  "allowed_origins": [
+    "http://127.0.0.1:8765"
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "action": "navigate",
+      "url": "http://127.0.0.1:8765/reports?variant=v1",
+      "source_events": [
+        {
+          "session_id": "w01-demo-session-001",
+          "event_id": "evt-0001",
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "action": "select_option",
+      "locator": {
+        "type": "css_id",
+        "value": "#report-period"
+      },
+      "value": "2026-11",
+      "source_events": [
+        {
+          "session_id": "w01-demo-session-001",
+          "event_id": "evt-0002",
+          "sequence": 2
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "action": "select_option",
+      "locator": {
+        "type": "css_id",
+        "value": "#report-type"
+      },
+      "value": "sales",
+      "source_events": [
+        {
+          "session_id": "w01-demo-session-001",
+          "event_id": "evt-0003",
+          "sequence": 3
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "action": "download",
+      "locator": {
+        "type": "css_id",
+        "value": "#export-csv"
+      },
+      "artifact_id": "report",
+      "source_events": [
+        {
+          "session_id": "w01-demo-session-001",
+          "event_id": "evt-0004",
+          "sequence": 4
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "type": "csv",
+    "artifact_id": "report",
+    "fixture_id": "sales-2026-11",
+    "expected_filename": "sales-2026-11.csv",
+    "expected_headers": [
+      "report_id",
+      "period",
+      "category",
+      "region",
+      "amount"
+    ],
+    "expected_row_count": 3,
+    "expected_period": "2026-11",
+    "expected_category": "sales",
+    "expected_total_amount": "37900"
+  },
+  "metadata": {
+    "input_classification": "synthetic_fixture",
+    "source_schema_version": "0.1.0",
+    "generator_version": "0.1.0",
+    "policy_id": "w01-local-demo-v1"
+  }
+}

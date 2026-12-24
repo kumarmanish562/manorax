@@ -10,7 +10,7 @@ This report consolidates recorded checks and fresh SET-015 read-only checks. His
 | Runtime | `node --version` v24.21.0; `npm.cmd --version` 11.19.0; Python 3.14.7; Git 2.56.1.windows.2 | Fresh, version checks only; npm PowerShell shim was blocked by execution policy, `.cmd` succeeded |
 | SQLite | Python SQLite 3.50.4; in-memory `select 6*7` returned 42 | Fresh, no app database |
 | Environment gates | Docker CLI exists, daemon previously failed; WSL access denied; Playwright absent/not run; proposed Python packages absent | Historical SET-006/014 evidence; not rerun during SET-015 |
-| Handbook | No named Handbook V3.0 file in repository inventory; SET-005 records it unavailable | Fresh filename search plus EVD-000-005; no unrelated personal stores searched |
+| Handbook (2026-12-05 snapshot) | No named Handbook V3.0 file in repository inventory at that snapshot | Later owner confirmation and matching SHA-256 on 2026-12-14 verified an external complete/authoritative copy; shared-source/setup acceptance remains open |
 | Remote | Fresh `git ls-remote --heads origin main` failed to connect to github.com:443 | Network restriction, not evidence of remote absence; earlier SET-014 read is historical |
 
 Do not interpret local integrity, static checks, or the historic public-read snapshot as full environment, security, GitHub, or phase acceptance. Detailed historical checks: [validation summary](../../evidence/000-setup/PHASE_VALIDATION_SUMMARY.md).

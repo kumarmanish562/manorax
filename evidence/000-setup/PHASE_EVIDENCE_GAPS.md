@@ -2,7 +2,7 @@
 
 | Gap | Tasks | Remaining evidence |
 |---|---|---|
-| Original source | SET-005, SET-009, all acceptance | Authentic complete Handbook V3.0 and original MNR backlog |
+| Source access and reconciliation | SET-005, SET-009, all acceptance | Handbook V3.0 source identity, integrity, completeness and authority were owner-confirmed with matching SHA-256 on 2026-12-14; the PDF remains external. Shared-source availability, formal Phase 000 acceptance and residual requirement-conflict reconciliation remain open. Preserve the source-bounded MNR mapping and do not infer missing task-level equivalence. |
 | Actual interfaces | SET-003/004/007/008/011 | Owner-provided sanitized ChatGPT/GitHub settings and Projects proof |
 | Environment | SET-006 | Dependency compatibility, Docker Engine, WSL/access, Playwright browser and Antigravity integration tests |
 | Brand | SET-001/002/013 | Remaining SET-002 searches; original-art rights/distribution; production integration; seven contrast resolutions; applicable license. Owner selected Concept A and authorized local derivatives, but this does not settle those gaps. |

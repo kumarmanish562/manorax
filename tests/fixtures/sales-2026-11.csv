@@ -1,0 +1,4 @@
+report_id,period,category,region,amount
+RPT-001,2026-11,sales,North,12500
+RPT-002,2026-11,sales,South,9800
+RPT-003,2026-11,sales,West,15600
