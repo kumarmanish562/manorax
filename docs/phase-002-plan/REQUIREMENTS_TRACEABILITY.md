@@ -42,7 +42,7 @@ The Handbook functional IDs `FR-01`–`FR-12` and the Phase 002 candidate IDs `F
 | `docs/phase-002-plan/PRODUCT_BACKLOG.md` | Present; conditional draft; WP-000-* through WP-009-* proposed planning units. | Backlog relationships are proposed. No live issue links or approved schedule. |
 | `docs/master/RISK_REGISTER.md` | Present; 13 open/carry-forward risk rows RSK-001–RSK-013; likelihood often unknown; mitigations proposed unless stated observed. | Risk cross-references only; not a complete MNR-005.03 risk register or accepted risk baseline. |
 | `docs/phase-001-understand/DEPENDENCY_REGISTER.md` | Present; DEP-001–DEP-014 current inherited statuses. | Blocker and prerequisite mapping. |
-| Design, implementation, and product test records | No approved Phase 003 design baseline, MANORAX product implementation trace, or executed MANORAX product acceptance report established by this inspection. | Future mappings are `NOT YET DUE` / `NOT RUN`. |
+| Design, implementation, and product test records | Reconciled in `REV-004` (`2026-12-24`): Phase 003 design (`PHASE_003_APPLICATION_DESIGN.md`), Phase 004 build (`BUILD-001`–`012`), Phase 005 test (`TEST-001`–`008`), and Phase 006 review (`REV-001`–`004`) exist. | See §6 (`REV-004` Reconciliation) below; `REV-005` full regression pending after `REV-002` cleanup (`1147544`, `ea2d46b`). |
 | GitHub issue/project records | Current local records state DEP-007 BLOCKED; MNR-005.02 live Project/issue mapping unverified. | No live issue number, Project item, or milestone is asserted. |
 
 The source authority record confirms Handbook identity/authority, while `MASTER_SOURCE_REGISTER.md` still labels the proposed source hierarchy and conflict procedure pending owner confirmation. Preserve that distinction. The competition-specific requirements remain unresolved under DEP-003.
@@ -263,3 +263,30 @@ MNR-005.05 may use this draft to prepare test acceptance specifications, subject
 - Commit SHA for this work: none; changes are uncommitted.
 - Limitations: no external research, authenticated Project inspection, actual user research, phase handover re-approval, product implementation, product tests, or owner decision on this draft.
 
+
+
+## 6. `REV-004` Implementation & Acceptance Reconciliation (`2026-12-24`)
+
+*(Historical Phase 002 draft rows above are preserved verbatim. This section maps approved P0 W-01 scope to actual Phase 004–006 implementation and validation evidence. Full post-`REV-002` regression is pending `REV-005`.)*
+
+| Req ID | Implementation Path | Primary Test Evidence | Status (`REV-004`) | Remaining Gap / Note |
+|---|---|---|---|---|
+| `FR-001` | `extension/`, `manorax/schemas.py` | `recorder.test.mjs`, `test_extension_integration.py`, `test_integration_e2e.py` | `PASS` | Bounded to W-01 4-event capture |
+| `FR-002` | `manorax/generator.py`, `manorax/api/routers/workflows.py` | `test_schemas.py`, `test_generator.py`, `test_api_workflows.py`, `workflow-import.test.tsx` | `PASS` | Arbitrary step editing (`P0-03`/`D-UC-008`) unresolved/deferred |
+| `FR-003` | `manorax/executor.py`, `orchestrator.py`, `execution_worker.py` | `test_execution_worker.py`, `test_application_orchestrator.py`, `test_api_runs.py`, `executions.test.tsx` | `PASS` | Bounded to W-01 allowlist |
+| `FR-004` | `manorax/failure_detection.py` | `test_failure_detection.py`, `test_api_runs.py` | `PASS` | Supported preflight failures |
+| `FR-005` | `manorax/repair.py`, `repair_service.py` | `test_repair.py`, `test_repair_service.py`, `test_api_repairs.py` | `PASS` | `REP-R01` in-process discovery note |
+| `FR-006` | `manorax/repair.py`, `manorax/api/routers/repairs.py` | `test_api_repairs.py`, `repairs.test.tsx` | `PASS` | W-01 V1-to-V2 only |
+| `FR-007` | `manorax/verifier.py`, `verification_service.py` | `test_verifier.py`, `test_verifier_security.py`, `test_outcome_integration.py`, `test_api_verification.py`, `verification.test.tsx` | `PASS` | Independent CSV oracle |
+| `FR-008` | `manorax/approval.py`, `repair_service.py` | `test_approval.py`, `test_durable_approval.py`, `test_reliability_acceptance.py`, `repairs.test.tsx` | `PARTIAL` | `REP-UI-R01` live UI restart unautomated |
+| `FR-009` | `manorax/revision_service.py`, `manorax/authorization.py` | `test_revision_service.py`, `test_api_revision_management.py`, `test_api_promoted_execution.py`, `revisions.test.tsx` | `PASS` | `REV-MNT-01` fixed in `ea2d46b` |
+| `FR-010` | `manorax/revision_service.py`, `manorax/api/routers/revisions.py` | `test_security_test003.py`, `test_functional_acceptance.py`, `revisions.test.tsx` | `PASS` | Mandatory CAS binding (`REV-R01`) |
+| `FR-011` | `manorax/api/routers/audit.py`, `frontend/src/` | `test_api_audit.py`, `job-polling.test.tsx`, `audit.test.tsx`, `app.test.tsx` | `PASS` | Redacted append-only audit |
+| `FR-012` | `manorax/api/security/`, `artifact_service.py`, `authorization.py` | `test_api_security.py`, `test_authorization.py`, `test_safety_matrix.py`, `test_api_artifacts.py`, `artifacts.test.tsx` | `PARTIAL` | `NTV-064`, `ART-R01`, `ART-R04` open |
+| `NFR-01` | `manorax/` (zero runtime AI deps) | `test_runtime_independence.py`, `test_network_isolation.py` | `PASS` | — |
+| `NFR-02` | `execution_worker.py`, `store.py` | `test_reliability_acceptance.py` | `PARTIAL` | `EXE-R01`, `EXE-R02`, `REV-REL-01` open |
+| `NFR-03` | `frontend/src/` | `test_frontend_usability.py` (`45/45` viewport checks) | `PARTIAL` | Full WCAG 2.2 AA (`DEP-010`) open |
+| `NFR-04` | `requirements.txt`, `scripts/start-local.ps1` | `test_ops_scripts.py`, `pip check` | `PARTIAL` | `REV-DEP-01` (`REV-005` blocker) |
+| `NFR-05` | `manorax/api/security/`, `artifact_service.py` | `57 passed, 2 skipped` (`REV-003`) | `PARTIAL` | `ART-R01`, `ART-R04`, `NTV-064`, vuln scan `NOT RUN` |
+| `NFR-06` | `manorax/database.py`, `db_models.py`, `store.py` | `test_api_audit.py`, `test_database_migration.py`, `test_persistence_integration.py` | `PASS` | Schema `0.2.0` |
+| `NFR-07` | `manorax/`, `frontend/src/` | `typecheck`, `lint`, `vitest`, `vite build` | `PASS` | Full Python regression pending `REV-005` |
