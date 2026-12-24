@@ -127,13 +127,30 @@ def test_promote_verified_candidate_and_controlled_rollback(tmp_path: Path) -> N
 
         # Unauthorized / unknown / cross-workflow rollback rejected
         with pytest.raises(PersistenceError):
-            rollback_active_revision(store, workflow_id=orig_wf.workflow_id, target_revision_id="w01-report-download:v1", authorized_by="")
+            rollback_active_revision(
+                store,
+                workflow_id=orig_wf.workflow_id,
+                target_revision_id="w01-report-download:v1",
+                expected_active_revision_id="w01-report-download:v2",
+                authorized_by="",
+            )
         with pytest.raises(PersistenceError):
-            rollback_active_revision(store, workflow_id=orig_wf.workflow_id, target_revision_id="w01-report-download:v99", authorized_by="owner")
+            rollback_active_revision(
+                store,
+                workflow_id=orig_wf.workflow_id,
+                target_revision_id="w01-report-download:v99",
+                expected_active_revision_id="w01-report-download:v2",
+                authorized_by="owner",
+            )
 
         # Valid rollback to v1
         rolled = rollback_active_revision(
-            store, workflow_id=orig_wf.workflow_id, target_revision_id="w01-report-download:v1", authorized_by="owner", now_utc=FIXED_NOW
+            store,
+            workflow_id=orig_wf.workflow_id,
+            target_revision_id="w01-report-download:v1",
+            expected_active_revision_id="w01-report-download:v2",
+            authorized_by="owner",
+            now_utc=FIXED_NOW,
         )
         assert rolled.revision_id == "w01-report-download:v1"
         assert store.get_active_revision(orig_wf.workflow_id).revision_id == "w01-report-download:v1"

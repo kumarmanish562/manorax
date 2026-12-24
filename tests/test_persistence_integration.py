@@ -168,6 +168,7 @@ def test_full_real_browser_persistence_promotion_restart_and_rollback(tmp_path: 
             store2,
             workflow_id=orig_wf.workflow_id,
             target_revision_id="w01-report-download:v1",
+            expected_active_revision_id="w01-report-download:v2",
             authorized_by="owner",
         )
         assert rolled.revision_id == "w01-report-download:v1"

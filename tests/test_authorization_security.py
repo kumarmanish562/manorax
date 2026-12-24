@@ -31,6 +31,7 @@ def test_concurrent_promoted_claim_allows_only_one_and_blocks_rollback_while_res
                 store,
                 workflow_id=wf_v1.workflow_id,
                 target_revision_id="w01-report-download:v1",
+                expected_active_revision_id="w01-report-download:v2",
                 authorized_by="owner",
             )
 

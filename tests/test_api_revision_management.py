@@ -255,7 +255,12 @@ def test_complete_end_to_end_verification_promotion_rollback_and_approval_bounda
             f"{base_url}/api/v1/workflows/w01-report-download/rollback",
             method="POST",
             headers=mut_h,
-            json_body={"target_revision_id": "w01-report-download:v1", "reason": "Owner rollback test", "confirm_rollback": True},
+            json_body={
+                "target_revision_id": "w01-report-download:v1",
+                "expected_active_revision_id": "w01-report-download:v2",
+                "reason": "Owner rollback test",
+                "confirm_rollback": True,
+            },
         )
         assert s_rb == 200 and json.loads(rb_raw.decode("utf-8"))["revision_id"] == "w01-report-download:v1"
 

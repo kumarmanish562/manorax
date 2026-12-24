@@ -148,13 +148,15 @@ def rollback_active_revision(
     workflow_id: str,
     target_revision_id: str,
     authorized_by: str,
+    expected_active_revision_id: str,
     reason: str = "Explicit owner rollback",
-    expected_active_revision_id: str | None = None,
     now_utc: datetime | None = None,
 ) -> WorkflowRevisionModel:
     """Explicitly roll back active_revision_id to a prior revision of the same workflow."""
     if not authorized_by or not authorized_by.strip():
         raise PersistenceError("Explicit authorization identity is required for rollback.")
+    if not expected_active_revision_id or not expected_active_revision_id.strip():
+        raise PersistenceError("Expected active revision identity is required for rollback.")
 
     with session_scope(store.session_factory) as session:
         active_res = session.scalar(
@@ -170,8 +172,14 @@ def rollback_active_revision(
         if wf is None or wf.active_revision_id is None:
             raise PersistenceError(f"Workflow {workflow_id} not found.")
 
+        expected_rev = session.get(WorkflowRevisionModel, expected_active_revision_id)
+        if expected_rev is None or expected_rev.workflow_id != workflow_id:
+            raise PersistenceError(
+                f"Expected active revision {expected_active_revision_id} does not belong to {workflow_id}."
+            )
+
         prev_active_id = wf.active_revision_id
-        if expected_active_revision_id is not None and prev_active_id != expected_active_revision_id:
+        if prev_active_id != expected_active_revision_id:
             raise PersistenceConflictError(
                 f"Expected active revision {expected_active_revision_id}, found {prev_active_id}."
             )

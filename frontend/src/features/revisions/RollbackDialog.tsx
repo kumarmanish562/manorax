@@ -59,6 +59,10 @@ export function RollbackDialog({
 
   const handleConfirm = async () => {
     if (submitLockRef.current || reason.trim().length < 3) return;
+    if (!currentActiveRevisionId) {
+      setErrorMessage("Current active revision is unavailable. Refresh workflow details before rolling back.");
+      return;
+    }
     submitLockRef.current = true;
     setIsSubmitting(true);
     setErrorMessage(null);

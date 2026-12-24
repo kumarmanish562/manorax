@@ -208,7 +208,13 @@ try:
         repair_proposal=ev.proposal, original_workflow=wf, run_registry=store2.run_registry,
     )
     assert reuse.status == "BLOCKED" and reuse.failure_code == "APPROVAL_REUSED"
-    rollback_active_revision(store2, workflow_id=wf.workflow_id, target_revision_id="w01-report-download:v1", authorized_by="owner")
+    rollback_active_revision(
+        store2,
+        workflow_id=wf.workflow_id,
+        target_revision_id="w01-report-download:v1",
+        expected_active_revision_id="w01-report-download:v2",
+        authorized_by="owner",
+    )
     assert len(store2.list_audit_events(wf.workflow_id)) >= 6
 
     # Negative wrong-output under same credential-free + AI-blocked conditions

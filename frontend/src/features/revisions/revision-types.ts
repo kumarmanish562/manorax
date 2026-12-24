@@ -8,6 +8,6 @@ export interface PromoteRevisionRequest {
 export interface RollbackRevisionRequest {
   target_revision_id: string;
   reason: string;
-  expected_active_revision_id: string | null;
+  expected_active_revision_id: string;
   confirm_rollback: true;
 }
