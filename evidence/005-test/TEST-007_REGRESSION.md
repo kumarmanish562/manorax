@@ -34,7 +34,8 @@
   - `npm run lint`: exited `0`
   - `npm run test:run`: `11` files, `30 passed in 62.78s` (exit `0`)
   - `npm run build`: exited `0` (`dist/index.html 0.50 kB`, `dist/assets/index-D1lzRb2d.css 27.40 kB`, `dist/assets/index-B2RsP8FC.js 439.71 kB`, `built in 13.63s`).
-- **Combined Unique Current Passing Test Cases (Python `231 + 2` + Node `6` + Vitest `30`):** `269` passing test cases across all suites (`2` `NTV-064` skipped).
+- **Combined Baseline in `task-2149` + `task-2159`:** `267` passing cases (`231` Python + `6` Node + `30` Vitest; `1` Python failure `REG-R02`, `2` `NTV-064` skipped).
+- **Distinct Passing Cases Across `TEST-007` Runs (`task-2149` + `task-2154` + `task-2159`):** `268` distinct passing test cases (`231` full-suite Python + `1` newly passing rerun `test_full_real_browser_persistence_promotion_restart_and_rollback` + `6` Node + `30` Vitest; *corrected from earlier `269` which double-counted `test_wrong_output_persistence_cannot_promote`*). See `TEST-008_FINAL_REGRESSION.md` for the clean `232 passed, 2 skipped, 0 failed` final Python regression.
 
 ## 4. Requirements Acceptance Summary (Pre-`TEST-008`)
 - **`PASS`:** `FR-001`, `FR-002` (open edit gap preserved), `FR-003`, `FR-004`, `FR-005`, `FR-006`, `FR-007`, `FR-009`, `FR-010`, `FR-011`, `NFR-01`, `NFR-06`, `NFR-07`.
