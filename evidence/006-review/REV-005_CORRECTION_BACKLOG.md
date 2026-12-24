@@ -1,21 +1,19 @@
 # REV-005 — Release-Critical Defect Correction & Final Regression Backlog
 
-- **Prepared:** 2026-12-24 (`REV-004`)
-- **Target Phase / Task:** Phase 006 — `REV-005`
+- **Prepared:** 2026-12-24 (`REV-004`; updated `REV-005` on `34458f6`)
+- **Target Phase / Task:** Phase 006 — `REV-005` (`COMPLETED`)
 
 ## 1. Mandatory Release-Blocking Corrections (`P0`/`P1`)
-1. **`REV-DEP-01` (P1 — Release Blocker):**
-   - Verify installed `sqlalchemy` (`2.1.10`) and `playwright` (`1.66.1`) metadata in `.venv`.
-   - Declare and pin runtime dependencies accurately in `requirements.txt` (keep test-only tools in `requirements-dev.txt`).
-   - Validate clean installation in an isolated temporary virtual environment (`pip install -r requirements.txt`) and confirm runtime imports (`fastapi`, `uvicorn`, `pydantic`, `sqlalchemy`, `playwright`).
-2. **Interrupted Recovery / Descendant Safety Assessment (`EXE-R01` / `EXE-R02`):**
-   - Verify whether `recover_interrupted_jobs_and_reservations` (`manorax/store.py:834-880`) or `ExecutionWorker` timeout recovery can release a reservation while Playwright/Chromium descendants remain active, and document or tighten any confirmed gap.
-3. **Complete Sequential Final Application Regression:**
-   - Execute `.\.venv\Scripts\python.exe -m pip check`
-   - Execute complete Python regression sequentially (`.\.venv\Scripts\python.exe -m pytest tests -v -rs`)
-   - Execute Chrome MV3 recorder tests (`node --test tests/extension/recorder.test.mjs`)
-   - Execute frontend `npm run typecheck`, `npm run lint`, `npx vitest run --no-file-parallelism`, and `npm run build`
-   - Record final source revision, exact pass/skip/fail counts, and durations.
+1. **`REV-DEP-01` (P1 — `RESOLVED` in `8758cef`):**
+   - Verified `SQLAlchemy==2.1.10` and `playwright==1.66.1` in `.venv`; pinned both in `requirements.txt` and removed redundant `playwright` from `requirements-dev.txt`.
+   - Validated clean install in isolated temp venv (`CLEAN_ENV_OK schema=0.2.0 chromium=161.0.8219.4`, exit `0`).
+2. **Interrupted Recovery / Descendant Safety (`EXE-R01` / `EXE-R02` — `2c85c55`):**
+   - Added `test_exe_r01_real_playwright_chromium_descendant_termination` verifying `_WindowsJobObject` terminates `worker_runner`, Playwright `node.exe`, and Chromium descendants on timeout (`4 passed in 44.52s`).
+   - Documented single-backend-instance-per-DB operational boundary (`start-local.ps1`).
+3. **Complete Sequential Final Application Regression (`34458f6`):**
+   - Python: `233 passed, 2 skipped, 0 failed` (`1040.27s`, exit `0`)
+   - Node recorder: `6 passed, 0 failed` (`1482.36ms`, exit `0`)
+   - Frontend: `typecheck` (0), `lint` (0), `vitest` (`30 passed`, `158.16s`, exit `0`), `vite build` (`19.88s`, exit `0`)
 
 ## 2. Preserved Open Findings (Non-Blocking or Environment-Blocked Unless Escalated)
 - `REV-REL-01` (P1 mitigated by sequential execution), `REP-R01` (P2), `REP-UI-R01` (Partial), `ART-R01` (Windows TOCTOU), `ART-R04` (`O_NOFOLLOW` absent on Windows), `NTV-064` (`WinError 1314`), `EVD-R01`, `UI-R02` (Phase 007 deploy topology).

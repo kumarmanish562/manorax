@@ -267,7 +267,7 @@ MNR-005.05 may use this draft to prepare test acceptance specifications, subject
 
 ## 6. `REV-004` Implementation & Acceptance Reconciliation (`2026-12-24`)
 
-*(Historical Phase 002 draft rows above are preserved verbatim. This section maps approved P0 W-01 scope to actual Phase 004–006 implementation and validation evidence. Full post-`REV-002` regression is pending `REV-005`.)*
+*(Historical Phase 002 draft rows above are preserved verbatim. This section maps approved P0 W-01 scope to actual Phase 004–006 implementation and validation evidence. Verified on frozen `REV-005` source `34458f6`: `233` Python + `6` Node + `30` Vitest = `269` distinct passing cases, `2` Windows symlink skips.)*
 
 | Req ID | Implementation Path | Primary Test Evidence | Status (`REV-004`) | Remaining Gap / Note |
 |---|---|---|---|---|
