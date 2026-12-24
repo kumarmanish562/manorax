@@ -152,7 +152,7 @@ class ApplicationOrchestrator:
                 revision_id=rev_row.revision_id,
                 job_type="RUN_WORKFLOW",
                 auth_mode="V1_ORIGINAL",
-                expected_active_revision_id=rev_row.revision_id if revision_id is not None else None,
+                expected_active_revision_id=rev_row.revision_id,
             )
         except ExecutionBusyError:
             raise
