@@ -32,14 +32,22 @@ def _to_rev_summary(rev: WorkflowRevisionModel) -> RevisionSummary:
     )
 
 
+def _sanitize_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {
+            k: ("[REDACTED]" if str(k).lower() in REDACTED_DETAIL_KEYS else _sanitize_value(v))
+            for k, v in value.items()
+        }
+    if isinstance(value, list):
+        return [_sanitize_value(item) for item in value]
+    return value
+
+
 def _sanitize_audit_detail(raw_json: str) -> dict[str, Any]:
     parsed = json.loads(raw_json)
     if not isinstance(parsed, dict):
         return {}
-    return {
-        k: ("[REDACTED]" if k.lower() in REDACTED_DETAIL_KEYS else v)
-        for k, v in parsed.items()
-    }
+    return _sanitize_value(parsed)
 
 
 class RevisionManagementService:
@@ -83,6 +91,7 @@ class RevisionManagementService:
         workflow_id: str,
         target_revision_id: str,
         reason: str,
+        expected_active_revision_id: str | None = None,
     ) -> RevisionSummary:
         if self._store.get_workflow_record(workflow_id) is None:
             raise WorkflowNotFoundError(f"Workflow {workflow_id} not found.")
@@ -92,6 +101,7 @@ class RevisionManagementService:
             target_revision_id=target_revision_id,
             authorized_by="owner",
             reason=reason,
+            expected_active_revision_id=expected_active_revision_id,
         )
         return _to_rev_summary(rev)
 

@@ -27,4 +27,5 @@ class RollbackRevisionRequest(BaseModel):
 
     target_revision_id: str = Field(min_length=4, max_length=96, pattern=r"^[a-zA-Z0-9_:-]{4,96}$")
     reason: str = Field(min_length=3, max_length=256)
+    expected_active_revision_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_:-]{4,96}$")
     confirm_rollback: Literal[True] = True

@@ -225,14 +225,16 @@ def test_complete_end_to_end_verification_promotion_rollback_and_approval_bounda
         )
         assert s_prom == 200 and json.loads(prom_raw.decode("utf-8"))["lifecycle_status"] == "PROMOTED"
 
-        # Promoted revision execution without Option B (BUILD-007) remains blocked with APPROVAL_REQUIRED
-        s_unauth_prom, _ = _http_req(
+        # Promoted revision execution via Option B succeeds (202 -> COMPLETED) without new approval
+        s_opt_b, opt_b_raw = _http_req(
             f"{base_url}/api/v1/workflows/w01-report-download/runs",
             method="POST",
             headers=mut_h,
             json_body={},
         )
-        assert s_unauth_prom == 403
+        assert s_opt_b == 202
+        j4_done = _poll_job(base_url, json.loads(opt_b_raw.decode("utf-8"))["job_id"], auth_h)
+        assert j4_done["status"] == "COMPLETED"
 
         # Direct Python executor boundary also remains APPROVAL_REQUIRED
         v1_wf = app.state.store.get_workflow_revision("w01-report-download:v1")

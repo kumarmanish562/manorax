@@ -15,7 +15,12 @@ from manorax.api.security.dependencies import (
     require_authenticated_session,
 )
 from manorax.api.services.execution_worker import WorkerUnavailableError
-from manorax.api.services.orchestrator import ApplicationOrchestrator, ApprovalRequiredError, RunNotFoundError
+from manorax.api.services.orchestrator import (
+    ApplicationOrchestrator,
+    ApprovalRequiredError,
+    RunNotFoundError,
+    StaleRevisionError,
+)
 from manorax.api.services.workflow_service import WorkflowNotFoundError
 
 router = APIRouter(tags=["runs"])
@@ -55,6 +60,8 @@ def create_workflow_run(
         raise HTTPException(status_code=404, detail="Workflow or revision not found.") from exc
     except ApprovalRequiredError as exc:
         raise HTTPException(status_code=403, detail="APPROVAL_REQUIRED") from exc
+    except StaleRevisionError as exc:
+        raise HTTPException(status_code=409, detail="STALE_REVISION: active revision changed before dispatch.") from exc
     except WorkerUnavailableError as exc:
         raise HTTPException(status_code=503, detail="Execution capacity unavailable.") from exc
 

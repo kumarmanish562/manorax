@@ -607,9 +607,11 @@ class ManoraxStore:
             rev_row = session.get(WorkflowRevisionModel, rev_id)
             if rev_row is not None and rev_row.version > 1:
                 if verification.status == "VERIFIED" and verification.promotion_eligible:
-                    rev_row.lifecycle_status = "VERIFIED"
+                    if rev_row.lifecycle_status not in {"PROMOTED", "SUPERSEDED", "ROLLED_BACK"}:
+                        rev_row.lifecycle_status = "VERIFIED"
                 elif verification.status == "NOT_VERIFIED":
-                    rev_row.lifecycle_status = "REJECTED"
+                    if rev_row.lifecycle_status not in {"PROMOTED", "SUPERSEDED", "ROLLED_BACK"}:
+                        rev_row.lifecycle_status = "REJECTED"
 
             _append_audit(
                 session,
@@ -717,6 +719,7 @@ class ManoraxStore:
         auth_mode: str = "V1_ORIGINAL",
         proposal_id: str | None = None,
         approval_id: str | None = None,
+        expected_active_revision_id: str | None = None,
         ttl_seconds: int = 120,
         now_utc: datetime | None = None,
     ) -> tuple[ApplicationJobModel, ExecutionReservationModel]:
@@ -738,6 +741,10 @@ class ManoraxStore:
             wf_row = session.get(WorkflowModel, workflow_id)
             if wf_row is None:
                 raise PersistenceError(f"Workflow {workflow_id} not found.")
+            if expected_active_revision_id is not None and wf_row.active_revision_id != expected_active_revision_id:
+                raise PersistenceConflictError(
+                    f"Active revision changed from {expected_active_revision_id} to {wf_row.active_revision_id}."
+                )
             rev_row = session.get(WorkflowRevisionModel, revision_id)
             if rev_row is None or rev_row.workflow_id != workflow_id:
                 raise PersistenceError(f"Revision {revision_id} does not belong to {workflow_id}.")
