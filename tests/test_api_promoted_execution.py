@@ -65,7 +65,13 @@ def _run_fixture_8765(default_variant: str = "v1") -> Iterator[Any]:
         if sock.connect_ex(("127.0.0.1", 8765)) == 0:
             pytest.skip("Port 8765 is already in use.")
     app = create_fixture_app(default_variant=default_variant, force_variant=default_variant)
-    config = uvicorn.Config(app, host="127.0.0.1", port=8765, log_level="warning")
+    config = uvicorn.Config(
+        app,
+        host="127.0.0.1",
+        port=8765,
+        log_level="warning",
+        timeout_graceful_shutdown=1,
+    )
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
@@ -79,12 +85,16 @@ def _run_fixture_8765(default_variant: str = "v1") -> Iterator[Any]:
             time.sleep(0.05)
     else:
         server.should_exit = True
+        server.force_exit = True
         thread.join(timeout=2.0)
         raise RuntimeError("Fixture server failed to start on 8765")
     try:
         yield app
     finally:
         server.should_exit = True
+        server.force_exit = True
+        for srv in getattr(server, "servers", []):
+            srv.close()
         thread.join(timeout=5.0)
 
 

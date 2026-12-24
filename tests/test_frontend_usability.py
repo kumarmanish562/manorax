@@ -29,6 +29,12 @@ VIEWPORTS = [
 ]
 
 
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
 def _port_in_use(port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         return sock.connect_ex(("127.0.0.1", port)) == 0
@@ -63,10 +69,11 @@ def _terminate_tree(proc: subprocess.Popen[str] | None) -> None:
 
 def test_responsive_viewports_navigation_keyboard_and_accessibility() -> None:
     """Validate all routes across 5 viewports, mobile drawer, landmarks, keyboard/dialog focus, and console."""
-    if not _wait_port_free(8000) or not _wait_port_free(5173):
-        pytest.skip("Ports 8000 or 5173 already in use; skipping live usability test.")
     if not (FRONTEND_DIR / "node_modules").exists():
         pytest.skip("frontend/node_modules not installed.")
+    api_port = _free_port()
+    vite_port = _free_port()
+    vite_url = f"http://127.0.0.1:{vite_port}"
 
     tmp_dir = Path(tempfile.mkdtemp(prefix="manorax_t6_ui_"))
     api_out = tmp_dir / "api_out.log"
@@ -80,8 +87,9 @@ def test_responsive_viewports_navigation_keyboard_and_accessibility() -> None:
         serve_code = (
             "from pathlib import Path; import uvicorn; "
             "from manorax.api.app import create_app; from manorax.api.config import AppConfig; "
-            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({art_dir!r}))), "
-            + "host='127.0.0.1', port=8000, log_level='warning')"
+            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({art_dir!r}), "
+            + f"trusted_origins=('http://127.0.0.1:{api_port}', 'http://127.0.0.1:{vite_port}'))), "
+            + f"host='127.0.0.1', port={api_port}, log_level='warning')"
         )
         with open(api_out, "w", encoding="utf-8") as f_out, open(api_err, "w", encoding="utf-8") as f_err:
             api_proc = subprocess.Popen(
@@ -90,34 +98,38 @@ def test_responsive_viewports_navigation_keyboard_and_accessibility() -> None:
                 stderr=f_err,
                 cwd=str(REPO_ROOT),
             )
-            deadline = time.monotonic() + 20.0
+            deadline = time.monotonic() + 45.0
             while time.monotonic() < deadline:
                 try:
-                    with urllib.request.urlopen("http://127.0.0.1:8000/api/v1/health", timeout=1.0) as r:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{api_port}/api/v1/health", timeout=1.0) as r:
                         if r.status == 200:
                             break
                 except Exception:
                     time.sleep(0.1)
             else:
-                raise RuntimeError("FastAPI backend did not start on 8000")
+                raise RuntimeError(f"FastAPI backend did not start on {api_port}")
 
         vite_bin = FRONTEND_DIR / "node_modules" / "vite" / "bin" / "vite.js"
+        vite_env = dict(os.environ)
+        vite_env["MANORAX_VITE_PORT"] = str(vite_port)
+        vite_env["MANORAX_API_TARGET"] = f"http://127.0.0.1:{api_port}"
         vite_proc = subprocess.Popen(
-            ["node", str(vite_bin), "--host", "127.0.0.1", "--port", "5173"],
+            ["node", str(vite_bin), "--host", "127.0.0.1", "--port", str(vite_port)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             cwd=str(FRONTEND_DIR),
+            env=vite_env,
         )
         deadline = time.monotonic() + 20.0
         while time.monotonic() < deadline:
             try:
-                with urllib.request.urlopen("http://127.0.0.1:5173/", timeout=1.0) as r:
+                with urllib.request.urlopen(f"{vite_url}/", timeout=1.0) as r:
                     if r.status == 200:
                         break
             except Exception:
                 time.sleep(0.15)
         else:
-            raise RuntimeError("Vite dev server did not start on 5173")
+            raise RuntimeError(f"Vite dev server did not start on {vite_port}")
 
         m = None
         dl_boot = time.monotonic() + 10.0
@@ -141,7 +153,7 @@ def test_responsive_viewports_navigation_keyboard_and_accessibility() -> None:
 
             try:
                 # 1. Login accessibility & keyboard flow
-                page.goto("http://127.0.0.1:5173/login", wait_until="networkidle")
+                page.goto(f"{vite_url}/login", wait_until="networkidle")
                 boot_input = page.get_by_label("Owner Bootstrap Code")
                 boot_input.focus()
                 assert page.evaluate("() => document.activeElement?.tagName") == "INPUT"
@@ -153,7 +165,7 @@ def test_responsive_viewports_navigation_keyboard_and_accessibility() -> None:
 
                 # 2. Import W-01 recording via API in-page so detail routes have real data
                 rec_payload = json.loads(RECORDER_FIXTURE.read_text(encoding="utf-8"))
-                page.goto("http://127.0.0.1:5173/workflows", wait_until="networkidle")
+                page.goto(f"{vite_url}/workflows", wait_until="networkidle")
                 page.get_by_role("button", name="Import Recording").first.click()
                 import_dialog = page.get_by_role("dialog")
                 import_dialog.wait_for(timeout=5000)
@@ -195,7 +207,7 @@ def test_responsive_viewports_navigation_keyboard_and_accessibility() -> None:
                 for vp_name, width, height in VIEWPORTS:
                     page.set_viewport_size({"width": width, "height": height})
                     for route, heading_pattern in routes:
-                        page.goto(f"http://127.0.0.1:5173{route}", wait_until="networkidle")
+                        page.goto(f"{vite_url}{route}", wait_until="networkidle")
                         page.get_by_role("heading", level=1, name=re.compile(heading_pattern, re.I)).wait_for(timeout=10000)
                         metrics = page.evaluate(
                             """() => ({

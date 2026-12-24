@@ -30,6 +30,12 @@ FRONTEND_DIR = REPO_ROOT / "frontend"
 RECORDER_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "recorder-session-v1.json"
 
 
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
 def _port_in_use(port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         return sock.connect_ex(("127.0.0.1", port)) == 0
@@ -101,11 +107,12 @@ def _run_fixture_8765(default_variant: str = "v1") -> Iterator[Any]:
 
 
 @contextmanager
-def _run_api_and_vite(tmp_dir: Path) -> Iterator[tuple[str, Path]]:
-    if not _wait_port_free(8000) or not _wait_port_free(5173):
-        pytest.skip("Ports 8000 or 5173 already in use; skipping live execution integration test.")
+def _run_api_and_vite(tmp_dir: Path) -> Iterator[tuple[str, Path, str]]:
     if not (FRONTEND_DIR / "node_modules").exists():
         pytest.skip("frontend/node_modules not installed.")
+    api_port = _free_port()
+    vite_port = _free_port()
+    vite_url = f"http://127.0.0.1:{vite_port}"
 
     db_path = (tmp_dir / "manorax_b10.db").as_posix()
     artifacts_dir = tmp_dir / "artifacts"
@@ -118,33 +125,38 @@ def _run_api_and_vite(tmp_dir: Path) -> Iterator[tuple[str, Path]]:
         serve_code = (
             "from pathlib import Path; import uvicorn; "
             "from manorax.api.app import create_app; from manorax.api.config import AppConfig; "
-            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({artifacts_dir.as_posix()!r}))), "
-            + "host='127.0.0.1', port=8000, log_level='warning')"
+            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({artifacts_dir.as_posix()!r}), "
+            + f"trusted_origins=('http://127.0.0.1:{api_port}', 'http://127.0.0.1:{vite_port}'))), "
+            + f"host='127.0.0.1', port={api_port}, log_level='warning')"
         )
         with open(api_out, "w", encoding="utf-8") as f_out, open(api_err, "w", encoding="utf-8") as f_err:
             api_proc = subprocess.Popen(
-                [sys.executable, "-c", serve_code],
+                [sys.executable, "-u", "-c", serve_code],
                 stdout=f_out,
                 stderr=f_err,
                 cwd=str(REPO_ROOT),
             )
-        _wait_http_ok("http://127.0.0.1:8000/api/v1/health", timeout=15.0)
+        _wait_http_ok(f"http://127.0.0.1:{api_port}/api/v1/health", timeout=45.0)
 
+        vite_env = dict(os.environ)
+        vite_env["MANORAX_VITE_PORT"] = str(vite_port)
+        vite_env["MANORAX_API_TARGET"] = f"http://127.0.0.1:{api_port}"
         vite_proc = subprocess.Popen(
             ["node", str(FRONTEND_DIR / "node_modules" / "vite" / "bin" / "vite.js")],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             cwd=str(FRONTEND_DIR),
+            env=vite_env,
             text=True,
         )
-        _wait_http_ok("http://127.0.0.1:5173/", timeout=20.0)
+        _wait_http_ok(f"{vite_url}/", timeout=45.0)
 
         match = re.search(
             r"One-time bootstrap code \(expires in \d+s\): (\S+)",
             api_out.read_text(encoding="utf-8"),
         )
         assert match, "Bootstrap code not found in backend stdout"
-        yield match.group(1), artifacts_dir
+        yield match.group(1), artifacts_dir, vite_url
     finally:
         _terminate_tree(vite_proc)
         _terminate_tree(api_proc)
@@ -153,7 +165,7 @@ def _run_api_and_vite(tmp_dir: Path) -> Iterator[tuple[str, Path]]:
 def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejection() -> None:
     tmp_dir = Path(tempfile.mkdtemp(prefix="manorax_b010_exec_"))
     try:
-        with _run_fixture_8765("v1") as fixture_app, _run_api_and_vite(tmp_dir) as (bootstrap_code, artifacts_dir):
+        with _run_fixture_8765("v1") as fixture_app, _run_api_and_vite(tmp_dir) as (bootstrap_code, artifacts_dir, vite_url):
             console_errors: list[str] = []
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(headless=True)
@@ -163,7 +175,7 @@ def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejecti
 
                 try:
                     # 1. Authenticate via owner bootstrap UI
-                    page.goto("http://127.0.0.1:5173/", wait_until="networkidle")
+                    page.goto(f"{vite_url}/", wait_until="networkidle")
                     page.wait_for_url("**/login")
                     page.get_by_label("Owner Bootstrap Code").fill(bootstrap_code)
                     page.get_by_role("button", name="Authenticate Local Session").click()
@@ -190,7 +202,7 @@ def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejecti
 
                     # 4. Switch fixture to V2 and run original V1 workflow -> LOCATOR_NOT_FOUND
                     fixture_app.state.force_variant = "v2"
-                    page.goto("http://127.0.0.1:5173/workflows/w01-report-download", wait_until="networkidle")
+                    page.goto(f"{vite_url}/workflows/w01-report-download", wait_until="networkidle")
                     page.get_by_role("button", name="Execute active revision").click()
                     page.get_by_role("button", name="Confirm execution").click()
                     page.get_by_text("FAILED").wait_for(timeout=30000)
@@ -227,7 +239,7 @@ def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejecti
                     assert (artifacts_dir / repaired_run_id / "sales-2026-11.csv").exists()
 
                     # 8. Confirm original active revision remains v1 (candidate not auto-promoted)
-                    page.goto("http://127.0.0.1:5173/workflows/w01-report-download", wait_until="networkidle")
+                    page.goto(f"{vite_url}/workflows/w01-report-download", wait_until="networkidle")
                     page.get_by_text("w01-report-download:v1 (v1)").wait_for(timeout=5000)
 
                     # 9. Confirm replayed approval is rejected by backend using browser context fetch
@@ -277,14 +289,14 @@ def test_real_browser_execution_failure_approval_repaired_run_and_replay_rejecti
 def test_real_browser_repair_denial_blocks_repaired_execution() -> None:
     tmp_dir = Path(tempfile.mkdtemp(prefix="manorax_b010_deny_"))
     try:
-        with _run_fixture_8765("v2"), _run_api_and_vite(tmp_dir) as (bootstrap_code, _artifacts_dir):
+        with _run_fixture_8765("v2"), _run_api_and_vite(tmp_dir) as (bootstrap_code, _artifacts_dir, vite_url):
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(headless=True)
                 context = browser.new_context(viewport={"width": 1280, "height": 800})
                 page = context.new_page()
 
                 try:
-                    page.goto("http://127.0.0.1:5173/", wait_until="networkidle")
+                    page.goto(f"{vite_url}/", wait_until="networkidle")
                     page.wait_for_url("**/login")
                     page.get_by_label("Owner Bootstrap Code").fill(bootstrap_code)
                     page.get_by_role("button", name="Authenticate Local Session").click()

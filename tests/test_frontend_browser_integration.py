@@ -19,6 +19,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = REPO_ROOT / "frontend"
 
 
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
 def _port_in_use(port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         return sock.connect_ex(("127.0.0.1", port)) == 0
@@ -52,10 +58,11 @@ def _terminate_tree(proc: subprocess.Popen[str] | None) -> None:
 
 
 def test_frontend_vite_proxy_bootstrap_refresh_logout_and_responsive_layout() -> None:
-    if not _wait_port_free(8000) or not _wait_port_free(5173):
-        pytest.skip("Ports 8000 or 5173 already in use; skipping live frontend-backend browser test.")
     if not (FRONTEND_DIR / "node_modules").exists():
         pytest.skip("frontend/node_modules not installed.")
+    api_port = _free_port()
+    vite_port = _free_port()
+    vite_url = f"http://127.0.0.1:{vite_port}"
 
     tmp_dir = Path(tempfile.mkdtemp(prefix="manorax_b8_e2e_"))
     api_out = tmp_dir / "api_out.log"
@@ -69,44 +76,49 @@ def test_frontend_vite_proxy_bootstrap_refresh_logout_and_responsive_layout() ->
         serve_code = (
             "from pathlib import Path; import uvicorn; "
             "from manorax.api.app import create_app; from manorax.api.config import AppConfig; "
-            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({art_dir!r}))), "
-            + "host='127.0.0.1', port=8000, log_level='warning')"
+            + f"uvicorn.run(create_app(AppConfig(db_path=Path({db_path!r}), artifacts_dir=Path({art_dir!r}), "
+            + f"trusted_origins=('http://127.0.0.1:{api_port}', 'http://127.0.0.1:{vite_port}'))), "
+            + f"host='127.0.0.1', port={api_port}, log_level='warning')"
         )
         with open(api_out, "w", encoding="utf-8") as f_out, open(api_err, "w", encoding="utf-8") as f_err:
             api_proc = subprocess.Popen(
-                [str(REPO_ROOT / ".venv" / "Scripts" / "python.exe"), "-c", serve_code],
+                [str(REPO_ROOT / ".venv" / "Scripts" / "python.exe"), "-u", "-c", serve_code],
                 stdout=f_out,
                 stderr=f_err,
                 cwd=str(REPO_ROOT),
             )
-            deadline = time.monotonic() + 15.0
+            deadline = time.monotonic() + 45.0
             while time.monotonic() < deadline:
                 try:
-                    with urllib.request.urlopen("http://127.0.0.1:8000/api/v1/health", timeout=1.0) as r:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{api_port}/api/v1/health", timeout=1.0) as r:
                         if r.status == 200:
                             break
                 except Exception:
                     time.sleep(0.1)
             else:
-                raise RuntimeError("FastAPI backend did not start on 8000")
+                raise RuntimeError(f"FastAPI backend did not start on {api_port}")
 
         vite_bin = FRONTEND_DIR / "node_modules" / "vite" / "bin" / "vite.js"
+        vite_env = dict(os.environ)
+        vite_env["MANORAX_VITE_PORT"] = str(vite_port)
+        vite_env["MANORAX_API_TARGET"] = f"http://127.0.0.1:{api_port}"
         vite_proc = subprocess.Popen(
-            ["node", str(vite_bin), "--host", "127.0.0.1", "--port", "5173"],
+            ["node", str(vite_bin), "--host", "127.0.0.1", "--port", str(vite_port)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             cwd=str(FRONTEND_DIR),
+            env=vite_env,
         )
         deadline = time.monotonic() + 20.0
         while time.monotonic() < deadline:
             try:
-                with urllib.request.urlopen("http://127.0.0.1:5173/", timeout=1.0) as r:
+                with urllib.request.urlopen(f"{vite_url}/", timeout=1.0) as r:
                     if r.status == 200:
                         break
             except Exception:
                 time.sleep(0.15)
         else:
-            raise RuntimeError("Vite dev server did not start on 5173")
+            raise RuntimeError(f"Vite dev server did not start on {vite_port}")
 
         m = re.search(r"One-time bootstrap code \(expires in \d+s\): (\S+)", api_out.read_text(encoding="utf-8"))
         assert m, "Bootstrap code not found in backend stdout"
@@ -121,7 +133,7 @@ def test_frontend_vite_proxy_bootstrap_refresh_logout_and_responsive_layout() ->
 
             try:
                 # 1. Unauthenticated protected route redirects to /login & health indicator connects via proxy
-                page.goto("http://127.0.0.1:5173/workflows", wait_until="networkidle")
+                page.goto(f"{vite_url}/workflows", wait_until="networkidle")
                 page.wait_for_url("**/login")
                 page.get_by_text("Connected · v0.2.0").wait_for(timeout=10000)
 
