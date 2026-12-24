@@ -147,6 +147,9 @@ describe("MANORAX BUILD-008 Frontend Foundation", () => {
 
     await user.click(screen.getByRole("link", { name: /Settings/i }));
     expect(await screen.findByRole("heading", { name: /Local Settings/i })).toBeInTheDocument();
+    expect(screen.getByText(/Supported Scope & Limitations/i)).toBeInTheDocument();
+    expect(screen.getByText(/navigate, select_option, download/i)).toBeInTheDocument();
+    expect(screen.getByText(/NTV-064, ART-R01/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Logout/i }));
     await waitFor(() => {
@@ -206,5 +209,22 @@ describe("MANORAX BUILD-008 Frontend Foundation", () => {
     const pending = client.getHealth(controller.signal);
     controller.abort();
     await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+  });
+
+  it("renders NotFoundPage with Return to Dashboard link for unknown authenticated routes", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === "/api/v1/auth/session") {
+        return jsonResponse({ authenticated: true, csrf_token: "csrf-404", expires_at: "2026-12-23T18:00:00Z" }, 200);
+      }
+      if (url === "/api/v1/health") {
+        return jsonResponse({ status: "ok", schema_version: "0.2.0" }, 200);
+      }
+      return jsonResponse({}, 404);
+    });
+
+    renderApp(["/unknown-manorax-route"]);
+    expect(await screen.findByRole("heading", { name: /Page Not Found/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Return to Dashboard/i })).toHaveAttribute("href", "/");
   });
 });
