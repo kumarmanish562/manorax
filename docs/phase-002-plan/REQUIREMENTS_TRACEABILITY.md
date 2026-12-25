@@ -289,4 +289,4 @@ MNR-005.05 may use this draft to prepare test acceptance specifications, subject
 | `NFR-04` | `requirements.txt`, `scripts/start-local.ps1` | `test_ops_scripts.py`, `pip check` | `PARTIAL` | `REV-DEP-01` (`REV-005` blocker) |
 | `NFR-05` | `manorax/api/security/`, `artifact_service.py` | `57 passed, 2 skipped` (`REV-003`) | `PARTIAL` | `ART-R01`, `ART-R04`, `NTV-064`, vuln scan `NOT RUN` |
 | `NFR-06` | `manorax/database.py`, `db_models.py`, `store.py` | `test_api_audit.py`, `test_database_migration.py`, `test_persistence_integration.py` | `PASS` | Schema `0.2.0` |
-| `NFR-07` | `manorax/`, `frontend/src/` | `typecheck`, `lint`, `vitest`, `vite build` | `PASS` | Full Python regression pending `REV-005` |
+| `NFR-07` | `manorax/`, `frontend/src/` | `233` Py + `6` Node + `30` Vitest, `typecheck`, `lint`, `vite build` | `PASS` | Verified on frozen `34458f6` |

@@ -1,7 +1,7 @@
 # MANORAX — Competition Evidence Index (Phase 006 Snapshot)
 
-- **Updated:** 2026-12-24 (`REV-004`)
-- **Branch / Baseline:** `feat/manorax-mvp` at `1ee1d0c`
+- **Updated:** 2026-12-25 (`REV-006`)
+- **Branch / Baseline:** `feat/manorax-mvp` at `34458f6` (tested source) / `REV-006` closure
 - **Notice:** Phases 007–009 are **PENDING**. No competition scores are predicted or awarded, and submission readiness is **NOT YET MET**.
 
 ## 1. Judging Criteria Mapping (Owner-Supplied 100-Mark Baseline)
