@@ -241,4 +241,67 @@ describe("MANORAX BUILD-010 Repair Proposals, Approval, Denial & Repaired Execut
       expect(screen.queryByRole("button", { name: /Execute approved repair/i })).not.toBeInTheDocument();
     });
   });
+
+  it("displays safe rejection without auto-retry or job polling when consumed, expired, or restart-invalidated approval is rejected (REP-UI-R01)", async () => {
+    const user = userEvent.setup();
+    let runPostCount = 0;
+    let jobPollCount = 0;
+    let rejectionResponse = {
+      status: 409,
+      body: {
+        error_code: "CONFLICT",
+        message: "Approval has already been consumed or expired.",
+        request_id: "req-rep-1",
+      },
+    };
+
+    const approvedProposal = {
+      ...PROPOSAL_AWAITING,
+      lifecycle_status: "APPROVED",
+      latest_approval_id: "appr-001",
+      latest_decision: "APPROVE",
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = String(input);
+      if (url === "/api/v1/auth/session") {
+        return jsonResponse({ authenticated: true, csrf_token: "csrf-rep-rej", expires_at: "2026-12-23T18:00:00Z" });
+      }
+      if (url === "/api/v1/health") {
+        return jsonResponse({ status: "ok", schema_version: "0.2.0" });
+      }
+      if (url === "/api/v1/repair-proposals/prop-001") {
+        return jsonResponse(approvedProposal);
+      }
+      if (url === "/api/v1/repair-proposals/prop-001/runs" && init?.method === "POST") {
+        runPostCount += 1;
+        return jsonResponse(rejectionResponse.body, rejectionResponse.status);
+      }
+      if (url.startsWith("/api/v1/jobs/")) {
+        jobPollCount += 1;
+      }
+      return jsonResponse({}, 404);
+    });
+
+    renderAt("/repairs/prop-001");
+    await user.click(await screen.findByRole("button", { name: /Execute approved repair/i }));
+    await user.click(await screen.findByRole("button", { name: /Confirm repaired execution/i }));
+
+    expect(await screen.findByText("Approval has already been consumed or expired.")).toBeInTheDocument();
+    expect(runPostCount).toBe(1);
+    expect(jobPollCount).toBe(0);
+
+    rejectionResponse = {
+      status: 403,
+      body: {
+        error_code: "AUTHORIZATION_FAILED",
+        message: "Approval credential is unavailable after backend restart.",
+        request_id: "req-rep-2",
+      },
+    };
+    await user.click(await screen.findByRole("button", { name: /Confirm repaired execution/i }));
+    expect(await screen.findByText("Approval credential is unavailable after backend restart.")).toBeInTheDocument();
+    expect(runPostCount).toBe(2);
+    expect(jobPollCount).toBe(0);
+  });
 });

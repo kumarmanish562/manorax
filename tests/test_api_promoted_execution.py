@@ -65,7 +65,13 @@ def _run_fixture_8765(default_variant: str = "v1") -> Iterator[Any]:
         if sock.connect_ex(("127.0.0.1", 8765)) == 0:
             pytest.skip("Port 8765 is already in use.")
     app = create_fixture_app(default_variant=default_variant, force_variant=default_variant)
-    config = uvicorn.Config(app, host="127.0.0.1", port=8765, log_level="warning")
+    config = uvicorn.Config(
+        app,
+        host="127.0.0.1",
+        port=8765,
+        log_level="warning",
+        timeout_graceful_shutdown=1,
+    )
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
@@ -79,12 +85,16 @@ def _run_fixture_8765(default_variant: str = "v1") -> Iterator[Any]:
             time.sleep(0.05)
     else:
         server.should_exit = True
+        server.force_exit = True
         thread.join(timeout=2.0)
         raise RuntimeError("Fixture server failed to start on 8765")
     try:
         yield app
     finally:
         server.should_exit = True
+        server.force_exit = True
+        for srv in getattr(server, "servers", []):
+            srv.close()
         thread.join(timeout=5.0)
 
 
@@ -220,7 +230,12 @@ def test_complete_promoted_revision_reuse_browser_lifecycle(tmp_path: Path) -> N
             f"{base_url}/api/v1/workflows/w01-report-download/rollback",
             method="POST",
             headers=mut_h,
-            json_body={"target_revision_id": "w01-report-download:v1", "reason": "Test Option B rollback", "confirm_rollback": True},
+            json_body={
+                "target_revision_id": "w01-report-download:v1",
+                "expected_active_revision_id": "w01-report-download:v2",
+                "reason": "Test Option B rollback",
+                "confirm_rollback": True,
+            },
         )
         assert s_rb == 200
         s_stale, _ = _http_req(

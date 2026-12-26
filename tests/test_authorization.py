@@ -182,7 +182,13 @@ def test_option_b_issue_consume_replay_and_invalidation(tmp_path: Path) -> None:
 
         # Complete reservation, then rollback to v1 -> stale/inactive v2 authorization rejected
         store.complete_job_and_release_reservation(job_id="job-optb-1", reservation_id="res-optb-1", job_status="COMPLETED")
-        rollback_active_revision(store, workflow_id=wf_v1.workflow_id, target_revision_id="w01-report-download:v1", authorized_by="owner")
+        rollback_active_revision(
+            store,
+            workflow_id=wf_v1.workflow_id,
+            target_revision_id="w01-report-download:v1",
+            expected_active_revision_id="w01-report-download:v2",
+            authorized_by="owner",
+        )
         with pytest.raises(PromotedAuthorizationError):
             AuthorizationService.issue_promoted_reservation_and_job(
                 store,

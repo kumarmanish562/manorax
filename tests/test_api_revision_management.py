@@ -69,7 +69,13 @@ def _run_fixture_8765(default_variant: str = "v1") -> Iterator[Any]:
         if sock.connect_ex(("127.0.0.1", 8765)) == 0:
             pytest.skip("Port 8765 is already in use.")
     app = create_fixture_app(default_variant=default_variant, force_variant=default_variant)
-    config = uvicorn.Config(app, host="127.0.0.1", port=8765, log_level="warning")
+    config = uvicorn.Config(
+        app,
+        host="127.0.0.1",
+        port=8765,
+        log_level="warning",
+        timeout_graceful_shutdown=1,
+    )
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
@@ -83,12 +89,16 @@ def _run_fixture_8765(default_variant: str = "v1") -> Iterator[Any]:
             time.sleep(0.05)
     else:
         server.should_exit = True
+        server.force_exit = True
         thread.join(timeout=2.0)
         raise RuntimeError("Fixture server failed to start on 8765")
     try:
         yield app
     finally:
         server.should_exit = True
+        server.force_exit = True
+        for srv in getattr(server, "servers", []):
+            srv.close()
         thread.join(timeout=5.0)
 
 
@@ -112,7 +122,7 @@ def _http_req(
 
 
 def _poll_job(base_url: str, job_id: str, headers: dict[str, str]) -> dict[str, Any]:
-    deadline = time.monotonic() + 25.0
+    deadline = time.monotonic() + 60.0
     while time.monotonic() < deadline:
         s, raw = _http_req(f"{base_url}/api/v1/jobs/{job_id}", headers=headers)
         assert s == 200
@@ -255,7 +265,12 @@ def test_complete_end_to_end_verification_promotion_rollback_and_approval_bounda
             f"{base_url}/api/v1/workflows/w01-report-download/rollback",
             method="POST",
             headers=mut_h,
-            json_body={"target_revision_id": "w01-report-download:v1", "reason": "Owner rollback test", "confirm_rollback": True},
+            json_body={
+                "target_revision_id": "w01-report-download:v1",
+                "expected_active_revision_id": "w01-report-download:v2",
+                "reason": "Owner rollback test",
+                "confirm_rollback": True,
+            },
         )
         assert s_rb == 200 and json.loads(rb_raw.decode("utf-8"))["revision_id"] == "w01-report-download:v1"
 

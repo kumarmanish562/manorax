@@ -39,12 +39,27 @@ def _is_port_free(port: int) -> bool:
         return sock.connect_ex(("127.0.0.1", port)) != 0
 
 
+def _wait_port_free(port: int, timeout: float = 15.0) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if _is_port_free(port):
+            return True
+        time.sleep(0.1)
+    return _is_port_free(port)
+
+
 @contextmanager
 def _run_fixture_8765() -> Iterator[Any]:
-    if not _is_port_free(8765):
+    if not _wait_port_free(8765):
         pytest.skip("Port 8765 is already in use; skipping 127.0.0.1:8765 browser test.")
     app = create_app(default_variant="v1", force_variant=None)
-    config = uvicorn.Config(app, host="127.0.0.1", port=8765, log_level="warning")
+    config = uvicorn.Config(
+        app,
+        host="127.0.0.1",
+        port=8765,
+        log_level="warning",
+        timeout_graceful_shutdown=1,
+    )
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
@@ -59,6 +74,7 @@ def _run_fixture_8765() -> Iterator[Any]:
             time.sleep(0.05)
     else:
         server.should_exit = True
+        server.force_exit = True
         thread.join(timeout=2.0)
         raise RuntimeError("Fixture server failed to start on 127.0.0.1:8765")
 
@@ -66,7 +82,11 @@ def _run_fixture_8765() -> Iterator[Any]:
         yield app
     finally:
         server.should_exit = True
+        server.force_exit = True
+        for srv in getattr(server, "servers", []):
+            srv.close()
         thread.join(timeout=5.0)
+        _wait_port_free(8765, timeout=5.0)
 
 
 def test_full_real_browser_persistence_promotion_restart_and_rollback(tmp_path: Path) -> None:
@@ -168,6 +188,7 @@ def test_full_real_browser_persistence_promotion_restart_and_rollback(tmp_path: 
             store2,
             workflow_id=orig_wf.workflow_id,
             target_revision_id="w01-report-download:v1",
+            expected_active_revision_id="w01-report-download:v2",
             authorized_by="owner",
         )
         assert rolled.revision_id == "w01-report-download:v1"

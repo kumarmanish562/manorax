@@ -296,7 +296,7 @@ export function WorkflowDetailPage() {
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="min-w-0">
           <CardContent className="pt-4">
             <p className="text-xs text-muted-foreground">Active Lifecycle</p>
             <div className="mt-1.5">
@@ -304,49 +304,49 @@ export function WorkflowDetailPage() {
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="min-w-0">
           <CardContent className="pt-4">
             <p className="text-xs text-muted-foreground">Active Revision</p>
-            <p className="mt-1 font-mono text-sm font-semibold text-foreground">
+            <p className="mt-1 break-all font-mono text-sm font-semibold text-foreground">
               {workflow.active_revision_id ?? "None"}
               {workflow.active_version !== null ? ` (v${workflow.active_version})` : ""}
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="min-w-0">
           <CardContent className="pt-4">
             <p className="text-xs text-muted-foreground">Workflow Steps</p>
             <p className="mt-1 text-lg font-bold text-foreground">{workflow.steps.length}</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="min-w-0">
           <CardContent className="pt-4">
             <p className="text-xs text-muted-foreground">Approved Origin</p>
-            <p className="mt-1 truncate font-mono text-xs font-medium text-foreground">
+            <p className="mt-1 break-all font-mono text-xs font-medium text-foreground">
               {workflow.allowed_origins.join(", ")}
             </p>
           </CardContent>
         </Card>
       </div>
 
-      <Card>
+      <Card className="min-w-0">
         <CardContent className="pt-4">
           <dl className="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
-            <div>
+            <div className="min-w-0">
               <dt className="text-muted-foreground">Source session</dt>
-              <dd className="mt-0.5 font-mono text-foreground">{workflow.source_session_id}</dd>
+              <dd className="mt-0.5 break-all font-mono text-foreground">{workflow.source_session_id}</dd>
             </div>
-            <div>
+            <div className="min-w-0">
               <dt className="text-muted-foreground">Policy ID</dt>
-              <dd className="mt-0.5 font-mono text-foreground">{workflow.metadata.policy_id}</dd>
+              <dd className="mt-0.5 break-all font-mono text-foreground">{workflow.metadata.policy_id}</dd>
             </div>
-            <div>
+            <div className="min-w-0">
               <dt className="text-muted-foreground">Input classification</dt>
-              <dd className="mt-0.5 font-mono text-foreground">{workflow.metadata.input_classification}</dd>
+              <dd className="mt-0.5 break-all font-mono text-foreground">{workflow.metadata.input_classification}</dd>
             </div>
-            <div>
+            <div className="min-w-0">
               <dt className="text-muted-foreground">Created</dt>
-              <dd className="mt-0.5 font-mono text-foreground">{workflow.created_at}</dd>
+              <dd className="mt-0.5 break-all font-mono text-foreground">{workflow.created_at}</dd>
             </div>
           </dl>
         </CardContent>
